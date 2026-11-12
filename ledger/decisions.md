@@ -194,3 +194,16 @@ fp32 vectors, k64-to-2 annealing, lr 2e-5 and all other loss/optimizer settings;
 This is a separate batch-size experiment, since the contrastive candidate set and optimizer-step
 count change. No additional GPU smoke/calibration job. Use D-017 explicit launch arguments and
 local empty-environment launch validation. Status: active.
+
+## D-019 (2026-11-12, Samu / codex) Stage verified embedding shards on node-local NVMe
+User authorized SURF's --constraint=scratch-node fix. H100 job requests this constraint and requires
+TMPDIR under /scratch-node on a non-GPFS filesystem. Copy each referenced embedding shard once into
+that job-local directory, verify its original SHA256/shape/dtype, and mmap the local copy. Keep the
+original index, data/manifest identities, sample selection, labels, sampler and optimizer unchanged;
+keep checkpoints and schedules on shared scratch because node-local storage is deleted at job end.
+Gracefully signal current trainer to checkpoint and exit, then resume the saved state in a new
+six-hour H100 allocation with staging. Preserve original checkpoint/schedule backups. Because source
+hashes change, explicitly migrate their identity only after checking unchanged non-main training
+AST and every other previously hashed file; verify all tensor/optimizer/RNG/cursor contents bitwise.
+Do not bypass normal strict resume checks or modify third_party. Source: SURF Snellius filesystems,
+https://servicedesk.surf.nl/wiki/spaces/WIKI/pages/85295828/Snellius%2Bfilesystems . Status: active.

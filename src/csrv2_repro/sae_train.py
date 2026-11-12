@@ -18,6 +18,7 @@ import torch
 from .common import REPO_ROOT, load_config, provenance, write_json
 from .sae_pilot import _loss, _model
 from .sae_sampling import PairFrequencySampler
+from .staged_training_data import StagedRetrievalTrainingDataset
 from .training_data import RetrievalTrainingDataset, collate_training_items
 from .upstream_sae import annealed_k, make_optimizer
 
@@ -238,6 +239,8 @@ def main():
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--stage-embeddings-to", type=Path,
+                        help="copy and verify embedding shards here before mapping local copies")
     parser.add_argument("--calibrate", action="store_true",
                         help="train two real epochs, then estimate remaining walltime plus 25%%")
     args = parser.parse_args()
@@ -263,13 +266,21 @@ def main():
                                 "deterministic_algorithms": True}
     paths = [REPO_ROOT / "src/csrv2_repro" / name for name in (
         "sae_train.py", "sae_pilot.py", "sae_sampling.py", "upstream_sae.py",
-        "training_data.py", "splits.py", "common.py",
+        "training_data.py", "splits.py", "common.py", "staged_training_data.py",
     )] + [args.config.resolve(), REPO_ROOT / "pyproject.toml", REPO_ROOT / "uv.lock"]
     source["source_sha256"] = {
         str(p.relative_to(REPO_ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths
     }
     write_json(args.output / f"attempt-{source['slurm_job_id']}-{time.time_ns()}.json", source)
-    dataset = RetrievalTrainingDataset(Path(os.path.expandvars(cfg["dataset"])))
+    dataset_path = Path(os.path.expandvars(cfg["dataset"]))
+    if args.stage_embeddings_to:
+        dataset = StagedRetrievalTrainingDataset(dataset_path, args.stage_embeddings_to)
+        source["embedding_staging"] = dataset.staging
+        write_json(args.output / f"staging-{source['slurm_job_id']}.json", {
+            "provenance": source, "shards": dataset.staging,
+        })
+    else:
+        dataset = RetrievalTrainingDataset(dataset_path)
     if dataset.embedding_dim != cfg["embedding_dim"]:
         raise ValueError("embedding dimension mismatch")
     identity = {
