@@ -1,6 +1,6 @@
 {
   "provenance": {
-    "git_commit": "0ab736a2ae0967f42106a397f33a2992171d3a29",
+    "git_commit": "394f490f611a84dd293f12fe9b46efb4edbc1022",
     "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
     "config": {
       "exp_id": "E5",
@@ -31,17 +31,24 @@
       "checkpoint_every_steps": 1000,
       "checkpoint_every_seconds": 600
     },
-    "slurm_job_id": "29180698",
-    "timestamp_utc": "2026-11-12T13:38:53.888383+00:00",
+    "slurm_job_id": "29194539",
+    "timestamp_utc": "2026-11-12T17:12:52.631503+00:00",
     "source_sha256": {
-      "configs/E5_linear_h100.toml": "6ad0352c0de819c4764e9be5a877a5533bcbbaae7d68046728ea84f5a9f643ad",
-      "jobs/snellius/E5_linear_h100.job": "e29e4036cafac8cb14957374a2f930ee72b91a43b9f0ca233bdb96a402dcb8bc",
-      "src/csrv2_repro/sae_train.py": "86c92d21e7cd2ba52dd31af09da6086536a003065dfc3890fd188a8335aeef12",
+      "src/csrv2_repro/sae_train.py": "5558aa9e9f42c62f9d4559a33ee27e66d8a4b3c6127c9e0a944a59e3409043ce",
+      "src/csrv2_repro/sae_pilot.py": "9f87b6a6d917eed63eabbabb3116e3695d166609a2ab1b125b7677ffb88a2cda",
       "src/csrv2_repro/sae_sampling.py": "4e9870ba9e881f8dda8967e68ae4ec8a75be430bffab3976282190ed8b72c53a",
-      "src/csrv2_repro/upstream_sae.py": "2b4c5caf7e13de5a76d590a39e4c80466bb0bf9bbb6596350e260415cf9be3d8"
-    }
+      "src/csrv2_repro/upstream_sae.py": "2b4c5caf7e13de5a76d590a39e4c80466bb0bf9bbb6596350e260415cf9be3d8",
+      "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+      "src/csrv2_repro/splits.py": "dfcff404f7ed00bfc7fb95a8a10f36c5c03824b41b3eb6ba0cfe005e08523f1e",
+      "src/csrv2_repro/common.py": "b25e614f3881b07c97e99f43a0be59f7324701371845a62702efc391ee721a56",
+      "configs/E5_linear_h100.toml": "6ad0352c0de819c4764e9be5a877a5533bcbbaae7d68046728ea84f5a9f643ad",
+      "pyproject.toml": "b80744e0405ceed2ce73576b0f9651888272ca05f3e7a0cca68bd6bea1fb0df2",
+      "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678",
+      "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8"
+    },
+    "job_script_sha256": "4af7357e0a865fd2bb9774d068819351c57f9dfcddba1e56edda87680aa82d3a"
   },
-  "job_id": "29180698",
+  "job_id": "29194539",
   "state_at_submission": "PENDING",
   "reason_at_submission": "Priority",
   "partition": "gpu_h100",
@@ -50,13 +57,13 @@
   "time_limit": "06:00:00",
   "output": "/scratch-shared/scur0944/csrv2/sae_training/E5-linear-h100-bs512-20261112",
   "script_arguments": [
-    "0ab736a2ae0967f42106a397f33a2992171d3a29",
+    "394f490f611a84dd293f12fe9b46efb4edbc1022",
     "/scratch-shared/scur0944/csrv2/sae_training/E5-linear-h100-bs512-20261112",
-    "0"
+    "1"
   ],
-  "launch": "Direct full training, explicit positional arguments and --export=ALL; no GPU smoke",
-  "decision": "D-018",
-  "a100_job_preserved": "29175659",
+  "launch": "Full H100 training resume; verified embeddings staged under node-local TMPDIR; shared checkpoints; explicit script args and --export=ALL",
+  "decision": "D-019",
+  "a100_job_preserved": null,
   "batch_size_cap": 512,
   "actual_batch_sizes_first_two_epochs": {
     "357": 1266,
@@ -65,5 +72,9 @@
   "epochs": 128,
   "initial_k": 64,
   "target_k": 2,
-  "retrieval_scores_measured": false
+  "retrieval_scores_measured": false,
+  "constraint": "scratch-node",
+  "resume_step": 309,
+  "a100_status": "Cancelled by account before starting; not resubmitted",
+  "superseded_h100_job": "29180698"
 }
