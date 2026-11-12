@@ -1,0 +1,30 @@
+#!/bin/bash
+#SBATCH --job-name=E5-linear-h100
+#SBATCH --partition=gpu_h100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=06:00:00
+#SBATCH --signal=USR1@120
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+# Explicit script arguments avoid reliance on inherited training environment variables.
+export TRAIN_COMMIT="${1:-${TRAIN_COMMIT:-}}"
+export TRAIN_OUTPUT="${2:-${TRAIN_OUTPUT:-}}"
+RESUME="${3:-${RESUME:-0}}"
+: "${TRAIN_COMMIT:?Pass the reviewed commit as argument 1}"
+: "${TRAIN_OUTPUT:?Pass the scratch run directory as argument 2}"
+[[ "$RESUME" == 0 || "$RESUME" == 1 ]]
+export SLURM_EXPORT_ENV=ALL
+git diff --quiet "$TRAIN_COMMIT" -- src configs jobs third_party pyproject.toml uv.lock
+test -z "$(git status --porcelain -- src configs jobs third_party pyproject.toml uv.lock)"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=8
+export TRAIN_JOB_START_EPOCH="$(date +%s)"
+resume_args=()
+if [[ "$RESUME" == 1 ]]; then resume_args=(--resume); fi
+srun --export=ALL uv run --frozen --no-sync python -m csrv2_repro.sae_train \
+    --config configs/E5_linear_h100.toml --output "$TRAIN_OUTPUT" "${resume_args[@]}"

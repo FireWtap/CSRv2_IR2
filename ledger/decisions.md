@@ -182,3 +182,15 @@ sbatch and srun. Remove the unused mandatory TRAIN_TIME_LIMIT environment check:
 argument controls the reservation. Locally verify the real batch script with TRAIN_* absent before
 resubmission. This changes launch plumbing only; D-016's six hours and scientific recipe remain.
 Status: active.
+
+## D-018 (2026-11-12, Samu / codex) Additional H100 linear run with batch-size cap 512
+User requested an additional H100 run and a larger batch. Keep A100 job 29175659 intact; use a
+separate worktree, config, branch and output directory so additions cannot trip its queued source
+guard. On gpu_h100 request one GPU, 16 CPUs and the same six-hour limit; raise batch-size cap from
+256 to 512. Preserve pair frequencies and distinct IDs: a frequently repeated item requires at
+least 1363 batches per epoch, so the actual average cannot reach 512 without changing sampling.
+Audit the actual batch distribution and global schedule. Retain 128 epochs, original frozen Qwen
+fp32 vectors, k64-to-2 annealing, lr 2e-5 and all other loss/optimizer settings; no AMP/TF32 or LoRA.
+This is a separate batch-size experiment, since the contrastive candidate set and optimizer-step
+count change. No additional GPU smoke/calibration job. Use D-017 explicit launch arguments and
+local empty-environment launch validation. Status: active.
