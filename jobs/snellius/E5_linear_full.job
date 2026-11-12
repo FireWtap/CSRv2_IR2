@@ -10,10 +10,15 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 source jobs/snellius/env.sh
-: "${TRAIN_COMMIT:?Set TRAIN_COMMIT to the reviewed source commit}"
-: "${TRAIN_OUTPUT:?Set TRAIN_OUTPUT to a unique scratch run directory}"
-# D-016: user selected six hours for direct full training, without another timing job.
-: "${TRAIN_TIME_LIMIT:?Set TRAIN_TIME_LIMIT to the requested walltime}"
+# Positional arguments survive sbatch environment filtering; set them after module loading.
+# sbatch --export=ALL ... E5_linear_full.job COMMIT OUTPUT [RESUME=0|1]
+export TRAIN_COMMIT="${1:-${TRAIN_COMMIT:-}}"
+export TRAIN_OUTPUT="${2:-${TRAIN_OUTPUT:-}}"
+RESUME="${3:-${RESUME:-0}}"
+: "${TRAIN_COMMIT:?Pass the reviewed commit as argument 1}"
+: "${TRAIN_OUTPUT:?Pass the scratch run directory as argument 2}"
+[[ "$RESUME" == 0 || "$RESUME" == 1 ]]
+export SLURM_EXPORT_ENV=ALL
 git diff --quiet "$TRAIN_COMMIT" -- src configs jobs third_party pyproject.toml uv.lock
 test -z "$(git status --porcelain -- src configs jobs third_party pyproject.toml uv.lock)"
 export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
@@ -23,5 +28,5 @@ export TRAIN_JOB_START_EPOCH="$(date +%s)"
 resume_args=()
 if [[ "${RESUME:-0}" == 1 ]]; then resume_args=(--resume); fi
 # A Slurm step receives the pre-time-limit signal and saves at the next batch boundary.
-srun uv run --frozen --no-sync python -m csrv2_repro.sae_train \
+srun --export=ALL uv run --frozen --no-sync python -m csrv2_repro.sae_train \
     --config configs/E5_linear_full.toml --output "$TRAIN_OUTPUT" "${resume_args[@]}"

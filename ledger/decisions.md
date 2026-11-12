@@ -173,3 +173,12 @@ plus 300s overhead, gives approximately four hours; this assumes transient first
 costs and is not a validated throughput model. User's six-hour choice overrides the earlier exact
 25% margin request. Scientific recipe, 128-epoch schedule, frozen Qwen cache and checkpointing are
 unchanged. Status: active.
+
+## D-017 (2026-11-12, codex) Pass batch-launch identity through positional arguments
+Full job 29105891 failed before Python because TRAIN_COMMIT was absent in the batch environment.
+Pass the reviewed commit, scratch output path and fresh/resume flag as explicit sbatch script
+arguments; assign/export them after module initialization, and explicitly use --export=ALL for
+sbatch and srun. Remove the unused mandatory TRAIN_TIME_LIMIT environment check: SLURM's time
+argument controls the reservation. Locally verify the real batch script with TRAIN_* absent before
+resubmission. This changes launch plumbing only; D-016's six hours and scientific recipe remain.
+Status: active.

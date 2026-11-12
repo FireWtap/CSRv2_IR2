@@ -160,9 +160,12 @@ the final fixed-budget checkpoint is used without held-out model selection.
 `progress.json`, `schedule.json`, per-attempt provenance and the completion
 `summary.json` remain beside it on scratch. A stopped run exits 75, not success.
 
-Submit `jobs/snellius/E5_linear_full.job` directly with `TRAIN_COMMIT` set to the
-reviewed source commit, `TRAIN_OUTPUT` set to a unique scratch directory and
-`TRAIN_TIME_LIMIT=06:00:00`. The user rejected another queue cycle and explicitly
+Submit `jobs/snellius/E5_linear_full.job` directly with `--export=ALL`, passing the
+reviewed source commit and unique scratch output directory as positional arguments,
+followed by `0` for fresh training (`1` for resume). The script defaults to six hours.
+Job 29105891 failed before Python because the required commit environment variable
+was absent on the compute node; positional arguments remove that dependency (D-017).
+The user rejected another queue cycle and explicitly
 selected six hours (D-016). Calibration job 29105826 was cancelled while pending,
 with zero runtime; its two-stage submission path is no longer the active plan.
 Using the previous pilot's slower first-head rate for one epoch and its warmed-up
@@ -171,8 +174,8 @@ four hours. This assumes the timing difference mainly reflects first-use/data
 access costs; that cause was not isolated. The six-hour limit is the user's choice.
 
 To resume an interrupted run manually, submit `E5_linear_full.job` with those same
-values plus `RESUME=1`; adjust `TRAIN_TIME_LIMIT` and matching `sbatch --time` for
-the actual remaining work if needed.
+positional commit/output values followed by `1`; adjust `sbatch --time` for the
+actual remaining work if needed.
 Code, configuration, data identity and regenerated batch order must match. A file
 lock rejects concurrent writers. Seven new CPU tests check bitwise optimizer/model
 resume parity across epoch boundaries, the annealing transition, partial batches
