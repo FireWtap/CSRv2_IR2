@@ -1,0 +1,29 @@
+{
+  "job_id": "29233990",
+  "submitted_at_utc": "2026-11-13T19:33:46.287766+00:00",
+  "reviewed_commit": "8995289",
+  "implementation_commit": "b674354",
+  "config": "configs/E5_eval_dual.toml",
+  "index": "/scratch-shared/scur0944/csrv2/evaluation/E5-linear-h100-dual-20261113/preflight/index.json",
+  "output": "/scratch-shared/scur0944/csrv2/evaluation/E5-linear-h100-dual-20261113/run",
+  "partition": "gpu_h100",
+  "gpus": 1,
+  "constraint": "scratch-node",
+  "time_limit": "01:00:00",
+  "slurm": "JobId=29233990 JobName=E5-eval-dual UserId=scur0944(63204) GroupId=scur0944(62738) MCS_label=N/A Priority=102572123 Nice=0 Account=gpuuva090 QOS=normal JobState=PENDING Reason=Priority Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A SubmitTime=2026-11-13T20:33:00 EligibleTime=2026-11-13T20:33:00 AccrueTime=2026-11-13T20:33:00 StartTime=Unknown EndTime=Unknown Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-13T20:33:39 Scheduler=Main Partition=gpu_h100 AllocNode:Sid=int5:1126692 ReqNodeList=(null) ExcNodeList=(null) NodeList= NumNodes=1-1 NumCPUs=16 NumTasks=1 CPUs/Task=16 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=16,mem=180G,node=1,billing=192,gres/cpu=16,gres/gpu=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:1 CoreSpec=* MinCPUsNode=16 MinMemoryTRES=180G MinTmpDiskNode=0 Features=scratch-node DelayBoot=00:00:00 OverSubscribe=NO Exclusive=NO Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/gpfs/home3/scur0944/CSRv2_IR2-E5-H100/jobs/snellius/E5_eval_dual.job SubmitLine=sbatch --parsable --export=ALL jobs/snellius/E5_eval_dual.job 89952892e6825ce8f5cd0349b510fd903cfe0ca7 /scratch-shared/scur0944/csrv2/evaluation/E5-linear-h100-dual-20261113/preflight/index.json /scratch-shared/scur0944/csrv2/evaluation/E5-linear-h100-dual-20261113/run WorkDir=/gpfs/home3/scur0944/CSRv2_IR2-E5-H100 AdminComment=shared=1,cpu=16,node=1,alloc=int5 StdErr= StdIn=/dev/null StdOut=/gpfs/home3/scur0944/CSRv2_IR2-E5-H100/outputs/slurm/E5-eval-dual-29233990.out MemPerTres=gpu:184320 TresPerNode=gres/cpu:16,gres/gpu:1 TresPerTask=cpu=16",
+  "checkpoint_sha256": "a1299d9b0760e75d265ccf6c5e4265743918cca31d8333b58b64910d0057efe3",
+  "protocols": [
+    "full_test",
+    "heldout"
+  ],
+  "ks": [
+    2,
+    4,
+    16,
+    64,
+    2560
+  ],
+  "full_test_queries": 7344,
+  "protected_queries": 2487,
+  "corpus_documents": 240884
+}
