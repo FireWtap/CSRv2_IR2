@@ -76,5 +76,11 @@
   "constraint": "scratch-node",
   "resume_step": 309,
   "a100_status": "Cancelled by account before starting; not resubmitted",
-  "superseded_h100_job": "29180698"
+  "superseded_h100_job": "29180698",
+  "final_status": "COMPLETED",
+  "exit_code": "0:0",
+  "completed_epochs": 128,
+  "completed_steps": 174464,
+  "completed_checkpoint_sha256": "a1299d9b0760e75d265ccf6c5e4265743918cca31d8333b58b64910d0057efe3",
+  "completion_verified_utc": "2026-11-13T17:05:18.962664+00:00"
 }

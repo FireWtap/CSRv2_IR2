@@ -1,0 +1,3490 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-11-12T14:07:14+00:00",
+    "git_commit": "e22a81b0e7018f5c929923f6b0026db0e64df1c5",
+    "git_dirty": false,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": "29180698",
+    "host": "gcn82.local.snellius.surf.nl",
+    "gpu": "NVIDIA H100",
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E5",
+      "run_name": "linear_h100_bs512_fp32",
+      "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "seed": 1227,
+      "embedding_dim": 2560,
+      "hidden_dim": 10240,
+      "batch_size": 512,
+      "auxk": 1024,
+      "dead_threshold": 30,
+      "initial_k": 64,
+      "target_k": 2,
+      "evaluation_k": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "epochs": 128,
+      "lr": 2e-05,
+      "weight_decay": 0.0001,
+      "beta": 0.1,
+      "gamma": 1.0,
+      "cpu_threads": 8,
+      "log_every_steps": 100,
+      "checkpoint_every_steps": 1000,
+      "checkpoint_every_seconds": 600
+    },
+    "reviewed_source_commit": "0ab736a2ae0967f42106a397f33a2992171d3a29",
+    "numeric_policy": {
+      "dtype": "float32",
+      "amp": false,
+      "tf32": false,
+      "deterministic_algorithms": true
+    },
+    "source_sha256": {
+      "src/csrv2_repro/sae_train.py": "86c92d21e7cd2ba52dd31af09da6086536a003065dfc3890fd188a8335aeef12",
+      "src/csrv2_repro/sae_pilot.py": "9f87b6a6d917eed63eabbabb3116e3695d166609a2ab1b125b7677ffb88a2cda",
+      "src/csrv2_repro/sae_sampling.py": "4e9870ba9e881f8dda8967e68ae4ec8a75be430bffab3976282190ed8b72c53a",
+      "src/csrv2_repro/upstream_sae.py": "2b4c5caf7e13de5a76d590a39e4c80466bb0bf9bbb6596350e260415cf9be3d8",
+      "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+      "src/csrv2_repro/splits.py": "dfcff404f7ed00bfc7fb95a8a10f36c5c03824b41b3eb6ba0cfe005e08523f1e",
+      "src/csrv2_repro/common.py": "b25e614f3881b07c97e99f43a0be59f7324701371845a62702efc391ee721a56",
+      "configs/E5_linear_h100.toml": "6ad0352c0de819c4764e9be5a877a5533bcbbaae7d68046728ea84f5a9f643ad",
+      "pyproject.toml": "b80744e0405ceed2ce73576b0f9651888272ca05f3e7a0cca68bd6bea1fb0df2",
+      "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678"
+    }
+  },
+  "identity": {
+    "dataset_sha256": "9a35f1f0336e1c7f7dbcdf4e426cfa608b8392f8ad4f9cf7578d7d32436ae332",
+    "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+    "source_sha256": {
+      "src/csrv2_repro/sae_train.py": "5558aa9e9f42c62f9d4559a33ee27e66d8a4b3c6127c9e0a944a59e3409043ce",
+      "src/csrv2_repro/sae_pilot.py": "9f87b6a6d917eed63eabbabb3116e3695d166609a2ab1b125b7677ffb88a2cda",
+      "src/csrv2_repro/sae_sampling.py": "4e9870ba9e881f8dda8967e68ae4ec8a75be430bffab3976282190ed8b72c53a",
+      "src/csrv2_repro/upstream_sae.py": "2b4c5caf7e13de5a76d590a39e4c80466bb0bf9bbb6596350e260415cf9be3d8",
+      "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+      "src/csrv2_repro/splits.py": "dfcff404f7ed00bfc7fb95a8a10f36c5c03824b41b3eb6ba0cfe005e08523f1e",
+      "src/csrv2_repro/common.py": "b25e614f3881b07c97e99f43a0be59f7324701371845a62702efc391ee721a56",
+      "configs/E5_linear_h100.toml": "6ad0352c0de819c4764e9be5a877a5533bcbbaae7d68046728ea84f5a9f643ad",
+      "pyproject.toml": "b80744e0405ceed2ce73576b0f9651888272ca05f3e7a0cca68bd6bea1fb0df2",
+      "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678",
+      "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8"
+    },
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b"
+  },
+  "config": {
+    "exp_id": "E5",
+    "run_name": "linear_h100_bs512_fp32",
+    "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+    "seed": 1227,
+    "embedding_dim": 2560,
+    "hidden_dim": 10240,
+    "batch_size": 512,
+    "auxk": 1024,
+    "dead_threshold": 30,
+    "initial_k": 64,
+    "target_k": 2,
+    "evaluation_k": [
+      2,
+      4,
+      16,
+      64,
+      2560
+    ],
+    "epochs": 128,
+    "lr": 2e-05,
+    "weight_decay": 0.0001,
+    "beta": 0.1,
+    "gamma": 1.0,
+    "cpu_threads": 8,
+    "log_every_steps": 100,
+    "checkpoint_every_steps": 1000,
+    "checkpoint_every_seconds": 600
+  },
+  "epochs": [
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "878248cd63e7145aadabb0fb049354f55bf635af585a38bafef457a314d76d11"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "c580dbcad066e182d0d9753b1e2ff5e18aed69868bcddcb09454530348d88828"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "2897c5471ed8a4c5705980ed8f94602b92a644d17a71ea447c251bf2be14e7a7"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "be2c90b5a1f2572028aa0af3a071455c6490453c1b9e25a5feeeb070efc7a174"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "0ddf57b26e14b25a3f1f04e13e8cfe7a2fb653d3a8cd64be0f54dd54a7006654"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "2085b898328a4f9d79b99dbf3b72972cc2d413f1386a53bb62bb3e4a06436504"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "08ef8e416df335fb56927a6bee8792b7af8ab78034771ab5d2840fc63aa2767c"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "5b579e6ad50f806dd0d65dc9bd5739ecb4a8965f5baea98e4f0d84f48d7bc08f"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "20043a3869e3099a401a6f98ff80bc904816270b3ead73edf6b91633da737023"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "7a9f5fdcf045457c913e54e8faaeee3eccdc8a8fde0825f565db898d31f545d0"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "1e8f506286205a549a43eec601badecacccb19b9dc1e2d3e8f5c1decf2fc30e3"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "991d32d578dde2476374b82292c120c1d6866ad011e014cab0ab5f5b57c5960f"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "da682a74350f112ddefeee77a1f9464d757e26cb8b0aab22a3da0e2852beb2d5"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "2bef9944809191771aca22f13260ec1af69884060a6bcbd5fdcea79cb1dd71ad"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "45002848e98d0fa9b93f886146f4bfff670820e38ea6cb138a8c8ff7a486b422"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "6b5d4e9f26bd533adc0fff070f89c04e9acf7017d5c6b2235a218eb1c470498f"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "9d7f58d5ce16133186251556b0404060479fdec62e03d5f11f8f03c3cbf99aed"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "3601641a136faf48730002e435c2f4b765a9272df2e3bbe5c8d178fc8ff0de9e"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "9fc94d02ea51b5fbb41cb0c5a6d244992458428beed9c47d9f35a5b34e29870d"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "55346fccd6702271a5dbb31f321d84dd121617293c3d3fc24db66a546ac702ad"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "7eb976b91499a62be65e0ddaf5f9eb84b4d24c76fb4848796c9da187e7a2c4bf"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "17798eb2b496d9ac942d9a11e7677fe6ec85bbf1b4788b1cde4001118ee9cc46"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "062490f15fa4d9987cb354434f10f075d6b64c05966108206404b63b6411681c"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "7329e8d47959bf97d8d5c5bb469bf8497462182ea78f1f8dcbb2fa682a133bd3"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "145d3e1dd3373c528038493da19f0b84c16099272815aea7b4d579c9c2078cbc"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "307d6e0415f8cc748609d09c5affc226ede66d36d2bf54ad488a9e851d2da1eb"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "f82e3cc10dc25e92ac5f9d98b1ba274a5862370e872fa2afd721f57d1769380d"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "bac1b48fdc5b78943fb0619faf421b12ff306c2f6046dbea7b0e9e9845570814"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "227662c9f39fa62b85b0674108e6520be9f5774ab78f4fdecc12e7c9357290a2"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "9acf7589c23cd963a828ac3ca90ca1ffc34d2c5c8fdd1a28ade4eb9eff969b68"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "f6327fdbd216f0e9155d73c2fe69978170a0657cb6a366c19f4abfca320b3c96"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "7ccdac17f1d51092784b43035f063460707dad86896cff1df7c95be29d91b8de"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "db98069aa92bc3abd8d4a0a00b3d3fbcd11cf98ad0a310b56ecdacb66ad3acbd"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "4a2ab5925e537e395690e5c90efc308e5e3fc4351e84ac8d14d011dd2c5887f1"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "de586ad74efd185639b4d2f9c9a02688e2ce033054eeca30eca34f32eac62b5f"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "591edafd9cdea4a6c991b55b263487cc003eaee5b303d63ee9d272a29d965f78"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "6cd8064a10fcde51494a601f169c9ff48240267305653d2954f28e817ee65d4c"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "ee907999def561c05fc4fbec38d11586fced1a88f1755e39b734fd034733683a"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "5e0b282e93adc984b60757738d12c080a4c9959e246c981054bec961e29002dc"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "148e1360e2a3a2e9695d533464ccd109ecd911d58603079480c9a39616d93f55"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "44598ed99e0d94f1a8fa75cc6e260b3fb8a21f0c1962d1a156f8542707a0690e"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "f484485bbb12599f68a6543566d6a197a9ac6afa95716f1bd055e8ac23478f75"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "c7defe02d639526d0664da8a584e57ed8d8297662dd96cca9662721b45a77494"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "d51618e58ca7709af0d883cba419d2ae7bf5d00529ad045ced923d8009b9168b"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "3b2a9b246a474440d2f3efa70017804065ca1619a5f5af92060f334c0e6a6a3d"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "0e0b75a800b4edbcad5d110a7619cc416d75673574cb479b6ec6051415b1f660"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "216be107064ca9cf0771199c91c3e90158abc36b8cb9ba105d9a27a1fbbdc05d"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "83310f0e6564c291bdbd750b0aec58dcba7cd95e5df1bce9626388fac1e3527b"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "5b33f440ae29c31a7f35a04948b65ae8a500b17bf4be4e439d07d58c383bf0bf"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "d7281cd439bfccf2965192724e62007ebacb7518366c3465e88006fa12408fb7"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "984a42ce2dd8f959a1bdbb06d4cc2b72f6ca80b28acb46cd754866f2d567bcd3"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "bd938160ecbc278b89cc0d56e20ee6aa7d14baf3d3750f9537cd880e776a2830"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "8ec6325fcad01b3b47a08fc9786a67609671af65513d0af7e1d5b9075c3ed8b1"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "52bf751de66212c82d51288bc16adc5950c24d7dae927262a9fccd9720da6b45"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "cf4f55ecd9fffe03408085cd316287eba332b899dc8ed40e6090d4bf5ed7cd76"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "53bda1a9c2702c74ef4583641f66c13b735b0c3f702d1343a0c5b88661a27795"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "d42ae2d213479b280edf3f615aeadcfd4ba7644e77827064c376fa1fb5afd2fb"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "feb08cce4f813de0f6f1cafc20f9236b42d9dc2b9a8ffd57430457f04fc389d8"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "d98074274b0d42e3d1244335f0efc77bada2cfe59f7d0e41bbc29b9b73291a79"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "9e0457b8e195ee0861ffd077b3bb5f417430e63902ef2a22d3ef9b3f7f0d57b9"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "a66970ee6eba4a9762f68524f604b752d4dbd67b2a539bc2d7ee5bd1bd6a97b0"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "93c074ec0f6fdfe0d8284c781002a9f317dac0ca43fb34d339ba27c5b0fdce05"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "609e020b12532a78585f2c2ce65f9d34d803e293b1f51094e7f6bf8785e42c42"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "92119ed94e246319b85be40ca656fcd56e65895c5ed2bd6a0138203c6a867923"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "38938f55eb4fe49a7d5a687228be30b3518ba5ab9c96f59a76d390dd58f48726"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "bf9fc3fa0ab9450b772b4c51f3829b27c074fc524df8829d6345d060a3ca7643"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "7e74d57a5126f118e704d2c566accf8c4b01faa1f67f60ea2e6ec2ba2cf4da02"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "9a048646ae16d6fe0ab05e252f6aca1a8d48875616103d13cf63e3dbef672f5e"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "e4b7a72597053bafed70edf68d699594bd62f4f49cf488ddbcc8fa2b1b7d7708"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "f745c63aec0d87589323d6b9482b62765d4e60b6b12d845d6d6d8d232ec49ebb"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "26890ef4f379e2e9c10a04c7b660ebf88acef79b478cd14b7084318f9ccec4ec"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "cd67bd90963aeea6257d2861b980d20b8a56ce254a6ddae288b0745c048fae9f"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "37926344ac1a4d8da735b05b4345a6de7a52588565431180f637abba2b7c53c2"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "dd985df96fcb6f4cf3d1eb34cd56fb533ed75bd0648efede3138f1db1ddcd55a"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "7e5e9c1ab9ae2a3a05dedacd20ae5c0967a27d288bbe3607bd41d16f82ede70d"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "523bc3e792c1f83a67afd22b1bc5416d91edb646a8edfffc84906d5f8d2cb7fd"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "77eb00db391b53a0f8401b1f87ee6c211b6b1e026b46b7fb46632b98e40fd03f"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "5f606dbc76cb2b78fc383b9c04d5515cc48f90368cd31cf0aa0aef152d14ddc4"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "ade6c0ff5b186e79f6cbca9fd5aa65d955b821733b230657b537a61625f63c15"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "0fa9d1bf952d884329501cc0051ae0f88c223b55d9fb325803cce6daf0b3689c"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "1c58852767df6a959a77314e852fd69fcc009aa592cd15798dcc2bdafcf2632c"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "80d807ecbf0f7024262d3a0381a046825343f0c5125605a5ef4c1a29ecc7efd8"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "64891b495327ba2e7e3dcf19ffa529526eb6d684a0e52b240300523c649d56f4"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "87f9efa46c4c6806a97a97f0bc888798eea11ede69db24734007baecc497186a"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "3911aa5018669ef72af0055c747c9b8a82a070cb36d5c402b9c830499181b346"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "2c3225c50af27c058bac01686cd22f45b0c117c98cf73889728f6329a970a5ca"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "1e1e030f70422d4505277b551ec144efcece837ae3975b7897b06fc3399b4c91"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "b4b43cf1832e9b6f348224afc021bdf1a7dac3d9ba211c5b5ceb354ab9768630"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "918c5b30abd9bec40b7dd1501c82b9a4e47268728fbf8e4409261dcc2c4ef18e"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "c3f5662b01f72ce5fac79f99778861c52886c058695620bfad7a63bcff2cdfba"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "45b0bcade93795159ada41a7c3740f34bf49c683a256f231f614dd10d727efa7"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "295dd0927d3cda7ce6e052802b952ba80f5d765d91071b15657463fdee791b89"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "c6890ea8492340c8d042fa9e68336532f20cd9fd70d46e3b7aab0bdbe2ed3982"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "8e2f659b68cca3f74add24ee682387ae57885c983fbd5f2e3ee7a7cde5e85aa9"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "c50f097a77b8761d0c1e6339ac25470cbfbb2a278497406884d77aa1479b6751"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "6f817c13f3b40aec39dde659dc4195ba40afbf86be9293d3c154bdc2df101cdc"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "066068f094a7422a8bf40b25cd7895b76f14ff50dfcb6c4c8fd545c7c6ad83aa"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "2f1e4786116ecf076a862a30c5af052fa4f1094ec252641550d1e37c75c1ebdd"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "0b3a9d87844c36d774c69557320a0340949718af591f3bb350356760837c34d0"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "9270297856c998fddd954acac30985f6a0728335ec7b62d05722e4a5d3d02c70"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "0f3ffec857aa76e339e0e5e1118599a1bf7d8b9df52e8a207de7c298bec53832"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "19cdbcf391f311c17ab6345b2b7c841015d523407eb005bd1348bb08bfaa63d7"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "f12cb62bec4ad5e7568c573f742ff36801b4ef39c298679940444724b8a65c65"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "8f8c0f0494b312eacd1ed1c0a189a4ed121e76a9eed080bfce0908ffd09ef29c"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "e63ed8ffce07b18924dc3c5fea66d738077b5cf1d212cdb8c9ccb57f60f597d5"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "36c19cc9c7841590ca98fd4230245259d96c433dac35ba47c9da508a4d623417"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "65516515e5058b73311ef7e25ecd78edf0ba66ef969f1f8f1acf7e1979732f9f"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "d0ef81faa0c193b33544794ba06f709c8160c6108e39ba7ef415d37cd9db558e"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "9b4856fb9fbfc8b859623f2d5e08af3f8a3684d373be3447e0c55bc0dc112aa3"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "bf46277ee30d6d1bb109fc4da788ccf2ca48e8223c08cfe19346f0d81a3fc4e8"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "f54f9233de318e58a049292eac1ba581dae74d455f69fab95e559f0da509ad11"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "5291fa754d3f4aa919e58f027705adb6a3da4c85407d37c2b8faad45c55d62fe"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "75baae9a4cb598315842eed2fd2515ae10ed4f05542da9c7e1dad57355754576"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "7746b65748d9951ba1deb526be294a0457acf1a69b5a003fc57e88da2037203c"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "afbf376f83ff498fda7ac15ae98e03e6c31e6f7342d005f1c35ad109e7c5191e"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "3a11d3530f84c7ba1c6f2908dced24d9a35d002d981639cbbe2a5a2c2a837946"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "53b37b7772dc46677333b66d5b4399e8d52415073eedcd8811b7501cf13f4b30"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "f3e4d8f76bda6cf131ba6e727f2d6c0b8f3d7b7a175972714fc83e2e7f784b7d"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "85ba0a7cd2b44fc5d2a1d397b1b6c49a8c291a2ad78dc4064e6231bae21a5f4d"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "17e164a8dcdddac1110c5c69b500d6e4228cfa257306df116675d2e5d9ca0adb"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "d5c0a75fbe6befab430fe1729199bd222a41f10cb931c3b2addf4ef8d6c5e179"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "3880af7601524632d1ec32cb483963dffb5c49862a95943d82fedbfb3e018a90"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "6a757db6b734079dce60e04578573461aa5d1fefa784be4314575d1941d7474d"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "020f9452f32b86755da98543bb942370c8e787d60b7b66f1cdf9b0ba0d1e233c"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "f204dc08536ea9dc2cc1abb701f32fb0577381963a015bc1e32220428c0938cf"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "7a60c07cf8c52f1961eb0f1d35b3e3a25dc739d12de3c5225e162621551dcbdd"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "262bdb3fcbe8493e53d32185e52569a46b068b7def128f9182d677586692af05"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "1dcbe786b8b5d9cd38a333ce567a85b1a91eb87d42da465bf724e0c7be35de65"
+    }
+  ],
+  "loader_migration": {
+    "decision": "D-019",
+    "previous_git_commit": "e22a81b0e7018f5c929923f6b0026db0e64df1c5",
+    "migration_git_commit": "394f490f611a84dd293f12fe9b46efb4edbc1022",
+    "previous_checkpoint_sha256": "976420e1bb260f4502e7fa1bd8f0cad7c7237b37684d8f2a6f892a3ebc901381",
+    "previous_identity": {
+      "dataset_sha256": "9a35f1f0336e1c7f7dbcdf4e426cfa608b8392f8ad4f9cf7578d7d32436ae332",
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "source_sha256": {
+        "src/csrv2_repro/sae_train.py": "86c92d21e7cd2ba52dd31af09da6086536a003065dfc3890fd188a8335aeef12",
+        "src/csrv2_repro/sae_pilot.py": "9f87b6a6d917eed63eabbabb3116e3695d166609a2ab1b125b7677ffb88a2cda",
+        "src/csrv2_repro/sae_sampling.py": "4e9870ba9e881f8dda8967e68ae4ec8a75be430bffab3976282190ed8b72c53a",
+        "src/csrv2_repro/upstream_sae.py": "2b4c5caf7e13de5a76d590a39e4c80466bb0bf9bbb6596350e260415cf9be3d8",
+        "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+        "src/csrv2_repro/splits.py": "dfcff404f7ed00bfc7fb95a8a10f36c5c03824b41b3eb6ba0cfe005e08523f1e",
+        "src/csrv2_repro/common.py": "b25e614f3881b07c97e99f43a0be59f7324701371845a62702efc391ee721a56",
+        "configs/E5_linear_h100.toml": "6ad0352c0de819c4764e9be5a877a5533bcbbaae7d68046728ea84f5a9f643ad",
+        "pyproject.toml": "b80744e0405ceed2ce73576b0f9651888272ca05f3e7a0cca68bd6bea1fb0df2",
+        "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678"
+      },
+      "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b"
+    },
+    "new_identity": {
+      "dataset_sha256": "9a35f1f0336e1c7f7dbcdf4e426cfa608b8392f8ad4f9cf7578d7d32436ae332",
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "source_sha256": {
+        "src/csrv2_repro/sae_train.py": "5558aa9e9f42c62f9d4559a33ee27e66d8a4b3c6127c9e0a944a59e3409043ce",
+        "src/csrv2_repro/sae_pilot.py": "9f87b6a6d917eed63eabbabb3116e3695d166609a2ab1b125b7677ffb88a2cda",
+        "src/csrv2_repro/sae_sampling.py": "4e9870ba9e881f8dda8967e68ae4ec8a75be430bffab3976282190ed8b72c53a",
+        "src/csrv2_repro/upstream_sae.py": "2b4c5caf7e13de5a76d590a39e4c80466bb0bf9bbb6596350e260415cf9be3d8",
+        "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+        "src/csrv2_repro/splits.py": "dfcff404f7ed00bfc7fb95a8a10f36c5c03824b41b3eb6ba0cfe005e08523f1e",
+        "src/csrv2_repro/common.py": "b25e614f3881b07c97e99f43a0be59f7324701371845a62702efc391ee721a56",
+        "configs/E5_linear_h100.toml": "6ad0352c0de819c4764e9be5a877a5533bcbbaae7d68046728ea84f5a9f643ad",
+        "pyproject.toml": "b80744e0405ceed2ce73576b0f9651888272ca05f3e7a0cca68bd6bea1fb0df2",
+        "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678",
+        "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8"
+      },
+      "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b"
+    },
+    "global_step": 309,
+    "training_functions_ast_identical": true,
+    "all_other_previous_source_hashes_identical": true,
+    "checkpoint_backup": "/scratch-shared/scur0944/csrv2/sae_training/E5-linear-h100-bs512-20261112/checkpoint.before-node-local.pth",
+    "schedule_backup": "/scratch-shared/scur0944/csrv2/sae_training/E5-linear-h100-bs512-20261112/schedule.before-node-local.json"
+  }
+}
