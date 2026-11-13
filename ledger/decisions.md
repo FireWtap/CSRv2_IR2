@@ -207,3 +207,20 @@ hashes change, explicitly migrate their identity only after checking unchanged n
 AST and every other previously hashed file; verify all tensor/optimizer/RNG/cursor contents bitwise.
 Do not bypass normal strict resume checks or modify third_party. Source: SURF Snellius filesystems,
 https://servicedesk.surf.nl/wiki/spaces/WIKI/pages/85295828/Snellius%2Bfilesystems . Status: active.
+
+## D-020 (2026-11-13, Samu / codex) Paired full-test and protected E5 evaluation
+User requested both evaluations of the completed D-018 H100 linear head. Freeze checkpoint SHA256
+ a1299d9b0760e75d265ccf6c5e4265743918cca31d8333b58b64910d0057efe3 and evaluate k=2,4,16,64,2560.
+Compute full-test rankings once per task/k, then score both original full test and D-007 test queries:
+20% held-out for the five fallback tasks; unchanged official test for NFCorpus, FiQA2018 and SciFact.
+Keep the full pinned corpus in both. Full-test results include training-query overlap in fallback
+tasks and are an authors-scope diagnostic, not an unbiased generalization result or an assertion
+of exact paper reproduction. Primary generalization results use the protected query set. Reuse
+MTEB 1.38.39 exact search, task-specific identical-ID exclusions and pytrec_eval graded nDCG@10;
+preserve original judgments, including absent corpus documents. Report unrounded task means and
+8-task macro means x100, retaining MTEB-rounded equivalents. Use the original frozen fp32 Qwen
+cache, verified against pinned texts, query/document order and the training corpus fingerprints;
+no backbone inference, training or checkpoint selection. Stage verified caches on node-local NVMe.
+Save rankings and per-query metrics on scratch, and small provenance/summary files under results/E5.
+Use one H100 allocation with a one-hour cap for the 40 cached retrieval runs; no GPU smoke job.
+Status: active.

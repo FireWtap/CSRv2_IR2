@@ -1,0 +1,29 @@
+#!/bin/bash
+#SBATCH --job-name=E5-eval-dual
+#SBATCH --partition=gpu_h100
+#SBATCH --constraint=scratch-node
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=01:00:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+EVAL_COMMIT="${1:?Pass the reviewed commit as argument 1}"
+EVAL_INDEX="${2:?Pass the audited index as argument 2}"
+EVAL_OUTPUT="${3:?Pass the scratch output directory as argument 3}"
+export SLURM_EXPORT_ENV=ALL
+git diff --quiet "$EVAL_COMMIT" -- src configs jobs third_party pyproject.toml uv.lock
+test -z "$(git status --porcelain -- src configs jobs third_party pyproject.toml uv.lock)"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=8
+case "${TMPDIR:-}" in
+    /scratch-node/*) ;;
+    *) echo 'Expected node-local TMPDIR from --constraint=scratch-node' >&2; exit 1 ;;
+esac
+scratch_fs=$(findmnt -n -T "$TMPDIR" -o FSTYPE)
+[[ "$scratch_fs" != gpfs && -n "$scratch_fs" ]]
+srun --export=ALL uv run --frozen --no-sync python -m csrv2_repro.e5_evaluate \
+    --config configs/E5_eval_dual.toml --index "$EVAL_INDEX" --output "$EVAL_OUTPUT" \
+    --stage "$TMPDIR/csrv2-eval-embeddings"
