@@ -1,0 +1,26 @@
+{
+  "reviewed_commit": "b674354d3c22a4ab8f491b4121de2c847d1c3a5b",
+  "clean_environment_launch": "passed",
+  "rejects_shared_tmpdir": true,
+  "command": [
+    "--export=ALL",
+    "uv",
+    "run",
+    "--frozen",
+    "--no-sync",
+    "python",
+    "-m",
+    "csrv2_repro.e5_evaluate",
+    "--config",
+    "configs/E5_eval_dual.toml",
+    "--index",
+    "/scratch/index.json",
+    "--output",
+    "/scratch/output",
+    "--stage",
+    "/scratch-node/test-eval/csrv2-eval-embeddings"
+  ],
+  "unit_tests": "2 passed; graded metrics/subsets/MTEB ranking/ties/zero vectors/cache integrity",
+  "lint": "passed",
+  "shell_syntax": "passed"
+}
