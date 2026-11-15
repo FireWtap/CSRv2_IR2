@@ -1,0 +1,39 @@
+{
+  "job_id": "29279342",
+  "submitted_at_utc": "2026-11-15T17:37:53.471337+00:00",
+  "reviewed_commit": "a10b68b6e8e5dc4b2168620f8a18712454f94e24",
+  "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+  "config": {
+    "exp_id": "E5",
+    "run_name": "author_h100_bs256_dual_fp32",
+    "checkpoint": "/scratch-shared/scur0944/csrv2/sae_training/E5-author-h100-bs256-20261115/checkpoint.pth",
+    "checkpoint_sha256": "10cf3a3eafd2ee74580b49370a2fe7f9883c457ed2cacb72eb7ed23b92158703",
+    "training_dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+    "split_manifest": "results/E3/split_manifest.json",
+    "cache_root": "/scratch-shared/scur0944/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32",
+    "ks": [
+      2,
+      4,
+      16,
+      64,
+      2560
+    ],
+    "tasks": [
+      "ArguAna",
+      "NFCorpus",
+      "CQADupstackGamingRetrieval",
+      "CQADupstackUnixRetrieval",
+      "ClimateFEVERHardNegatives",
+      "FiQA2018",
+      "SCIDOCS",
+      "SciFact"
+    ],
+    "corpus_chunk_size": 50000,
+    "projection_batch_size": 4096
+  },
+  "index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+  "output": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/run",
+  "training_job_id": "29272943",
+  "checkpoint_selection": "final epoch128, fixed budget",
+  "slurm": "JobId=29279342 JobName=E5-eval-author UserId=scur0944(63204) GroupId=scur0944(62738) MCS_label=N/A Priority=104672968 Nice=0 Account=gpuuva090 QOS=normal JobState=PENDING Reason=Priority Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=01:00:00 TimeMin=N/A SubmitTime=2026-11-15T18:37:09 EligibleTime=2026-11-15T18:37:09 AccrueTime=2026-11-15T18:37:09 StartTime=Unknown EndTime=Unknown Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-15T18:37:49 Scheduler=Main Partition=gpu_h100 AllocNode:Sid=int5:2763327 ReqNodeList=(null) ExcNodeList=(null) NodeList= NumNodes=1-1 NumCPUs=16 NumTasks=1 CPUs/Task=16 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=16,mem=180G,node=1,billing=192,gres/cpu=16,gres/gpu=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:1 CoreSpec=* MinCPUsNode=16 MinMemoryTRES=180G MinTmpDiskNode=0 Features=scratch-node DelayBoot=00:00:00 OverSubscribe=NO Exclusive=NO Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/gpfs/home3/scur0944/CSRv2_IR2-E5-H100/jobs/snellius/E5_eval_author.job SubmitLine=sbatch --parsable --export=ALL jobs/snellius/E5_eval_author.job a10b68b6e8e5dc4b2168620f8a18712454f94e24 /scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json /scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/run WorkDir=/gpfs/home3/scur0944/CSRv2_IR2-E5-H100 AdminComment=shared=1,cpu=16,node=1,alloc=int5 StdErr= StdIn=/dev/null StdOut=/gpfs/home3/scur0944/CSRv2_IR2-E5-H100/outputs/slurm/E5-eval-author-29279342.out MemPerTres=gpu:184320 TresPerNode=gres/cpu:16,gres/gpu:1 TresPerTask=cpu=16"
+}
