@@ -141,3 +141,42 @@ class PairFrequencySampler:
             "exact_epoch_frequency_check": True,
             "unique_ids_within_batches": True,
         }
+
+
+class RowFrequencySampler(PairFrequencySampler):
+    """Shuffle the same complete row-frequency pool, as the upstream DataLoader.
+
+Pairs need not co-occur; duplicate appearances are allowed. Self-view positives
+ensure that every row contributes contrastive learning even without a qrel mate.
+"""
+
+    def batches(self, epoch=0):
+        if epoch < 0:
+            raise ValueError("epoch must be nonnegative")
+        rows = np.repeat(np.arange(len(self.expected_counts)), self.expected_counts)
+        generator = np.random.default_rng(np.random.SeedSequence([self.seed, epoch]))
+        generator.shuffle(rows)
+        for start in range(0, len(rows), self.batch_size):
+            yield PackedBatch(tuple(rows[start:start + self.batch_size].tolist()), 0)
+
+    def audit(self, batches):
+        observed = np.zeros_like(self.expected_counts)
+        for batch in batches:
+            if not batch.indices or len(batch.indices) > self.batch_size:
+                raise ValueError("invalid shuffled batch size")
+            np.add.at(observed, list(batch.indices), 1)
+        if not np.array_equal(observed, self.expected_counts):
+            raise ValueError("shuffled epoch frequencies changed")
+        return {
+            "sampler": "row_shuffle", "positive_pairs_in_source": self.pair_count,
+            "singleton_items": len(self.units) - self.pair_count,
+            "row_appearances": int(observed.sum()), "unique_items": len(observed),
+            "max_item_frequency": int(observed.max()), "batch_count": len(batches),
+            "batch_size_counts": dict(sorted(Counter(len(b.indices) for b in batches).items())),
+            "task_row_appearances": {
+                t: int(observed[start:end].sum()) for t, (start, end) in self.task_ranges.items()
+            },
+            "exact_epoch_frequency_check": True,
+            "batches_with_repeated_ids": sum(len(set(b.indices)) < len(b.indices) for b in batches),
+            "unique_ids_within_batches": False,
+        }

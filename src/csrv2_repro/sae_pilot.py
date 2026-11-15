@@ -18,7 +18,13 @@ from .upstream_sae import VerifiedCSR, annealed_k, linear_loss, make_optimizer
 
 
 def _model(cfg, target, device):
-    return VerifiedCSR(
+    model_class = VerifiedCSR
+    if cfg.get("objective", "paper_equations") == "author":
+        from .author_sae import AuthorCSR
+        model_class = AuthorCSR
+    elif cfg.get("objective", "paper_equations") != "paper_equations":
+        raise ValueError("unknown SAE objective")
+    return model_class(
         n_inputs=cfg["embedding_dim"],
         n_latents=cfg["hidden_dim"],
         topk=target,
@@ -28,6 +34,10 @@ def _model(cfg, target, device):
 
 
 def _loss(model, batch, k, cfg):
+    if cfg.get("objective", "paper_equations") == "author":
+        from .author_sae import author_loss
+        return author_loss(model, batch, k, aux_coefficient=cfg["beta"],
+                           cl_coefficient=cfg["gamma"])
     has_positives = bool(batch["positive_mask"].any())
     return linear_loss(
         model,

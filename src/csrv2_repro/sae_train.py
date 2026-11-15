@@ -17,7 +17,7 @@ import torch
 
 from .common import REPO_ROOT, load_config, provenance, write_json
 from .sae_pilot import _loss, _model
-from .sae_sampling import PairFrequencySampler
+from .sae_sampling import PairFrequencySampler, RowFrequencySampler
 from .staged_training_data import StagedRetrievalTrainingDataset
 from .training_data import RetrievalTrainingDataset, collate_training_items
 from .upstream_sae import annealed_k, make_optimizer
@@ -79,7 +79,7 @@ def check_cursor(state, schedule):
 
 def train(cfg, dataset, sampler, schedule, output, identity, source, *,
           device="cuda:0", resume=False, should_stop=lambda: False, stop_after=None,
-          epoch_timings=None):
+          epoch_timings=None, monitor=None):
     """Train one head; a bounded timing run keeps the full training schedule."""
     device = torch.device(device)
     total_steps = sum(s["batch_count"] for s in schedule)
@@ -144,6 +144,8 @@ def train(cfg, dataset, sampler, schedule, output, identity, source, *,
     # Also make initialization recoverable if a signal arrives before the first step.
     if not resume:
         save()
+    if monitor is not None:
+        monitor(model, state["sampler_epoch"], state["global_step"], total_steps)
     for epoch in range(state["sampler_epoch"], cfg["epochs"]):
         if should_stop() or (stop_after is not None and state["global_step"] >= stop_after):
             save()
@@ -201,6 +203,8 @@ def train(cfg, dataset, sampler, schedule, output, identity, source, *,
                 or time.monotonic() - last_checkpoint >= cfg["checkpoint_every_seconds"]
                 or position + 1 == len(batches)):
                 save()
+            if position + 1 == len(batches) and monitor is not None:
+                monitor(model, epoch + 1, state["global_step"], total_steps)
         if epoch_timings is not None:
             epoch_timings.append({"epoch": epoch, "seconds": time.monotonic() - epoch_start})
     save()
@@ -245,6 +249,8 @@ def main():
                         help="train two real epochs, then estimate remaining walltime plus 25%%")
     args = parser.parse_args()
     cfg = load_config(args.config)
+    if cfg.get("sampler", "pair_packed") == "row_shuffle" and cfg.get("objective") != "author":
+        raise ValueError("row shuffling requires the author objective's identity positives")
     if args.calibrate and (args.resume or cfg["epochs"] < 3):
         raise ValueError("calibration requires a fresh run with at least three epochs")
     args.output.mkdir(parents=True, exist_ok=args.resume)
@@ -267,6 +273,7 @@ def main():
     paths = [REPO_ROOT / "src/csrv2_repro" / name for name in (
         "sae_train.py", "sae_pilot.py", "sae_sampling.py", "upstream_sae.py",
         "training_data.py", "splits.py", "common.py", "staged_training_data.py",
+        "author_sae.py", "training_monitor.py",
     )] + [args.config.resolve(), REPO_ROOT / "pyproject.toml", REPO_ROOT / "uv.lock"]
     source["source_sha256"] = {
         str(p.relative_to(REPO_ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths
@@ -287,7 +294,15 @@ def main():
         "dataset_sha256": dataset.dataset_sha256, "manifest_sha256": dataset.manifest_sha256,
         "source_sha256": source["source_sha256"], "upstream_commit": source["upstream_commit"],
     }
-    sampler = PairFrequencySampler(dataset, cfg["batch_size"], cfg["seed"])
+    sampler_name = cfg.get("sampler", "pair_packed")
+    if sampler_name not in {"pair_packed", "row_shuffle"}:
+        raise ValueError("unknown sampler")
+    sampler_class = RowFrequencySampler if sampler_name == "row_shuffle" else PairFrequencySampler
+    sampler = sampler_class(dataset, cfg["batch_size"], cfg["seed"])
+    monitor = None
+    if cfg.get("monitor_validation", False):
+        from .training_monitor import TrainingMonitor
+        monitor = TrainingMonitor(dataset, cfg, args.output)
     # The batch script timestamp includes interpreter/import startup too.
     startup_seconds = (time.time() - float(os.environ["TRAIN_JOB_START_EPOCH"])
                        if "TRAIN_JOB_START_EPOCH" in os.environ
@@ -308,6 +323,7 @@ def main():
     state = train(cfg, dataset, sampler, schedule, args.output, identity, source,
                   resume=args.resume and (args.output / "checkpoint.pth").exists(),
                   should_stop=lambda: bool(stopping), epoch_timings=epoch_timings,
+                  monitor=monitor,
                   stop_after=sum(e["batch_count"] for e in schedule[:2])
                   if args.calibrate else None)
     if args.calibrate and state["sampler_epoch"] == 2 and not stopping:

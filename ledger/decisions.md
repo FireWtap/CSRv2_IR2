@@ -241,3 +241,31 @@ faithful variant should preserve released loss semantics, prove numerical/gradie
 necessary label/split repairs, and use fixed validation plus feature/reconstruction diagnostics;
 this audit does not launch or select that experiment. See results/E5/post_result_audit/findings.json.
 Status: active; supersedes only D-011's qualification of these normalization choices as defects.
+
+## D-022 (2026-11-15, Samu / codex) New author-loss H100 run after collapse audit
+User authorized a new training run with the D-021 corrections. Start a fresh shared linear head from
+seed1227 on the same frozen original Qwen3-4B fp32 cache and D-007 manifest; do not resume or overwrite
+the collapsed checkpoint. Retain 128 epochs, k64-to-2 over 70% of actual steps, lr2e-5/wd1e-4,
+auxk1024/beta0.1/gamma1, no LoRA/AMP/TF32, and the user-requested H100 batch512 and six-hour limit.
+Batch512 remains a deviation from the printed batch256 reference.
+Use a separately named author objective: normalized sparse vectors, temperature0.2, two deterministic
+views with self-positive identity, original positive/negative sum-and-log reduction, and the actual
+upstream variance-normalized auxiliary MSE with its pre-bias/stop-gradient behavior. Extend scalar
+label equality only to direct shared query-group membership and repeated item identity; do not merge
+groups transitively. Unlabeled items, including the five missing-document ArguAna queries, receive
+self-view instance discrimination but no fabricated external positives. This supersedes D-012's
+reconstruction-only rule for this run only; historical paper-equation code/results remain unchanged.
+Restore row-wise shuffling of the same D-013 pair-frequency population; allow repeated item IDs
+within batches and count them correctly. No pair packing or forced in-batch qrel mate. Keep the frozen
+query split, full corpus pool and multi-membership label repair as explicit deviations from upstream.
+Reuse upstream initialization, architecture, scheduler, optimizer epsilon and normalized_mse. Count
+activity on all three k/4k/k training forwards, as released; keep TopK nonmutating and pure inference.
+Handle exactly zero residual variance before division to prevent the upstream nan-gradient corner.
+Validate loss values, parameter gradients and activity counters against actual author functions on
+scalar-label batches, plus singleton/duplicate/multi-membership cases and exact resume tests.
+Record fixed native NFCorpus validation retrieval and training-probe feature/reconstruction diagnostics
+at initialization and each epoch; no test-based tuning or checkpoint selection, final budget unchanged.
+Warnings expose low feature diversity or reconstruction >10x zero baseline; finite-gradient guards
+remain fatal. CPU-only preflight verifies data, all epoch schedules and initial numeric/validation
+behavior. Submit the real job directly with scratch-node NVMe and explicit D-017 arguments, no extra
+GPU smoke allocation. Status: active; new variant, not a claim of exact Table3 reproduction.
