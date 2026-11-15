@@ -25,5 +25,10 @@
   ],
   "full_test_queries": 7344,
   "protected_queries": 2487,
-  "corpus_documents": 240884
+  "corpus_documents": 240884,
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:00:51",
+  "start": "2026-11-13T21:47:07+01:00",
+  "end": "2026-11-13T21:47:58+01:00"
 }

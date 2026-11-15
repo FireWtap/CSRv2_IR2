@@ -1,0 +1,310 @@
+{
+  "verified_at_utc": "2026-11-15T10:30:00.962976+00:00",
+  "evaluator_provenance": {
+    "timestamp_utc": "2026-11-13T20:47:38+00:00",
+    "git_commit": "87a9e12fcfa58ba49c4a9af967f061953dc9ce11",
+    "git_dirty": false,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": "29233990",
+    "host": "gcn77.local.snellius.surf.nl",
+    "gpu": "NVIDIA H100",
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E5",
+      "run_name": "linear_h100_dual_fp32",
+      "checkpoint": "/scratch-shared/scur0944/csrv2/sae_training/E5-linear-h100-bs512-20261112/checkpoint.pth",
+      "checkpoint_sha256": "a1299d9b0760e75d265ccf6c5e4265743918cca31d8333b58b64910d0057efe3",
+      "training_dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "split_manifest": "results/E3/split_manifest.json",
+      "cache_root": "/scratch-shared/scur0944/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32",
+      "ks": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "tasks": [
+        "ArguAna",
+        "NFCorpus",
+        "CQADupstackGamingRetrieval",
+        "CQADupstackUnixRetrieval",
+        "ClimateFEVERHardNegatives",
+        "FiQA2018",
+        "SCIDOCS",
+        "SciFact"
+      ],
+      "corpus_chunk_size": 50000,
+      "projection_batch_size": 4096
+    }
+  },
+  "checkpoint_sha256": "a1299d9b0760e75d265ccf6c5e4265743918cca31d8333b58b64910d0057efe3",
+  "index_sha256": "3382c48dc82d23588c2cee9ce2074ab13e31b94972a82cad6e1b49e8b0f31079",
+  "summary_sha256": "622b33fa04f982bc5206afb846153c51e6462e8443d05c0dd61f3d661eb4798c",
+  "checks": {
+    "completed_zero_exit": true,
+    "all_40_rankings_present": true,
+    "query_and_corpus_id_coverage": true,
+    "graded_ndcg_rescoring": true,
+    "saved_per_query_scores_match": true,
+    "all_80_task_protocol_scores_match": true,
+    "all_10_macro_scores_match": true,
+    "heldout_disjoint_from_training": true,
+    "official_test_protocols_same_queries": true
+  },
+  "artifacts": "/scratch-shared/scur0944/csrv2/evaluation/E5-linear-h100-dual-20261113/run",
+  "rankings": [
+    {
+      "task": "ArguAna",
+      "k": 2,
+      "queries": 1406,
+      "prediction_sha256": "e6d967a5331243cb9aa3a25d7e0e42e369b73be8483750ce2ba663e893bd5a41"
+    },
+    {
+      "task": "ArguAna",
+      "k": 4,
+      "queries": 1406,
+      "prediction_sha256": "941140e38b3bfce036be015954108e8193c4f806c997fda3a97dc12aefac3c2e"
+    },
+    {
+      "task": "ArguAna",
+      "k": 16,
+      "queries": 1406,
+      "prediction_sha256": "385e7f5d02109b00056a92f7e6e61abc43374ab24de84d0bf3531a57985f3ef7"
+    },
+    {
+      "task": "ArguAna",
+      "k": 64,
+      "queries": 1406,
+      "prediction_sha256": "14edb10ac7783dfea3a1ce678e82099c15f1718a29807906764ebfdf71ce72e7"
+    },
+    {
+      "task": "ArguAna",
+      "k": 2560,
+      "queries": 1406,
+      "prediction_sha256": "bf26eea64ce3e1c1f84b7fdce52f6a7375a46b716a1e67989ee134115d6d68d3"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 2,
+      "queries": 323,
+      "prediction_sha256": "5f3fba1d8dc8e6981d782b07f5af0b4523f8b82728d4e124255a47c69b8681df"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 4,
+      "queries": 323,
+      "prediction_sha256": "c671385e30120e7d2e79832ad7942b3887c3abf6b3d8c7149e71c904ab18faed"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 16,
+      "queries": 323,
+      "prediction_sha256": "7b12d38ff0daf6bf2d960d122d834585088023cfdf6a855e7a440f3fe0f278e2"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 64,
+      "queries": 323,
+      "prediction_sha256": "e4fc0bf48d93d17bb0c37ff8060ae15cf42cd3b5d99aab573611deb80370f459"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 2560,
+      "queries": 323,
+      "prediction_sha256": "e3f0738bf19098f216f3e258aee2472f457f1c4f722b155c8ec43549bbb778fa"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 2,
+      "queries": 1595,
+      "prediction_sha256": "0767a58cfb84bf991af16d934f78c5793d1f791993597b8bf29aa7b0a43b0822"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 4,
+      "queries": 1595,
+      "prediction_sha256": "3049657c700760d4ea9bcb4b7aae90862c4155794ef82254f1cd6defa6c6623c"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 16,
+      "queries": 1595,
+      "prediction_sha256": "14c527ecf7df7e9e0fa458e44a2835ba028f826d427a3614f0e40d048c452045"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 64,
+      "queries": 1595,
+      "prediction_sha256": "cc69aa6aa582d359e48c400d5ee2a571602e22a2a2703e76c2754129ca0ac51a"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 2560,
+      "queries": 1595,
+      "prediction_sha256": "76813df6a8c814539bacbe3d8d48ca75815fe78c6f9f5bcb036ef51ef077e870"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 2,
+      "queries": 1072,
+      "prediction_sha256": "edf43631355caf24ff84b1382bad51f850e8612e201d20dae38aae0670bbd44a"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 4,
+      "queries": 1072,
+      "prediction_sha256": "72efa1f53f1d52ac259afe6508adb97c7bcc7755c8357d8c81598ee3da0616f1"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 16,
+      "queries": 1072,
+      "prediction_sha256": "73ca4ffde5d82a81aa42557b631b7579b50d83061152f9a37e7b1d239f2cc922"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 64,
+      "queries": 1072,
+      "prediction_sha256": "5821135a69d0badedc20cae35b08b84d590a08726073be588be4511de439a1a5"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 2560,
+      "queries": 1072,
+      "prediction_sha256": "e2a9af941d224a9b030bd0ea760f06f0174e718635e32365cfada661c4fb4374"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 2,
+      "queries": 1000,
+      "prediction_sha256": "99721fcc0d280d6ec3bfa97d7ca3027b91e819b4343b412d3c7c97dfdda96504"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 4,
+      "queries": 1000,
+      "prediction_sha256": "4fc976afda6f6a2d44d99d4a6d9c2d9db7fdb71ec4563f8c9685cf157e6a23a4"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 16,
+      "queries": 1000,
+      "prediction_sha256": "2180921d78d6ca544b8bc2963280ad49143c6f23eda9416d61f0707d7ce4c65e"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 64,
+      "queries": 1000,
+      "prediction_sha256": "8e47f48cd37ef2eabf96668e22a9ea67378ed6086e8e51fd189ff239cc21ce1d"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 2560,
+      "queries": 1000,
+      "prediction_sha256": "eb8104f42233dfeaef66c74923c2dc3a9da3a4a7f1e9a341ee40b818782ccb46"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 2,
+      "queries": 648,
+      "prediction_sha256": "26cde6e9d5eeb2f969021f020f6de23f5890e09485307a58abfd10d4a734956b"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 4,
+      "queries": 648,
+      "prediction_sha256": "aaccfa47e32befd72f237e779fcff83d1cc77c1287581fb67388db50dd0fd7d7"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 16,
+      "queries": 648,
+      "prediction_sha256": "4f126cebfb5ef1a6521366bd770f50c44de18e2541adffec20136671ec3cb14f"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 64,
+      "queries": 648,
+      "prediction_sha256": "4c6a7108cdf5f24cc5dae0a3912bb359bb52456730cb7c71fd3c8c220ec2fb85"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 2560,
+      "queries": 648,
+      "prediction_sha256": "d9ff9c59571c0425049ac2d0e78023d934059ca7d62ae120d75e7ab2124f1fff"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 2,
+      "queries": 1000,
+      "prediction_sha256": "9cb204b4f0f24663aaf1be3d4ce660054f121a818893514dbc75063de2db2a59"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 4,
+      "queries": 1000,
+      "prediction_sha256": "89ebb5f4f5d035e75e3d0ada986f2881f21bc930b744c40f2b4e7c72d9255ed0"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 16,
+      "queries": 1000,
+      "prediction_sha256": "da85f3ab4b24f0ca3359600112c86ad11e83e880f4df8a91b9db9c7cf5aff256"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 64,
+      "queries": 1000,
+      "prediction_sha256": "768422b1b4aef9611df3b02d80f8f9dccc2d878daf9e0af9715275265d37d74e"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 2560,
+      "queries": 1000,
+      "prediction_sha256": "ace097de9e86dcde2e43fe7ae749776a89a598c07fd259072960e7dd145209af"
+    },
+    {
+      "task": "SciFact",
+      "k": 2,
+      "queries": 300,
+      "prediction_sha256": "2754297eb65e17f14b20e1f5a21d89a456081cdb6540ea80a3c562c3df574989"
+    },
+    {
+      "task": "SciFact",
+      "k": 4,
+      "queries": 300,
+      "prediction_sha256": "b8f5be7dd1d5f4eb1eff8419cfb0ce9bb32bf48b2521e9284d2d7e91e3a75418"
+    },
+    {
+      "task": "SciFact",
+      "k": 16,
+      "queries": 300,
+      "prediction_sha256": "7484d4e84fe08e6c7c0f73b2f2d232d5212fb0c73549e96dca8b8f00d1d17607"
+    },
+    {
+      "task": "SciFact",
+      "k": 64,
+      "queries": 300,
+      "prediction_sha256": "41d090dfd0385e8b3ee3297ab276045fe23c86ba2e90bf3958daec9d03da5c4d"
+    },
+    {
+      "task": "SciFact",
+      "k": 2560,
+      "queries": 300,
+      "prediction_sha256": "6881901ac41f94fca91e5fb2b815eb97c8a05a013bf53ebe7044eb5b495aed84"
+    }
+  ],
+  "caveats": [
+    "Full-test overlaps training queries in five fallback tasks.",
+    "Completion and metric verification do not establish successful reproduction.",
+    "Embedding-health document counts in runtime summary describe the last corpus chunk for multi-chunk tasks."
+  ]
+}
