@@ -1,0 +1,27 @@
+{
+  "reviewed_commit": "c658a3d0e0a3cc274be870f097bbc6f93ef093f2",
+  "clean_environment_fresh_launch": true,
+  "clean_environment_resume_launch": true,
+  "rejects_shared_scratch": true,
+  "preflight_source_hashes_match": true,
+  "full_schedule_verified": true,
+  "tests": "39 passed; actual upstream loss/parameter-gradient/counter parity, singleton/duplicates, zero-variance, row frequencies, exact resume, validation isolation; legacy tests remain green",
+  "lint": "passed",
+  "shell_syntax": "passed",
+  "command": [
+    "--export=ALL",
+    "uv",
+    "run",
+    "--frozen",
+    "--no-sync",
+    "python",
+    "-m",
+    "csrv2_repro.sae_train",
+    "--config",
+    "configs/E5_author_h100.toml",
+    "--output",
+    "/scratch/fresh-output",
+    "--stage-embeddings-to",
+    "/scratch-node/test-author/csrv2-embeddings"
+  ]
+}
