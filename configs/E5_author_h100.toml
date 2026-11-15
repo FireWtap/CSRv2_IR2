@@ -1,5 +1,5 @@
 exp_id = "E5"
-run_name = "author_loss_h100_bs512_fp32"
+run_name = "author_loss_h100_bs256_fp32"
 objective = "author"
 sampler = "row_shuffle"
 monitor_validation = true
@@ -8,7 +8,7 @@ dataset = "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c
 seed = 1227
 embedding_dim = 2560
 hidden_dim = 10240
-batch_size = 512 # Retain user-requested H100 size; paper reference is 256.
+batch_size = 256 # Match the paper reference, per D-023.
 auxk = 1024
 dead_threshold = 30 # Released trainer counts each k/4k/k forward.
 initial_k = 64

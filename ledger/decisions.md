@@ -269,3 +269,13 @@ Warnings expose low feature diversity or reconstruction >10x zero baseline; fini
 remain fatal. CPU-only preflight verifies data, all epoch schedules and initial numeric/validation
 behavior. Submit the real job directly with scratch-node NVMe and explicit D-017 arguments, no extra
 GPU smoke allocation. Status: active; new variant, not a claim of exact Table3 reproduction.
+
+## D-023 (2026-11-15, Samu / codex) Match author-loss batch size to paper
+User explicitly requests batch256. Supersede D-022's retained batch512 for the new author-loss
+run; historical D-018 run/results remain unchanged. Cancel pending job29272641 before editing
+its guarded configuration (confirmed CANCELLED with zero runtime), and submit a fresh run with
+batch256 in a separate scratch directory. Keep 128 epochs, k64-to-2, H100 scratch-node, six-hour
+limit and all other D-022 settings. The same 486688 row appearances yield 1902 batches per epoch
+(1901x256 plus 32), 243456 optimizer steps total; annealing uses the recomputed total steps.
+Recheck the actual full-data schedule and finite first-batch gradients on CPU before submission;
+no extra GPU smoke job. Status: active; supersedes D-022 batch size only.
