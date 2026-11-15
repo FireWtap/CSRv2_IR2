@@ -224,3 +224,20 @@ no backbone inference, training or checkpoint selection. Stage verified caches o
 Save rankings and per-query metrics on scratch, and small provenance/summary files under results/E5.
 Use one H100 allocation with a one-hour cap for the 40 cached retrieval runs; no GPU smoke job.
 Status: active.
+
+## D-021 (2026-11-15, codex) Qualify D-011 after E5 feature-collapse audit
+The completed D-014/D-018 run is a failed literal-equation variant, not a validated reproduction of
+the released author's training recipe. Withdraw the interpretation of cosine/temperature and
+auxiliary variance normalization as established upstream defects: the printed equations omit details,
+while both released text and image trainers deliberately implement these operations. D-011 also
+removed duplicated self-positive views; D-012/D-013 changed singleton supervision and sampling.
+These are material objective choices, distinct from proven label-key, split leakage and mutation bugs.
+The final checkpoint has only 22/10240 features active in its last 30 training batches; same-cache
+NFCorpus validation drops from dense 37.88 to head 4.60 at k2 and 10.77 at k2560. Inference parity is
+exact and collapse was already evident at step309 before storage migration. Do not treat finite
+loss/gradient and checkpoint parity checks as evidence of representation quality or paper fidelity.
+Keep historical artifacts and production training code unchanged. A proposed future implementation-
+faithful variant should preserve released loss semantics, prove numerical/gradient parity, document
+necessary label/split repairs, and use fixed validation plus feature/reconstruction diagnostics;
+this audit does not launch or select that experiment. See results/E5/post_result_audit/findings.json.
+Status: active; supersedes only D-011's qualification of these normalization choices as defects.

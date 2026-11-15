@@ -1,0 +1,2208 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-11-15T10:40:50+00:00",
+    "git_commit": "22e1c1fb20b0e298ac431331e11f1345f3a25a28",
+    "git_dirty": true,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": null,
+    "host": "int6.local.snellius.surf.nl",
+    "gpu": null,
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E5",
+      "run_name": "linear_h100_bs512_fp32",
+      "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "seed": 1227,
+      "embedding_dim": 2560,
+      "hidden_dim": 10240,
+      "batch_size": 512,
+      "auxk": 1024,
+      "dead_threshold": 30,
+      "initial_k": 64,
+      "target_k": 2,
+      "evaluation_k": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "epochs": 128,
+      "lr": 2e-05,
+      "weight_decay": 0.0001,
+      "beta": 0.1,
+      "gamma": 1.0,
+      "cpu_threads": 8,
+      "log_every_steps": 100,
+      "checkpoint_every_steps": 1000,
+      "checkpoint_every_seconds": 600
+    }
+  },
+  "checkpoint": "/scratch-shared/scur0944/csrv2/sae_training/E5-linear-h100-bs512-20261112/checkpoint.before-node-local.pth",
+  "checkpoint_sha256": "976420e1bb260f4502e7fa1bd8f0cad7c7237b37684d8f2a6f892a3ebc901381",
+  "checkpoint_global_step": 309,
+  "script_sha256": "b81c2fa2203d60735ee8061c4f3f8547647a408b9db8edf95dfa85ddb371a03f",
+  "sample": {
+    "policy": "8 positive train pairs and 16 corpus documents per task, seed 20261115",
+    "keys": [
+      [
+        "ArguAna",
+        "query",
+        "test-society-epsihbdns-con02a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "test-society-epsihbdns-con02b"
+      ],
+      [
+        "ArguAna",
+        "query",
+        "test-politics-oepghbrnsl-con04a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "test-politics-oepghbrnsl-con04b"
+      ],
+      [
+        "ArguAna",
+        "query",
+        "test-international-gmehwasr-con04a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "test-international-gmehwasr-con04b"
+      ],
+      [
+        "ArguAna",
+        "query",
+        "test-philosophy-apessghwba-con04a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "test-philosophy-apessghwba-con04b"
+      ],
+      [
+        "ArguAna",
+        "query",
+        "test-international-ssiarcmhb-con05a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "test-international-ssiarcmhb-con05b"
+      ],
+      [
+        "ArguAna",
+        "query",
+        "test-international-eghrhbeusli-con04a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "test-international-eghrhbeusli-con04b"
+      ],
+      [
+        "ArguAna",
+        "query",
+        "test-economy-bhahwbsps-pro02a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "test-economy-bhahwbsps-pro02b"
+      ],
+      [
+        "ArguAna",
+        "query",
+        "test-society-tsmihwurpp-pro02a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "test-society-tsmihwurpp-pro02b"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-law-ilhwpoa9apus-pro01b"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-education-egtyhshs-pro03a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-international-gpglhwtrog-pro01b"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-international-ehbesefe-pro03b"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-international-aaghwsddf-pro02b"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "validation-education-uehwsnwu-pro01a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-economy-beghwprsci-con03a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "test-science-ascidfakhba-con01b"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-religion-msgfhwagcm-con03a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-sport-ohwico-con01b"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "validation-international-ephbesnc-pro03a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-international-elilmhwars-pro03a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-health-mthwhwbpd-con02a"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-free-speech-debate-fchblmdakw-con01b"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-international-ghwfunb-pro04b"
+      ],
+      [
+        "ArguAna",
+        "document",
+        "training-politics-pggvhwass-pro01b"
+      ],
+      [
+        "NFCorpus",
+        "query",
+        "PLAIN-2079"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-4943"
+      ],
+      [
+        "NFCorpus",
+        "query",
+        "PLAIN-576"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-3231"
+      ],
+      [
+        "NFCorpus",
+        "query",
+        "PLAIN-1545"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-3548"
+      ],
+      [
+        "NFCorpus",
+        "query",
+        "PLAIN-1780"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-3795"
+      ],
+      [
+        "NFCorpus",
+        "query",
+        "PLAIN-338"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-2372"
+      ],
+      [
+        "NFCorpus",
+        "query",
+        "PLAIN-265"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-4314"
+      ],
+      [
+        "NFCorpus",
+        "query",
+        "PLAIN-1335"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-4612"
+      ],
+      [
+        "NFCorpus",
+        "query",
+        "PLAIN-1843"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-3215"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-5039"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-5120"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-2910"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-5032"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-3087"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-1494"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-3381"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-4752"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-4753"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-1701"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-4129"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-4918"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-1393"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-1960"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-3161"
+      ],
+      [
+        "NFCorpus",
+        "document",
+        "MED-1622"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "query",
+        "145643"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "162360"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "query",
+        "156728"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "151809"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "query",
+        "119123"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "10318"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "query",
+        "23068"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "11322"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "query",
+        "1878"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "3682"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "query",
+        "138616"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "75291"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "query",
+        "158717"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "135850"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "query",
+        "56872"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "38710"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "155131"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "41127"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "48349"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "4791"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "161182"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "97715"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "17350"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "79554"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "3059"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "81687"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "19872"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "143657"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "82489"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "47801"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "118449"
+      ],
+      [
+        "CQADupstackGamingRetrieval",
+        "document",
+        "161280"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "query",
+        "86296"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "80864"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "query",
+        "77410"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "132256"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "query",
+        "46350"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "55257"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "query",
+        "149694"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "149802"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "query",
+        "66796"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "86606"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "query",
+        "44031"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "36886"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "query",
+        "9361"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "10323"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "query",
+        "41070"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "119502"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "60875"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "55420"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "149936"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "46064"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "73245"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "98157"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "147913"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "100787"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "122854"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "115212"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "60549"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "22571"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "127635"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "102597"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "119318"
+      ],
+      [
+        "CQADupstackUnixRetrieval",
+        "document",
+        "70515"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "query",
+        "2206"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Global_warming"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "query",
+        "2428"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Carbon_dioxide"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "query",
+        "3102"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Fuse_(electrical)"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "query",
+        "1504"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Effects_of_global_warming"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "query",
+        "1705"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Cherry_blossom"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "query",
+        "1653"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Scientific_consensus_on_climate_change"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "query",
+        "2111"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Climate_change_(general_concept)"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "query",
+        "2643"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Climatic_Research_Unit_email_controversy"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Fire_use_module"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "International_Corpus_of_English"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Yesterday,_Today_&_Tomorrow"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Malagasy_hippopotamus"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Captain_Obvious"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Power_supply_rejection_ratio"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Saving_Our_Vanishing_Heritage"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Petar_Gbur\u010dik"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "8th_century_in_Ireland"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Connie_Mack"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "New_Testament_Studies"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "The_Indonesian_Forum_for_Environment"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Confidence_interval"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Enzybiotics"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "Water_block"
+      ],
+      [
+        "ClimateFEVERHardNegatives",
+        "document",
+        "QuickSchools.com"
+      ],
+      [
+        "FiQA2018",
+        "query",
+        "8380"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "112321"
+      ],
+      [
+        "FiQA2018",
+        "query",
+        "10948"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "545491"
+      ],
+      [
+        "FiQA2018",
+        "query",
+        "4396"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "494928"
+      ],
+      [
+        "FiQA2018",
+        "query",
+        "9901"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "94496"
+      ],
+      [
+        "FiQA2018",
+        "query",
+        "5286"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "476260"
+      ],
+      [
+        "FiQA2018",
+        "query",
+        "10214"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "800"
+      ],
+      [
+        "FiQA2018",
+        "query",
+        "7362"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "397166"
+      ],
+      [
+        "FiQA2018",
+        "query",
+        "6767"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "26326"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "442179"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "277752"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "262256"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "5409"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "354383"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "131685"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "380699"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "442951"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "51334"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "453639"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "576131"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "343766"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "530082"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "547804"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "187073"
+      ],
+      [
+        "FiQA2018",
+        "document",
+        "196416"
+      ],
+      [
+        "SCIDOCS",
+        "query",
+        "81da438cb67600f6cb2920021e2327bb4c1d482d"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "f23ecb25c3250fc6e2d3401dc2f54ffd6135ae2e"
+      ],
+      [
+        "SCIDOCS",
+        "query",
+        "071f47b7bc5830643e31dbed82e0375bf9b26559"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "ca56018ed7042d8528b5a7cd8f332c5737b53b1f"
+      ],
+      [
+        "SCIDOCS",
+        "query",
+        "1f10c64bf2069062811209a27cc4ff7b65fa02e9"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "1762baa638866a13dcc6d146fd5a49b36cbd9c30"
+      ],
+      [
+        "SCIDOCS",
+        "query",
+        "4cbd3754645c60ad0c6f792c503be14b99ecd1db"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "d26b70479bc818ef7079732ba014e82368dbf66f"
+      ],
+      [
+        "SCIDOCS",
+        "query",
+        "33812e0c6b8fdc5e414c5eae760e574e5a81190a"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "cbcd9f32b526397f88d18163875d04255e72137f"
+      ],
+      [
+        "SCIDOCS",
+        "query",
+        "2a3b696dccb9e31f0321c83a86f26041c72b1bc9"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "58a64cc6a1dd8269ab19b9de271e202ab3e6de92"
+      ],
+      [
+        "SCIDOCS",
+        "query",
+        "f104a9ec7fd862090a6fa245941842f14e6d9f43"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "a21921eb0c5600562c8dad8e2bc40fff1ec8906b"
+      ],
+      [
+        "SCIDOCS",
+        "query",
+        "e76f37bc17b1b9f2fb4b5296c7282787729523a2"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "dde5c5f6088044ca0f2fa75d251ecff6fd36d46d"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "5bb7da9b268c9a066e2be2e5142e5e2c11630437"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "b5f235b168f3b4364afa84fba11ee0ddd701afe0"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "0f3b8eba6e536215b6f6c727a009c8b44cda0a91"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "ec6012530267dc9d3e59e4bc87d5a65def3e1873"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "fb4e92e1266898152058f9b1f24acd8226ed9249"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "7bdec3d91d8b649f892a779da78428986d8c5e3b"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "926574da942b7b67cd1842777e06c8ec797ab363"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "683a1cab80c2a64e74d41e46c10cacfab1b23696"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "a3e3493bfc56ec35a229eb072813f16936137a4b"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "952e3e6d16c1ac67ee1f63e3e728d5f52378b217"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "65130672f6741b16b0d76fde6ed6c686d5363f4b"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "f4b381f4482586dbdd15fc92bee81ce68bcb6898"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "1717dee0e8785d963e0333a0bb945757444bb651"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "fa310b5c0d5b1466a1234b2bbc396fe8fcf18cad"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "abbb1ed6bd09bbeae2b7f5d438950d774dbfdb42"
+      ],
+      [
+        "SCIDOCS",
+        "document",
+        "659b633ef52a1fd382fe22325c0a5798237662a4"
+      ],
+      [
+        "SciFact",
+        "query",
+        "315"
+      ],
+      [
+        "SciFact",
+        "document",
+        "3701541"
+      ],
+      [
+        "SciFact",
+        "query",
+        "123"
+      ],
+      [
+        "SciFact",
+        "document",
+        "4883040"
+      ],
+      [
+        "SciFact",
+        "query",
+        "676"
+      ],
+      [
+        "SciFact",
+        "document",
+        "857189"
+      ],
+      [
+        "SciFact",
+        "query",
+        "506"
+      ],
+      [
+        "SciFact",
+        "document",
+        "7433668"
+      ],
+      [
+        "SciFact",
+        "query",
+        "1133"
+      ],
+      [
+        "SciFact",
+        "document",
+        "24142891"
+      ],
+      [
+        "SciFact",
+        "query",
+        "1159"
+      ],
+      [
+        "SciFact",
+        "document",
+        "12584053"
+      ],
+      [
+        "SciFact",
+        "query",
+        "860"
+      ],
+      [
+        "SciFact",
+        "document",
+        "16066726"
+      ],
+      [
+        "SciFact",
+        "query",
+        "1378"
+      ],
+      [
+        "SciFact",
+        "document",
+        "2488880"
+      ],
+      [
+        "SciFact",
+        "document",
+        "20288322"
+      ],
+      [
+        "SciFact",
+        "document",
+        "15928989"
+      ],
+      [
+        "SciFact",
+        "document",
+        "35149431"
+      ],
+      [
+        "SciFact",
+        "document",
+        "2820454"
+      ],
+      [
+        "SciFact",
+        "document",
+        "22963769"
+      ],
+      [
+        "SciFact",
+        "document",
+        "25900857"
+      ],
+      [
+        "SciFact",
+        "document",
+        "31682248"
+      ],
+      [
+        "SciFact",
+        "document",
+        "28937856"
+      ],
+      [
+        "SciFact",
+        "document",
+        "22908536"
+      ],
+      [
+        "SciFact",
+        "document",
+        "4300851"
+      ],
+      [
+        "SciFact",
+        "document",
+        "22038539"
+      ],
+      [
+        "SciFact",
+        "document",
+        "8327914"
+      ],
+      [
+        "SciFact",
+        "document",
+        "3588621"
+      ],
+      [
+        "SciFact",
+        "document",
+        "40476126"
+      ],
+      [
+        "SciFact",
+        "document",
+        "34034749"
+      ],
+      [
+        "SciFact",
+        "document",
+        "15337254"
+      ]
+    ],
+    "rows": 256,
+    "pairs": 64
+  },
+  "initial": {
+    "input_norm": {
+      "min": 0.9999998211860657,
+      "median": 1.0,
+      "mean": 1.0,
+      "max": 1.0000001192092896
+    },
+    "zero_reconstruction_mse": 0.0003906250058207661,
+    "centered_reconstruction_mse": 0.00033070199424400926,
+    "encoder_row_norm": {
+      "min": 0.5568163394927979,
+      "median": 0.5773093104362488,
+      "mean": 0.5773189067840576,
+      "max": 0.5966203212738037
+    },
+    "pre_bias_norm": 0.0,
+    "latent_bias": {
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "positive_preactivations": {
+      "min": 5003.0,
+      "median": 5120.0,
+      "mean": 5121.20703125,
+      "max": 5254.0
+    },
+    "stored_active_last30": 10240,
+    "encoder_rows_norm_above_1e_minus6": 10240,
+    "per_k": {
+      "2": {
+        "norm": {
+          "min": 0.0516575388610363,
+          "median": 0.06034437194466591,
+          "mean": 0.060700103640556335,
+          "max": 0.0748453438282013
+        },
+        "nonzeros": {
+          "min": 2.0,
+          "median": 2.0,
+          "mean": 2.0,
+          "max": 2.0
+        },
+        "union_active_features": 435,
+        "distinct_supports": 256,
+        "most_common_support_count": 1,
+        "busiest_features": [
+          {
+            "feature": 9401,
+            "rows": 8
+          },
+          {
+            "feature": 7365,
+            "rows": 4
+          },
+          {
+            "feature": 8584,
+            "rows": 4
+          },
+          {
+            "feature": 6969,
+            "rows": 3
+          },
+          {
+            "feature": 6828,
+            "rows": 3
+          },
+          {
+            "feature": 5616,
+            "rows": 3
+          },
+          {
+            "feature": 8301,
+            "rows": 3
+          },
+          {
+            "feature": 3273,
+            "rows": 3
+          },
+          {
+            "feature": 4672,
+            "rows": 3
+          },
+          {
+            "feature": 2898,
+            "rows": 3
+          }
+        ],
+        "reconstruction_mse": 0.0003882207383867353,
+        "largest_coordinate_energy_fraction": {
+          "min": 0.5005673766136169,
+          "median": 0.5290240049362183,
+          "mean": 0.5354171991348267,
+          "max": 0.7191317081451416
+        },
+        "positive_pair_cosine": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.09654543548822403,
+          "max": 0.5865120887756348
+        },
+        "mean_offdiagonal_cosine": 0.0017739408156451056
+      },
+      "4": {
+        "norm": {
+          "min": 0.07228248566389084,
+          "median": 0.08179417997598648,
+          "mean": 0.0823637992143631,
+          "max": 0.09624738991260529
+        },
+        "nonzeros": {
+          "min": 4.0,
+          "median": 4.0,
+          "mean": 4.0,
+          "max": 4.0
+        },
+        "union_active_features": 800,
+        "distinct_supports": 256,
+        "most_common_support_count": 1,
+        "busiest_features": [
+          {
+            "feature": 9401,
+            "rows": 11
+          },
+          {
+            "feature": 5616,
+            "rows": 5
+          },
+          {
+            "feature": 9923,
+            "rows": 5
+          },
+          {
+            "feature": 2898,
+            "rows": 4
+          },
+          {
+            "feature": 4937,
+            "rows": 4
+          },
+          {
+            "feature": 4672,
+            "rows": 4
+          },
+          {
+            "feature": 6828,
+            "rows": 4
+          },
+          {
+            "feature": 6969,
+            "rows": 4
+          },
+          {
+            "feature": 1953,
+            "rows": 4
+          },
+          {
+            "feature": 7365,
+            "rows": 4
+          }
+        ],
+        "reconstruction_mse": 0.00038621548446826637,
+        "largest_coordinate_energy_fraction": {
+          "min": 0.253031849861145,
+          "median": 0.28440412878990173,
+          "mean": 0.2911573350429535,
+          "max": 0.4665801227092743
+        },
+        "positive_pair_cosine": {
+          "min": 0.0,
+          "median": 0.0,
+          "mean": 0.1125069409608841,
+          "max": 0.5618865489959717
+        },
+        "mean_offdiagonal_cosine": 0.002749310287774778
+      },
+      "16": {
+        "norm": {
+          "min": 0.13759177923202515,
+          "median": 0.14831958711147308,
+          "mean": 0.14821186661720276,
+          "max": 0.1600283980369568
+        },
+        "nonzeros": {
+          "min": 16.0,
+          "median": 16.0,
+          "mean": 16.0,
+          "max": 16.0
+        },
+        "union_active_features": 2377,
+        "distinct_supports": 256,
+        "most_common_support_count": 1,
+        "busiest_features": [
+          {
+            "feature": 9401,
+            "rows": 18
+          },
+          {
+            "feature": 8584,
+            "rows": 16
+          },
+          {
+            "feature": 5616,
+            "rows": 14
+          },
+          {
+            "feature": 9923,
+            "rows": 13
+          },
+          {
+            "feature": 6519,
+            "rows": 12
+          },
+          {
+            "feature": 6772,
+            "rows": 11
+          },
+          {
+            "feature": 10113,
+            "rows": 11
+          },
+          {
+            "feature": 5456,
+            "rows": 11
+          },
+          {
+            "feature": 2601,
+            "rows": 10
+          },
+          {
+            "feature": 8301,
+            "rows": 10
+          }
+        ],
+        "reconstruction_mse": 0.0003764977736864239,
+        "largest_coordinate_energy_fraction": {
+          "min": 0.06898399442434311,
+          "median": 0.08819136768579483,
+          "mean": 0.09023992717266083,
+          "max": 0.1621483862400055
+        },
+        "positive_pair_cosine": {
+          "min": 0.0,
+          "median": 0.1377539336681366,
+          "mean": 0.17435236275196075,
+          "max": 0.5830100178718567
+        },
+        "mean_offdiagonal_cosine": 0.007554439469879748
+      },
+      "64": {
+        "norm": {
+          "min": 0.24712850153446198,
+          "median": 0.258664608001709,
+          "mean": 0.25872620940208435,
+          "max": 0.27542513608932495
+        },
+        "nonzeros": {
+          "min": 64.0,
+          "median": 64.0,
+          "mean": 64.0,
+          "max": 64.0
+        },
+        "union_active_features": 5652,
+        "distinct_supports": 256,
+        "most_common_support_count": 1,
+        "busiest_features": [
+          {
+            "feature": 9401,
+            "rows": 38
+          },
+          {
+            "feature": 5616,
+            "rows": 35
+          },
+          {
+            "feature": 5456,
+            "rows": 31
+          },
+          {
+            "feature": 6772,
+            "rows": 27
+          },
+          {
+            "feature": 6519,
+            "rows": 27
+          },
+          {
+            "feature": 10113,
+            "rows": 26
+          },
+          {
+            "feature": 3297,
+            "rows": 26
+          },
+          {
+            "feature": 4672,
+            "rows": 25
+          },
+          {
+            "feature": 8584,
+            "rows": 25
+          },
+          {
+            "feature": 2467,
+            "rows": 24
+          }
+        ],
+        "reconstruction_mse": 0.00034877294092439115,
+        "largest_coordinate_energy_fraction": {
+          "min": 0.02147548273205757,
+          "median": 0.028901098296046257,
+          "mean": 0.029681941494345665,
+          "max": 0.05530769005417824
+        },
+        "positive_pair_cosine": {
+          "min": 0.0,
+          "median": 0.20140472054481506,
+          "mean": 0.21277792751789093,
+          "max": 0.47722798585891724
+        },
+        "mean_offdiagonal_cosine": 0.019954172770182292
+      },
+      "2560": {
+        "norm": {
+          "min": 0.7643742561340332,
+          "median": 0.7871119379997253,
+          "mean": 0.7874726057052612,
+          "max": 0.820464015007019
+        },
+        "nonzeros": {
+          "min": 2560.0,
+          "median": 2560.0,
+          "mean": 2560.0,
+          "max": 2560.0
+        },
+        "union_active_features": 10240,
+        "distinct_supports": 256,
+        "most_common_support_count": 1,
+        "busiest_features": [
+          {
+            "feature": 5456,
+            "rows": 210
+          },
+          {
+            "feature": 2601,
+            "rows": 195
+          },
+          {
+            "feature": 2195,
+            "rows": 193
+          },
+          {
+            "feature": 784,
+            "rows": 189
+          },
+          {
+            "feature": 9973,
+            "rows": 188
+          },
+          {
+            "feature": 4045,
+            "rows": 188
+          },
+          {
+            "feature": 6772,
+            "rows": 188
+          },
+          {
+            "feature": 2467,
+            "rows": 184
+          },
+          {
+            "feature": 8584,
+            "rows": 183
+          },
+          {
+            "feature": 7071,
+            "rows": 182
+          }
+        ],
+        "reconstruction_mse": 0.00013750200741924345,
+        "largest_coordinate_energy_fraction": {
+          "min": 0.002225256757810712,
+          "median": 0.003130572382360697,
+          "mean": 0.0032061978708952665,
+          "max": 0.005952521692961454
+        },
+        "positive_pair_cosine": {
+          "min": 0.3343549966812134,
+          "median": 0.5833022594451904,
+          "mean": 0.5934194326400757,
+          "max": 0.8506804704666138
+        },
+        "mean_offdiagonal_cosine": 0.29373704498889397
+      }
+    }
+  },
+  "final": {
+    "input_norm": {
+      "min": 0.9999998211860657,
+      "median": 1.0,
+      "mean": 1.0,
+      "max": 1.0000001192092896
+    },
+    "zero_reconstruction_mse": 0.0003906250058207661,
+    "centered_reconstruction_mse": 0.00033070199424400926,
+    "encoder_row_norm": {
+      "min": 0.33722802996635437,
+      "median": 0.35563331842422485,
+      "mean": 0.368980348110199,
+      "max": 0.6979249119758606
+    },
+    "pre_bias_norm": 0.45617857575416565,
+    "latent_bias": {
+      "min": -0.0032100235112011433,
+      "median": 0.00020046155259478837,
+      "mean": 0.00028440129244700074,
+      "max": 0.009254147298634052
+    },
+    "positive_preactivations": {
+      "min": 4664.0,
+      "median": 4873.0,
+      "mean": 4867.94140625,
+      "max": 5020.0
+    },
+    "stored_active_last30": 123,
+    "encoder_rows_norm_above_1e_minus6": 10240,
+    "per_k": {
+      "2": {
+        "norm": {
+          "min": 0.3320172429084778,
+          "median": 0.4323546886444092,
+          "mean": 0.42993855476379395,
+          "max": 0.5334641337394714
+        },
+        "nonzeros": {
+          "min": 2.0,
+          "median": 2.0,
+          "mean": 2.0,
+          "max": 2.0
+        },
+        "union_active_features": 91,
+        "distinct_supports": 165,
+        "most_common_support_count": 10,
+        "busiest_features": [
+          {
+            "feature": 2467,
+            "rows": 46
+          },
+          {
+            "feature": 7071,
+            "rows": 41
+          },
+          {
+            "feature": 10113,
+            "rows": 33
+          },
+          {
+            "feature": 3297,
+            "rows": 28
+          },
+          {
+            "feature": 3573,
+            "rows": 20
+          },
+          {
+            "feature": 4672,
+            "rows": 20
+          },
+          {
+            "feature": 8584,
+            "rows": 19
+          },
+          {
+            "feature": 7110,
+            "rows": 18
+          },
+          {
+            "feature": 6772,
+            "rows": 17
+          },
+          {
+            "feature": 2090,
+            "rows": 17
+          }
+        ],
+        "reconstruction_mse": 0.000463251955807209,
+        "largest_coordinate_energy_fraction": {
+          "min": 0.5000691413879395,
+          "median": 0.5070242881774902,
+          "mean": 0.5090510249137878,
+          "max": 0.5543134808540344
+        },
+        "positive_pair_cosine": {
+          "min": 0.0,
+          "median": 0.5001327395439148,
+          "mean": 0.3861163854598999,
+          "max": 0.9999547004699707
+        },
+        "mean_offdiagonal_cosine": 0.06685589061063879
+      },
+      "4": {
+        "norm": {
+          "min": 0.4657500982284546,
+          "median": 0.6027202010154724,
+          "mean": 0.600542426109314,
+          "max": 0.7476140260696411
+        },
+        "nonzeros": {
+          "min": 4.0,
+          "median": 4.0,
+          "mean": 4.0,
+          "max": 4.0
+        },
+        "union_active_features": 109,
+        "distinct_supports": 246,
+        "most_common_support_count": 3,
+        "busiest_features": [
+          {
+            "feature": 7071,
+            "rows": 70
+          },
+          {
+            "feature": 2467,
+            "rows": 66
+          },
+          {
+            "feature": 10113,
+            "rows": 53
+          },
+          {
+            "feature": 3297,
+            "rows": 52
+          },
+          {
+            "feature": 4672,
+            "rows": 39
+          },
+          {
+            "feature": 3573,
+            "rows": 37
+          },
+          {
+            "feature": 6772,
+            "rows": 30
+          },
+          {
+            "feature": 7110,
+            "rows": 29
+          },
+          {
+            "feature": 2195,
+            "rows": 29
+          },
+          {
+            "feature": 8584,
+            "rows": 27
+          }
+        ],
+        "reconstruction_mse": 0.00040951502160169184,
+        "largest_coordinate_energy_fraction": {
+          "min": 0.2500970661640167,
+          "median": 0.2598029375076294,
+          "mean": 0.261005163192749,
+          "max": 0.29867953062057495
+        },
+        "positive_pair_cosine": {
+          "min": 0.0,
+          "median": 0.5024218559265137,
+          "mean": 0.46616432070732117,
+          "max": 0.9999443888664246
+        },
+        "mean_offdiagonal_cosine": 0.10345011692421109
+      },
+      "16": {
+        "norm": {
+          "min": 0.8878663778305054,
+          "median": 1.1694879531860352,
+          "mean": 1.160381555557251,
+          "max": 1.4576025009155273
+        },
+        "nonzeros": {
+          "min": 16.0,
+          "median": 16.0,
+          "mean": 16.0,
+          "max": 16.0
+        },
+        "union_active_features": 120,
+        "distinct_supports": 256,
+        "most_common_support_count": 1,
+        "busiest_features": [
+          {
+            "feature": 10113,
+            "rows": 148
+          },
+          {
+            "feature": 7071,
+            "rows": 146
+          },
+          {
+            "feature": 2467,
+            "rows": 136
+          },
+          {
+            "feature": 3297,
+            "rows": 127
+          },
+          {
+            "feature": 4672,
+            "rows": 122
+          },
+          {
+            "feature": 105,
+            "rows": 117
+          },
+          {
+            "feature": 2195,
+            "rows": 105
+          },
+          {
+            "feature": 7110,
+            "rows": 105
+          },
+          {
+            "feature": 3573,
+            "rows": 104
+          },
+          {
+            "feature": 4045,
+            "rows": 98
+          }
+        ],
+        "reconstruction_mse": 0.0008569232886657119,
+        "largest_coordinate_energy_fraction": {
+          "min": 0.06466959416866302,
+          "median": 0.06935178488492966,
+          "mean": 0.06999869644641876,
+          "max": 0.08288673311471939
+        },
+        "positive_pair_cosine": {
+          "min": 0.26098349690437317,
+          "median": 0.6899250745773315,
+          "mean": 0.6501799821853638,
+          "max": 0.9405428171157837
+        },
+        "mean_offdiagonal_cosine": 0.25586344401041666
+      },
+      "64": {
+        "norm": {
+          "min": 1.656607985496521,
+          "median": 2.1809725761413574,
+          "mean": 2.1773557662963867,
+          "max": 2.7986462116241455
+        },
+        "nonzeros": {
+          "min": 64.0,
+          "median": 64.0,
+          "mean": 64.0,
+          "max": 64.0
+        },
+        "union_active_features": 122,
+        "distinct_supports": 247,
+        "most_common_support_count": 7,
+        "busiest_features": [
+          {
+            "feature": 1992,
+            "rows": 234
+          },
+          {
+            "feature": 10113,
+            "rows": 213
+          },
+          {
+            "feature": 7071,
+            "rows": 213
+          },
+          {
+            "feature": 5616,
+            "rows": 210
+          },
+          {
+            "feature": 2467,
+            "rows": 209
+          },
+          {
+            "feature": 4672,
+            "rows": 207
+          },
+          {
+            "feature": 2195,
+            "rows": 206
+          },
+          {
+            "feature": 105,
+            "rows": 206
+          },
+          {
+            "feature": 2090,
+            "rows": 204
+          },
+          {
+            "feature": 9102,
+            "rows": 203
+          }
+        ],
+        "reconstruction_mse": 0.012453071773052216,
+        "largest_coordinate_energy_fraction": {
+          "min": 0.01739264652132988,
+          "median": 0.019868029281497,
+          "mean": 0.019919460639357567,
+          "max": 0.024396298453211784
+        },
+        "positive_pair_cosine": {
+          "min": 0.5712770819664001,
+          "median": 0.8773708343505859,
+          "mean": 0.8642709255218506,
+          "max": 0.984334409236908
+        },
+        "mean_offdiagonal_cosine": 0.5961391074984681
+      },
+      "2560": {
+        "norm": {
+          "min": 2.2554409503936768,
+          "median": 2.9220170974731445,
+          "mean": 2.903461217880249,
+          "max": 3.519963026046753
+        },
+        "nonzeros": {
+          "min": 2560.0,
+          "median": 2560.0,
+          "mean": 2560.0,
+          "max": 2560.0
+        },
+        "union_active_features": 10110,
+        "distinct_supports": 256,
+        "most_common_support_count": 1,
+        "busiest_features": [
+          {
+            "feature": 179,
+            "rows": 256
+          },
+          {
+            "feature": 91,
+            "rows": 256
+          },
+          {
+            "feature": 183,
+            "rows": 256
+          },
+          {
+            "feature": 228,
+            "rows": 256
+          },
+          {
+            "feature": 105,
+            "rows": 256
+          },
+          {
+            "feature": 306,
+            "rows": 256
+          },
+          {
+            "feature": 321,
+            "rows": 256
+          },
+          {
+            "feature": 420,
+            "rows": 256
+          },
+          {
+            "feature": 253,
+            "rows": 256
+          },
+          {
+            "feature": 186,
+            "rows": 256
+          }
+        ],
+        "reconstruction_mse": 0.040592044591903687,
+        "largest_coordinate_energy_fraction": {
+          "min": 0.009307246655225754,
+          "median": 0.011172275058925152,
+          "mean": 0.011181098408997059,
+          "max": 0.013275207951664925
+        },
+        "positive_pair_cosine": {
+          "min": 0.9764991998672485,
+          "median": 0.9871329069137573,
+          "mean": 0.9863181114196777,
+          "max": 0.9948792457580566
+        },
+        "mean_offdiagonal_cosine": 0.9693164301853554
+      }
+    }
+  },
+  "initial_loss": {
+    "components": {
+      "reconstruction": 0.0003882207383867353,
+      "reconstruction_4k": 0.00038266772753559053,
+      "auxiliary": 0.0003882207383867353,
+      "supervised": 2.525658130645752,
+      "total": 2.5261330604553223
+    },
+    "gradient_norms": {
+      "reconstruction": 0.00030417825289843196,
+      "reconstruction_4k": 0.0003000079925645585,
+      "auxiliary": 0.0,
+      "supervised": 0.003374127933185948,
+      "total": 0.0033818074717270386
+    },
+    "raw_vs_cosine_scale_sensitivity": {
+      "0.5": {
+        "raw_dot": 2.525792121887207,
+        "cosine_temperature_point2": 2.2914721965789795
+      },
+      "1.0": {
+        "raw_dot": 2.525658130645752,
+        "cosine_temperature_point2": 2.2914721965789795
+      },
+      "2.0": {
+        "raw_dot": 2.5251212120056152,
+        "cosine_temperature_point2": 2.2914721965789795
+      }
+    },
+    "residual_variance": 0.0003287380968686193,
+    "upstream_aux_value_same_forward": 1.1809422969818115,
+    "aux_normalization_multiplier": 3041.935235147545,
+    "upstream_two_view_cl_controlled_pair_labels": 1.4937678575515747,
+    "eligible_rows": 158,
+    "positive_edges": 586
+  },
+  "final_loss": {
+    "components": {
+      "reconstruction": 0.000463251955807209,
+      "reconstruction_4k": 0.00041820266051217914,
+      "auxiliary": 0.0003059740993194282,
+      "supervised": 2.4933900833129883,
+      "total": 2.49393630027771
+    },
+    "gradient_norms": {
+      "reconstruction": 0.00040223972863422596,
+      "reconstruction_4k": 0.00034669534407264673,
+      "auxiliary": 0.000247762450943448,
+      "supervised": 0.10489896338262754,
+      "total": 0.10468050885342686
+    },
+    "raw_vs_cosine_scale_sensitivity": {
+      "0.5": {
+        "raw_dot": 2.5177011489868164,
+        "cosine_temperature_point2": 1.9349254369735718
+      },
+      "1.0": {
+        "raw_dot": 2.4933900833129883,
+        "cosine_temperature_point2": 1.9349254369735718
+      },
+      "2.0": {
+        "raw_dot": 2.397881031036377,
+        "cosine_temperature_point2": 1.9349254369735718
+      }
+    },
+    "residual_variance": 0.0003362967981956899,
+    "upstream_aux_value_same_forward": 0.9098334908485413,
+    "aux_normalization_multiplier": 2973.5638440961416,
+    "upstream_two_view_cl_controlled_pair_labels": 2.253343105316162,
+    "eligible_rows": 158,
+    "positive_edges": 586
+  },
+  "all_five_k_inference_exact_on_256_rows": true
+}

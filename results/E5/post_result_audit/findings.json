@@ -1,0 +1,138 @@
+{
+  "timestamp_utc": "2026-11-15T10:43:10.089488+00:00",
+  "git_commit": "22e1c1fb20b0e298ac431331e11f1345f3a25a28",
+  "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+  "slurm_job_id": null,
+  "scope": "Read-only CPU diagnosis of completed linear head and paper/released implementation comparison. No optimizer steps, production trainer changes or new SLURM jobs.",
+  "verdict": "The completed head is severely collapsed. The local D-011/D-012 objective is not equivalent to the released author implementation; previous implementation tests did not establish reproduction fidelity or representation quality.",
+  "confirmed": {
+    "final_active_features_last30_batches": 22,
+    "latent_capacity": 10240,
+    "dead_fraction_last30": 0.9978515625,
+    "early_step309_active_features_last30_batches": 123,
+    "sample_rows": 256,
+    "sample_tasks": 8,
+    "sample_source": "8 training positive pairs and 16 corpus documents per task; no test query selection",
+    "k2_union_active_features": 19,
+    "k2_common_feature": {
+      "feature": 183,
+      "rows": 256
+    },
+    "k2_mean_offdiagonal_cosine": 0.9674707749310661,
+    "k2_largest_coordinate_energy": {
+      "min": 0.9337795376777649,
+      "median": 0.9611479640007019,
+      "mean": 0.960902214050293,
+      "max": 0.9785951375961304
+    },
+    "k2_mean_latent_norm": 11.835441589355469,
+    "k2_reconstruction_mse": 0.01299338974058628,
+    "zero_reconstruction_mse": 0.0003906250058207661,
+    "k2_mse_over_zero_baseline": 33.2630772402424,
+    "inference_parity_all_five_k": true,
+    "input_unit_norm": true,
+    "validation": {
+      "dense": 37.882570016991295,
+      "2": 4.598319260567364,
+      "4": 6.037634773871116,
+      "16": 6.015446806155527,
+      "64": 10.74110749184513,
+      "2560": 10.77387752482987
+    },
+    "auxiliary_normalization_multiplier_initial": 3041.935235147545,
+    "auxiliary_normalization_multiplier_final": 126.70841701954517
+  },
+  "recipe_comparison": [
+    {
+      "component": "Sparse architecture/backbone",
+      "paper_or_upstream": "Frozen base Qwen3-4B, tied 2560-to-10240 SAE, TopK+ReLU; no LoRA for linear variant",
+      "ours": "Matches"
+    },
+    {
+      "component": "Paper optimizer/budget",
+      "paper_or_upstream": "Adam lr2e-5, wd1e-4, 128 epochs, auxk1024, beta0.1, gamma1",
+      "ours": "Matches printed settings; Adam epsilon also matches released code"
+    },
+    {
+      "component": "Annealing",
+      "paper_or_upstream": "k_init64 for target<64; linear schedule for 70% of steps",
+      "ours": "Matches for trained target2; no evidence mapping every Table3 row to this one checkpoint"
+    },
+    {
+      "component": "Supervised logits",
+      "paper_or_upstream": "F.normalize(z), temperature0.2; CSR_training.py:315-327",
+      "ours": "Raw dot products without temperature; upstream_sae.py:143",
+      "classification": "Material objective change based on literal Eq7; not an established upstream defect"
+    },
+    {
+      "component": "Contrastive views/candidates",
+      "paper_or_upstream": "Two copies of each deterministic sparse vector, self-view positive; singleton examples can receive instance-discrimination signal",
+      "ours": "One view, no self-positive; unlabeled rows excluded from anchors/candidates under D012",
+      "classification": "Material objective change"
+    },
+    {
+      "component": "Auxiliary loss",
+      "paper_or_upstream": "Residual MSE divided by residual batch variance; CSR_training.py:265-273,391",
+      "ours": "Unnormalized residual MSE and changed pre-bias gradient; upstream_sae.py:192",
+      "classification": "Material effective-weight change; not an established upstream defect"
+    },
+    {
+      "component": "Sampling/labels",
+      "paper_or_upstream": "Flattened pair rows shuffled by DataLoader, scalar labels; label/labels mismatch and membership overwrites are verified defects",
+      "ours": "Distinct-ID pair-packed batches, multi-membership masks, reconstruction-only unlabeled items, D007 held-out queries",
+      "classification": "Mixture of necessary data repairs and new modeling/sampling choices; not upstream-equivalent"
+    },
+    {
+      "component": "Batch size",
+      "paper_or_upstream": "256 in printed Qwen table",
+      "ours": "Cap512; actual357/358 on H100, explicitly requested and recorded D018",
+      "classification": "Known deviation"
+    },
+    {
+      "component": "Dead-feature bookkeeping",
+      "paper_or_upstream": "Counter updated on each k/4k/k forward; in-place preactivation mutation",
+      "ours": "Counter updated once per optimizer batch, no mutation",
+      "classification": "Mutation repair with additional counter-convention difference"
+    }
+  ],
+  "interpretation": {
+    "strongest_hypothesis": "Raw-dot contrastive learning can exploit norms while retrieval uses cosine; vastly weaker auxiliary scale and removal of instance discrimination are consistent with observed collapse.",
+    "limits": "These changes have not been isolated by controlled retraining, so a unique causal attribution or claim that restoring them reproduces Table3 is not justified. Sample geometry is not a whole-corpus census; stored inactivity counters describe final 30 training batches. Diagnostic losses are evaluated at k2, including on the early checkpoint.",
+    "ruled_out_or_narrowed": "All five k inference outputs match bitwise across training and evaluator on 256 vectors; all sampled cache hashes match training indexes; same-cache dense validation is much stronger; feature collapse had started before node-local migration, whose saved-state parity was previously verified.",
+    "prior_assurance": "Finite gradients, lower training loss and save/load parity were inadequate acceptance criteria; previous confidence in reproduction correctness was too strong."
+  },
+  "next_steps_proposed_not_executed": [
+    "Keep current run as a documented failed literal-equation variant; preserve original author code read-only.",
+    "Build an explicitly named implementation-faithful loss path retaining normalized temperature0.2 logits, two-view self-positives and variance-normalized auxiliary loss; limit repairs to proven defects and clearly record necessary many-to-many label/split differences.",
+    "Prove loss values and gradients match author functions on controlled labeled batches, including singleton behavior and auxiliary terms.",
+    "Use frozen validation queries, effective feature utilization and reconstruction relative to input energy as acceptance checks before another full run; do not choose changes using protected test scores.",
+    "Separate published batch256 reference from user-requested larger-batch experiment; do not assume one target2 head establishes all published per-k training recipes."
+  ],
+  "sources": {
+    "paper_url": "https://arxiv.org/html/2602.05735v1",
+    "paper_sections": [
+      "2 equations2-5",
+      "3.1",
+      "3.2 equation7",
+      "3.3 equation8",
+      "C.1",
+      "C.3 Table7"
+    ],
+    "paper_latex_sha256": "fa483ac9c0db83f2cd42d31d4e8888dd2c2a57fe3fc873fe6ba15619c3eed949",
+    "source_sha256": {
+      "src/csrv2_repro/upstream_sae.py": "2b4c5caf7e13de5a76d590a39e4c80466bb0bf9bbb6596350e260415cf9be3d8",
+      "src/csrv2_repro/sae_train.py": "5558aa9e9f42c62f9d4559a33ee27e66d8a4b3c6127c9e0a944a59e3409043ce",
+      "src/csrv2_repro/sae_sampling.py": "4e9870ba9e881f8dda8967e68ae4ec8a75be430bffab3976282190ed8b72c53a",
+      "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+      "third_party/CSRv2/text/CSR_training.py": "c220bb948b5e27773a44659952bdb8a76bf81ff4f45ebb92892c4b86b076ea9d",
+      "third_party/CSRv2/text/model_zoo.py": "59d9575431f566f034391042665de4d702345f7c82bcd5fce428e071d241ac20",
+      "third_party/CSRv2/text/data_preparation/get_embeddings_for_training.py": "d67c0591300a9b3d9522dec828f11b466f216db5ffc2623d43c41a816bb20576",
+      "third_party/CSRv2/image/main_visual.py": "da8d4708e4569f38f4cc73ab923ac3c7eb8d76dcb79d8217dc7a9f6cdfdf3322"
+    }
+  },
+  "artifacts": {
+    "early_checkpoint_diagnostics.json": "2fa066ffb2cc05a5f63bbe22ac5f52b98eff3689e6a7cf72af4c54fd3f85d641",
+    "checkpoint_diagnostics.json": "5c08bee1f4ff2c053ac84942229dc130f8870e24c1255708a5c2da319a7dd0ab",
+    "validation_comparison.json": "57f8a44caa468573824d85dde19c68389208252b641db8986a379f3eddb7c1a8"
+  }
+}
