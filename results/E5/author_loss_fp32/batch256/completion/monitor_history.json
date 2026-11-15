@@ -1,0 +1,4378 @@
+{
+  "training_provenance": {
+    "timestamp_utc": "2026-11-15T11:32:49+00:00",
+    "git_commit": "d50aaf2e1c092f2280f275883a5edb36885dd82c",
+    "git_dirty": false,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": "29272943",
+    "host": "gcn91.local.snellius.surf.nl",
+    "gpu": "NVIDIA H100",
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E5",
+      "run_name": "author_loss_h100_bs256_fp32",
+      "objective": "author",
+      "sampler": "row_shuffle",
+      "monitor_validation": true,
+      "monitor_task": "NFCorpus",
+      "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "seed": 1227,
+      "embedding_dim": 2560,
+      "hidden_dim": 10240,
+      "batch_size": 256,
+      "auxk": 1024,
+      "dead_threshold": 30,
+      "initial_k": 64,
+      "target_k": 2,
+      "evaluation_k": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "epochs": 128,
+      "lr": 2e-05,
+      "weight_decay": 0.0001,
+      "beta": 0.1,
+      "gamma": 1.0,
+      "cpu_threads": 8,
+      "log_every_steps": 100,
+      "checkpoint_every_steps": 1000,
+      "checkpoint_every_seconds": 600
+    },
+    "reviewed_source_commit": "94bab9fd088323c711b6d4e41dd3623dfc2d1a84",
+    "numeric_policy": {
+      "dtype": "float32",
+      "amp": false,
+      "tf32": false,
+      "deterministic_algorithms": true
+    },
+    "source_sha256": {
+      "src/csrv2_repro/sae_train.py": "2f5481cb791c1997551d21fe23155428eafad13db956c24c3c73d492c1528ebc",
+      "src/csrv2_repro/sae_pilot.py": "4bfdbeefc838356ec571dd628ef9ad657392713fcca414e379f7323aa0dffb48",
+      "src/csrv2_repro/sae_sampling.py": "4935570e5187cefd633f05c2685cf99b125dc33c79b28f8dcfbde33af54ee046",
+      "src/csrv2_repro/upstream_sae.py": "2b4c5caf7e13de5a76d590a39e4c80466bb0bf9bbb6596350e260415cf9be3d8",
+      "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+      "src/csrv2_repro/splits.py": "dfcff404f7ed00bfc7fb95a8a10f36c5c03824b41b3eb6ba0cfe005e08523f1e",
+      "src/csrv2_repro/common.py": "b25e614f3881b07c97e99f43a0be59f7324701371845a62702efc391ee721a56",
+      "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8",
+      "src/csrv2_repro/author_sae.py": "11531f132bff3a3f0c772036c4754b05977074aec0c65b3e02f4cf686dd79493",
+      "src/csrv2_repro/training_monitor.py": "c2d2de33052cb3d85ad4ae6298b748abba5d2bbfcea7aba9b260fe7c920efe22",
+      "configs/E5_author_h100.toml": "e577500bfb72a93ed3ce702b54b7cb1135a5d2c22fd664aa637ced7d40a0c16d",
+      "pyproject.toml": "b80744e0405ceed2ce73576b0f9651888272ca05f3e7a0cca68bd6bea1fb0df2",
+      "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678"
+    },
+    "embedding_staging": [
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/ArguAna/document-8674-90a5dfeca664c2a5.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/7ad810bdb2562e4de08950c65836afd1abf1c805456b818f2f2e51919c769622.npy",
+        "sha256": "7ad810bdb2562e4de08950c65836afd1abf1c805456b818f2f2e51919c769622",
+        "bytes": 88821888,
+        "reused": false,
+        "seconds": 0.6088786699110642
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/ArguAna/query-1406-acce9d6d5b46a398.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/46ed449ca5d396cfdaed7c1108d05b598d811e8a181b088132f3eadcb1c6c279.npy",
+        "sha256": "46ed449ca5d396cfdaed7c1108d05b598d811e8a181b088132f3eadcb1c6c279",
+        "bytes": 14397568,
+        "reused": false,
+        "seconds": 0.3167246429948136
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/NFCorpus/document-3633-60aeb724ae44e5d3.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/34dca91c621992d064b9341508e3078888cf56732b6e491a631cd0d586f24aa0.npy",
+        "sha256": "34dca91c621992d064b9341508e3078888cf56732b6e491a631cd0d586f24aa0",
+        "bytes": 37202048,
+        "reused": false,
+        "seconds": 0.4040740920463577
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/NFCorpus/query-2590-9015ae05a8b58820.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/9e4dbc1ee3ba2aaa95f593a1dd185a87ae7adbda9321f4d5ed43eec7cfe9813d.npy",
+        "sha256": "9e4dbc1ee3ba2aaa95f593a1dd185a87ae7adbda9321f4d5ed43eec7cfe9813d",
+        "bytes": 26521728,
+        "reused": false,
+        "seconds": 0.2031889429781586
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/CQADupstackGamingRetrieval/document-45301-738aca7313273853.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/8b82bc85637bccd29cc0d200f1f08c49c9c1f2029800e1a1d70ffb46c28d9e20.npy",
+        "sha256": "8b82bc85637bccd29cc0d200f1f08c49c9c1f2029800e1a1d70ffb46c28d9e20",
+        "bytes": 463882368,
+        "reused": false,
+        "seconds": 1.6174307150067762
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/CQADupstackGamingRetrieval/query-1595-a5f97f07b77798b9.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/f00972c0ee74f895e9ba3aab02d7b27c26858a8c9a5aff6fcd149a91fc2f3a83.npy",
+        "sha256": "f00972c0ee74f895e9ba3aab02d7b27c26858a8c9a5aff6fcd149a91fc2f3a83",
+        "bytes": 16332928,
+        "reused": false,
+        "seconds": 0.13714886794332415
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/CQADupstackUnixRetrieval/document-47382-fe7a18de9fc5c27a.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/1b5933b7cd79562e7e87ba3322de6e44c15ba341754ab3e491316c034e6cfd10.npy",
+        "sha256": "1b5933b7cd79562e7e87ba3322de6e44c15ba341754ab3e491316c034e6cfd10",
+        "bytes": 485191808,
+        "reused": false,
+        "seconds": 1.3695717289811
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/CQADupstackUnixRetrieval/query-1072-d4dc49a25d6bbcd0.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/c9c7c7741d24517f145970fbf410ccdca2935d256492a5dd10e3f2ea08a25154.npy",
+        "sha256": "c9c7c7741d24517f145970fbf410ccdca2935d256492a5dd10e3f2ea08a25154",
+        "bytes": 10977408,
+        "reused": false,
+        "seconds": 0.11389923898968846
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/ClimateFEVERHardNegatives/document-47416-3c6fee289fc75256.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/3a75defe094a97212f1a2730cc66676556f2bc9d50c3cfa77ddc960357a8a515.npy",
+        "sha256": "3a75defe094a97212f1a2730cc66676556f2bc9d50c3cfa77ddc960357a8a515",
+        "bytes": 485539968,
+        "reused": false,
+        "seconds": 1.3403302480001003
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/ClimateFEVERHardNegatives/query-1000-42ca862eb5d8fdc0.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/0d639bbef3bd27eb4260e39ba580165784c48270f475220baacc7f0cf7b153aa.npy",
+        "sha256": "0d639bbef3bd27eb4260e39ba580165784c48270f475220baacc7f0cf7b153aa",
+        "bytes": 10240128,
+        "reused": false,
+        "seconds": 0.40921760897617787
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/FiQA2018/document-50000-d8f937d190ac2eaf.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/90ce5c30c689b1274f81a14d161d134bf58d944ac4f5970bbc83e1e2aaa4becd.npy",
+        "sha256": "90ce5c30c689b1274f81a14d161d134bf58d944ac4f5970bbc83e1e2aaa4becd",
+        "bytes": 512000128,
+        "reused": false,
+        "seconds": 1.5380724840797484
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/FiQA2018/document-7638-c7a61b5e61b7924a.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/ee4821c75b0e5f1f043f552500a5c59e5da4700b563510f2729c3f967a0a715a.npy",
+        "sha256": "ee4821c75b0e5f1f043f552500a5c59e5da4700b563510f2729c3f967a0a715a",
+        "bytes": 78213248,
+        "reused": false,
+        "seconds": 0.36009997804649174
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/FiQA2018/query-5500-f7e3ca7c3a4b3fc9.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/d4f95088c6ec07f552561545b2f3e629a285db772417fdbd653c4c730e6fd628.npy",
+        "sha256": "d4f95088c6ec07f552561545b2f3e629a285db772417fdbd653c4c730e6fd628",
+        "bytes": 56320128,
+        "reused": false,
+        "seconds": 0.45619032403919846
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/SCIDOCS/document-25657-37d9b2c2f1286949.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/9b01061907aecb59c8477f165fd5530157876c2309c9363291402fe17f1783b8.npy",
+        "sha256": "9b01061907aecb59c8477f165fd5530157876c2309c9363291402fe17f1783b8",
+        "bytes": 262727808,
+        "reused": false,
+        "seconds": 1.1713279340183362
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/SCIDOCS/query-1000-5add3c5a51b1573d.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/578e1bc6e55b9ffb23d9d904a9cc0879bcbd87587af534799a2fd72caa88557a.npy",
+        "sha256": "578e1bc6e55b9ffb23d9d904a9cc0879bcbd87587af534799a2fd72caa88557a",
+        "bytes": 10240128,
+        "reused": false,
+        "seconds": 0.27408213599119335
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/SciFact/document-5183-798c443a8a8531bc.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/0ec4dfee668f23b8bd592ed93572e5860d4530855cbe41378d3c921dd21f01c2.npy",
+        "sha256": "0ec4dfee668f23b8bd592ed93572e5860d4530855cbe41378d3c921dd21f01c2",
+        "bytes": 53074048,
+        "reused": false,
+        "seconds": 0.5771043349523097
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/SciFact/query-809-3f7f2655bc2d42ee.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/365388ca023fd95bfc1bd980df47eece1ff7cdabc2c667133583efd6e481d3a3.npy",
+        "sha256": "365388ca023fd95bfc1bd980df47eece1ff7cdabc2c667133583efd6e481d3a3",
+        "bytes": 8284288,
+        "reused": false,
+        "seconds": 0.2422550889896229
+      },
+      {
+        "source": "/gpfs/scratch1/shared/scur0933/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32/NFCorpus/query-324-4f42ad40d3d86da9.npy",
+        "local": "/scratch-node/scur0944.29272943/csrv2-embeddings/c2397cb14e296091f676f77175f100aafdb3682c6bae0843aa02833abad8f916.npy",
+        "sha256": "c2397cb14e296091f676f77175f100aafdb3682c6bae0843aa02833abad8f916",
+        "bytes": 3317888,
+        "reused": false,
+        "seconds": 0.39447210798971355
+      }
+    ]
+  },
+  "checkpoint_sha256": "10cf3a3eafd2ee74580b49370a2fe7f9883c457ed2cacb72eb7ed23b92158703",
+  "epochs": [
+    {
+      "epoch": 0,
+      "global_step": 0,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 10240,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 2.8560216099934244,
+          "probe_effective_features": 451,
+          "mean_norm": 0.0600878968834877,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003882681776303798,
+          "mse_over_zero_baseline": 0.993966519922517,
+          "mean_offdiagonal_cosine": 0.0011884422863230985
+        },
+        "64": {
+          "ndcg_at_10_x100": 23.745753957706373,
+          "probe_effective_features": 5777,
+          "mean_norm": 0.2587416172027588,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003487672656774521,
+          "mse_over_zero_baseline": 0.8928441868298622,
+          "mean_offdiagonal_cosine": 0.019049992280847885
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 1,
+      "global_step": 1902,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 10217,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.071455792207672,
+          "probe_effective_features": 477,
+          "mean_norm": 0.043134093284606934,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003382659633643925,
+          "mse_over_zero_baseline": 0.8659608533090226,
+          "mean_offdiagonal_cosine": 0.0005843611324534697
+        },
+        "63": {
+          "ndcg_at_10_x100": 14.264799502160935,
+          "probe_effective_features": 7116,
+          "mean_norm": 0.17544013261795044,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003165788948535919,
+          "mse_over_zero_baseline": 0.8104419587486691,
+          "mean_offdiagonal_cosine": 0.0106994769152473
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 2,
+      "global_step": 3804,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 10236,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.029956435915592,
+          "probe_effective_features": 480,
+          "mean_norm": 0.03046448528766632,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00033820848329924047,
+          "mse_over_zero_baseline": 0.8658137043444261,
+          "mean_offdiagonal_cosine": 0.0006035545293022604
+        },
+        "63": {
+          "ndcg_at_10_x100": 12.694534293304887,
+          "probe_effective_features": 7115,
+          "mean_norm": 0.11461158841848373,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003267188440077007,
+          "mse_over_zero_baseline": 0.8364002281963792,
+          "mean_offdiagonal_cosine": 0.009370862736421473
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 3,
+      "global_step": 5706,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 10229,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.539117412780701,
+          "probe_effective_features": 478,
+          "mean_norm": 0.024462677538394928,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003385406162124127,
+          "mse_over_zero_baseline": 0.8666639645894771,
+          "mean_offdiagonal_cosine": 0.000663147720636106
+        },
+        "62": {
+          "ndcg_at_10_x100": 10.841026336804616,
+          "probe_effective_features": 6930,
+          "mean_norm": 0.08297492563724518,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00033170176902785897,
+          "mse_over_zero_baseline": 0.8491565160579009,
+          "mean_offdiagonal_cosine": 0.008628680659275429
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 4,
+      "global_step": 7608,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 10220,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 6.066964998215679,
+          "probe_effective_features": 477,
+          "mean_norm": 0.02214256301522255,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003383711155038327,
+          "mse_over_zero_baseline": 0.8662300427819782,
+          "mean_offdiagonal_cosine": 0.0006761525191512762
+        },
+        "61": {
+          "ndcg_at_10_x100": 10.64648559087478,
+          "probe_effective_features": 6902,
+          "mean_norm": 0.06468284875154495,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003337730886414647,
+          "mse_over_zero_baseline": 0.854459094189717,
+          "mean_offdiagonal_cosine": 0.007884070452521829
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 5,
+      "global_step": 9510,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 10207,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 5.329969574607553,
+          "probe_effective_features": 474,
+          "mean_norm": 0.017780626192688942,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003375666565261781,
+          "mse_over_zero_baseline": 0.8641706278298702,
+          "mean_offdiagonal_cosine": 0.0007223400415158739
+        },
+        "61": {
+          "ndcg_at_10_x100": 9.667105198882954,
+          "probe_effective_features": 6374,
+          "mean_norm": 0.04041828215122223,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000335254444507882,
+          "mse_over_zero_baseline": 0.858251365151236,
+          "mean_offdiagonal_cosine": 0.0056032461278578815
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 6,
+      "global_step": 11412,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 10151,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.715538702944673,
+          "probe_effective_features": 469,
+          "mean_norm": 0.015649747103452682,
+          "zero_vectors": 1,
+          "reconstruction_mse": 0.0003384446317795664,
+          "mse_over_zero_baseline": 0.8664182444450521,
+          "mean_offdiagonal_cosine": 0.000736243117089365
+        },
+        "60": {
+          "ndcg_at_10_x100": 9.670937902156256,
+          "probe_effective_features": 5271,
+          "mean_norm": 0.02880098670721054,
+          "zero_vectors": 1,
+          "reconstruction_mse": 0.0003370961348991841,
+          "mse_over_zero_baseline": 0.8629660924827145,
+          "mean_offdiagonal_cosine": 0.00412283691705442
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 7,
+      "global_step": 13314,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 9768,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.797512852160339,
+          "probe_effective_features": 476,
+          "mean_norm": 0.014540573582053185,
+          "zero_vectors": 1,
+          "reconstruction_mse": 0.0003395364328753203,
+          "mse_over_zero_baseline": 0.8692132552085332,
+          "mean_offdiagonal_cosine": 0.0005554909799613205
+        },
+        "59": {
+          "ndcg_at_10_x100": 9.786635155859106,
+          "probe_effective_features": 4275,
+          "mean_norm": 0.021950501948595047,
+          "zero_vectors": 1,
+          "reconstruction_mse": 0.00033875502413138747,
+          "mse_over_zero_baseline": 0.8672128488538735,
+          "mean_offdiagonal_cosine": 0.003199922337251551
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 8,
+      "global_step": 15216,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 9095,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.763333493328667,
+          "probe_effective_features": 479,
+          "mean_norm": 0.01438459288328886,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00033977540442720056,
+          "mse_over_zero_baseline": 0.8698250223722306,
+          "mean_offdiagonal_cosine": 0.0005906114391252106
+        },
+        "58": {
+          "ndcg_at_10_x100": 9.114036356679671,
+          "probe_effective_features": 3620,
+          "mean_norm": 0.019917137920856476,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00033917289692908525,
+          "mse_over_zero_baseline": 0.8682826032000392,
+          "mean_offdiagonal_cosine": 0.002948148577821021
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 9,
+      "global_step": 17118,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 8032,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.2973187895363,
+          "probe_effective_features": 475,
+          "mean_norm": 0.013934260234236717,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034002630854956806,
+          "mse_over_zero_baseline": 0.8704673369159202,
+          "mean_offdiagonal_cosine": 0.0006182006761139515
+        },
+        "58": {
+          "ndcg_at_10_x100": 8.42718630150898,
+          "probe_effective_features": 3064,
+          "mean_norm": 0.018030155450105667,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00033956795232370496,
+          "mse_over_zero_baseline": 0.8692939449951955,
+          "mean_offdiagonal_cosine": 0.0027928558050417432
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 10,
+      "global_step": 19020,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7401,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.3209826861361345,
+          "probe_effective_features": 477,
+          "mean_norm": 0.01390664279460907,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003396946412976831,
+          "mse_over_zero_baseline": 0.8696182687637468,
+          "mean_offdiagonal_cosine": 0.0006498168496524586
+        },
+        "57": {
+          "ndcg_at_10_x100": 8.810091524434824,
+          "probe_effective_features": 2723,
+          "mean_norm": 0.017782777547836304,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003392633516341448,
+          "mse_over_zero_baseline": 0.8685141672415411,
+          "mean_offdiagonal_cosine": 0.002541174841862099
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 11,
+      "global_step": 20922,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7116,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 5.097635590694338,
+          "probe_effective_features": 477,
+          "mean_norm": 0.014238663949072361,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003395609965082258,
+          "mse_over_zero_baseline": 0.8692761381078342,
+          "mean_offdiagonal_cosine": 0.0006617494657927868
+        },
+        "56": {
+          "ndcg_at_10_x100": 7.979331947397617,
+          "probe_effective_features": 2516,
+          "mean_norm": 0.01794593781232834,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00033914329833351076,
+          "mse_over_zero_baseline": 0.8682068307964976,
+          "mean_offdiagonal_cosine": 0.002707838544658586
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 12,
+      "global_step": 22824,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6945,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.920684035111997,
+          "probe_effective_features": 474,
+          "mean_norm": 0.014025249518454075,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00033933305530808866,
+          "mse_over_zero_baseline": 0.8686926086441784,
+          "mean_offdiagonal_cosine": 0.0007383608350566789
+        },
+        "56": {
+          "ndcg_at_10_x100": 8.240743772549298,
+          "probe_effective_features": 2419,
+          "mean_norm": 0.01751571148633957,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00033893261570483446,
+          "mse_over_zero_baseline": 0.8676674832751232,
+          "mean_offdiagonal_cosine": 0.0025240351172054515
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 13,
+      "global_step": 24726,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6622,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.574592677414702,
+          "probe_effective_features": 473,
+          "mean_norm": 0.01439143531024456,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00033929996425285935,
+          "mse_over_zero_baseline": 0.8686078955440537,
+          "mean_offdiagonal_cosine": 0.0007300806980507046
+        },
+        "55": {
+          "ndcg_at_10_x100": 7.693773079660562,
+          "probe_effective_features": 2268,
+          "mean_norm": 0.01770799234509468,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00033891460043378174,
+          "mse_over_zero_baseline": 0.8676213641819155,
+          "mean_offdiagonal_cosine": 0.0025520689347211054
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 14,
+      "global_step": 26628,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6526,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.4086405141239124,
+          "probe_effective_features": 470,
+          "mean_norm": 0.014567898586392403,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003391960635781288,
+          "mse_over_zero_baseline": 0.868341909820707,
+          "mean_offdiagonal_cosine": 0.000740960065056296
+        },
+        "54": {
+          "ndcg_at_10_x100": 7.947439489208381,
+          "probe_effective_features": 2242,
+          "mean_norm": 0.01789918541908264,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003388073237147182,
+          "mse_over_zero_baseline": 0.8673467357852052,
+          "mean_offdiagonal_cosine": 0.002616405019573137
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 15,
+      "global_step": 28530,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6456,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.221777728531959,
+          "probe_effective_features": 470,
+          "mean_norm": 0.01517798937857151,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000339042249834165,
+          "mse_over_zero_baseline": 0.8679481466420271,
+          "mean_offdiagonal_cosine": 0.0007400811887254902
+        },
+        "54": {
+          "ndcg_at_10_x100": 8.402010247914276,
+          "probe_effective_features": 2193,
+          "mean_norm": 0.01838703453540802,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003386598255019635,
+          "mse_over_zero_baseline": 0.8669691403661797,
+          "mean_offdiagonal_cosine": 0.0025847855736227596
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 16,
+      "global_step": 30432,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6389,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.617586995279939,
+          "probe_effective_features": 475,
+          "mean_norm": 0.015738200396299362,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003415205574128777,
+          "mse_over_zero_baseline": 0.8742926139489917,
+          "mean_offdiagonal_cosine": 0.0007480284746955423
+        },
+        "53": {
+          "ndcg_at_10_x100": 7.972639526742525,
+          "probe_effective_features": 2142,
+          "mean_norm": 0.018985668197274208,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003411262296140194,
+          "mse_over_zero_baseline": 0.8732831347989569,
+          "mean_offdiagonal_cosine": 0.0025087856778911516
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 17,
+      "global_step": 32334,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6426,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.518263292398932,
+          "probe_effective_features": 471,
+          "mean_norm": 0.01590334251523018,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034331544884480536,
+          "mse_over_zero_baseline": 0.8788875359462569,
+          "mean_offdiagonal_cosine": 0.0007303780200434666
+        },
+        "52": {
+          "ndcg_at_10_x100": 8.024506756583577,
+          "probe_effective_features": 2181,
+          "mean_norm": 0.019125252962112427,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034292018972337246,
+          "mse_over_zero_baseline": 0.8778756726104666,
+          "mean_offdiagonal_cosine": 0.0024746231004303576
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 18,
+      "global_step": 34236,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6867,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.090724967850725,
+          "probe_effective_features": 475,
+          "mean_norm": 0.017030902206897736,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034432183019816875,
+          "mse_over_zero_baseline": 0.8814638721724768,
+          "mean_offdiagonal_cosine": 0.0008247646630979052
+        },
+        "52": {
+          "ndcg_at_10_x100": 7.933258043094981,
+          "probe_effective_features": 2298,
+          "mean_norm": 0.020547792315483093,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003438909479882568,
+          "mse_over_zero_baseline": 0.8803608137315391,
+          "mean_offdiagonal_cosine": 0.0026502426932839785
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 19,
+      "global_step": 36138,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6739,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.352696178620696,
+          "probe_effective_features": 473,
+          "mean_norm": 0.016461674124002457,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003433568053878844,
+          "mse_over_zero_baseline": 0.8789934086949616,
+          "mean_offdiagonal_cosine": 0.0008056145088345397
+        },
+        "51": {
+          "ndcg_at_10_x100": 7.960795135335785,
+          "probe_effective_features": 2296,
+          "mean_norm": 0.02002716436982155,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003429266798775643,
+          "mse_over_zero_baseline": 0.8778922874049502,
+          "mean_offdiagonal_cosine": 0.00267942746480306
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 20,
+      "global_step": 38040,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7269,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.944493599662336,
+          "probe_effective_features": 470,
+          "mean_norm": 0.01774260401725769,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034326655440963805,
+          "mse_over_zero_baseline": 0.8787623661940938,
+          "mean_offdiagonal_cosine": 0.0007395734973982269
+        },
+        "50": {
+          "ndcg_at_10_x100": 8.641429855284844,
+          "probe_effective_features": 2621,
+          "mean_norm": 0.021860279142856598,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003427726624067873,
+          "mse_over_zero_baseline": 0.8774980026856363,
+          "mean_offdiagonal_cosine": 0.0028255658991196576
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 21,
+      "global_step": 39942,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6916,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.554986272217767,
+          "probe_effective_features": 467,
+          "mean_norm": 0.017367340624332428,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003431721997912973,
+          "mse_over_zero_baseline": 0.8785208183747408,
+          "mean_offdiagonal_cosine": 0.0008079126769421147
+        },
+        "49": {
+          "ndcg_at_10_x100": 8.309483407652285,
+          "probe_effective_features": 2237,
+          "mean_norm": 0.020947594195604324,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003427329065743834,
+          "mse_over_zero_baseline": 0.8773962277561989,
+          "mean_offdiagonal_cosine": 0.00260776304731182
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 22,
+      "global_step": 41844,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7512,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.916815159153935,
+          "probe_effective_features": 478,
+          "mean_norm": 0.018337735906243324,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003441602748353034,
+          "mse_over_zero_baseline": 0.8810502904497044,
+          "mean_offdiagonal_cosine": 0.0006437427857342888
+        },
+        "49": {
+          "ndcg_at_10_x100": 7.934968605315746,
+          "probe_effective_features": 2601,
+          "mean_norm": 0.022450625896453857,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003436579427216202,
+          "mse_over_zero_baseline": 0.8797643202578378,
+          "mean_offdiagonal_cosine": 0.002625749391667983
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 23,
+      "global_step": 43746,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7110,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.613039180186606,
+          "probe_effective_features": 476,
+          "mean_norm": 0.018103595823049545,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003433155070524663,
+          "mse_over_zero_baseline": 0.8788876849578666,
+          "mean_offdiagonal_cosine": 0.0007518300823136872
+        },
+        "48": {
+          "ndcg_at_10_x100": 7.986793053087658,
+          "probe_effective_features": 2387,
+          "mean_norm": 0.021625664085149765,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034287708695046604,
+          "mse_over_zero_baseline": 0.8777653295134704,
+          "mean_offdiagonal_cosine": 0.0024960922259910433
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 24,
+      "global_step": 45648,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7412,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.486448924084235,
+          "probe_effective_features": 483,
+          "mean_norm": 0.019079290330410004,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034358070115558803,
+          "mse_over_zero_baseline": 0.879566581851742,
+          "mean_offdiagonal_cosine": 0.0005852886274749158
+        },
+        "47": {
+          "ndcg_at_10_x100": 7.723094251293547,
+          "probe_effective_features": 2679,
+          "mean_norm": 0.022946052253246307,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000343091698596254,
+          "mse_over_zero_baseline": 0.8783147353185008,
+          "mean_offdiagonal_cosine": 0.0025216037151860257
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 25,
+      "global_step": 47550,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7080,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.044534812833094,
+          "probe_effective_features": 484,
+          "mean_norm": 0.0182989202439785,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034247126313857734,
+          "mse_over_zero_baseline": 0.8767264205705163,
+          "mean_offdiagonal_cosine": 0.0006074222863889208
+        },
+        "47": {
+          "ndcg_at_10_x100": 7.019435503756114,
+          "probe_effective_features": 2461,
+          "mean_norm": 0.021697688847780228,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034204215626232326,
+          "mse_over_zero_baseline": 0.875627906983675,
+          "mean_offdiagonal_cosine": 0.0023979860193589155
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 26,
+      "global_step": 49452,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6926,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.607784636641136,
+          "probe_effective_features": 482,
+          "mean_norm": 0.017702676355838776,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003434400714468211,
+          "mse_over_zero_baseline": 0.8792065698026632,
+          "mean_offdiagonal_cosine": 0.0006265443914076861
+        },
+        "46": {
+          "ndcg_at_10_x100": 7.938008327966441,
+          "probe_effective_features": 2328,
+          "mean_norm": 0.020834002643823624,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034304053406231105,
+          "mse_over_zero_baseline": 0.8781837541135586,
+          "mean_offdiagonal_cosine": 0.002403587453505572
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 27,
+      "global_step": 51354,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6844,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.524434003121761,
+          "probe_effective_features": 469,
+          "mean_norm": 0.017652448266744614,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003426664916332811,
+          "mse_over_zero_baseline": 0.8772262055095106,
+          "mean_offdiagonal_cosine": 0.001063074785120347
+        },
+        "45": {
+          "ndcg_at_10_x100": 7.999502699834992,
+          "probe_effective_features": 2247,
+          "mean_norm": 0.0209052637219429,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000342262297635898,
+          "mse_over_zero_baseline": 0.8761914688916286,
+          "mean_offdiagonal_cosine": 0.0026652237948249368
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 28,
+      "global_step": 53256,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6699,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.479324417990445,
+          "probe_effective_features": 475,
+          "mean_norm": 0.017028195783495903,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034202332608401775,
+          "mse_over_zero_baseline": 0.8755797017279312,
+          "mean_offdiagonal_cosine": 0.0007760487350763059
+        },
+        "45": {
+          "ndcg_at_10_x100": 7.602060251646106,
+          "probe_effective_features": 2167,
+          "mean_norm": 0.020285334438085556,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034162888186983764,
+          "mse_over_zero_baseline": 0.874569924554677,
+          "mean_offdiagonal_cosine": 0.0023557504018147787
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 29,
+      "global_step": 55158,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6595,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.971125884149423,
+          "probe_effective_features": 479,
+          "mean_norm": 0.01758260279893875,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034355264506302774,
+          "mse_over_zero_baseline": 0.8794947582558579,
+          "mean_offdiagonal_cosine": 0.0006987562366560394
+        },
+        "44": {
+          "ndcg_at_10_x100": 8.145772134304718,
+          "probe_effective_features": 2215,
+          "mean_norm": 0.02085275389254093,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003431530494708568,
+          "mse_over_zero_baseline": 0.8784717935551436,
+          "mean_offdiagonal_cosine": 0.0023570715212354472
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 30,
+      "global_step": 57060,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6971,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.532525599589799,
+          "probe_effective_features": 475,
+          "mean_norm": 0.018417498096823692,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034319530823267996,
+          "mse_over_zero_baseline": 0.8785799759837989,
+          "mean_offdiagonal_cosine": 0.0007236567198061476
+        },
+        "43": {
+          "ndcg_at_10_x100": 8.087496002781068,
+          "probe_effective_features": 2396,
+          "mean_norm": 0.022258412092924118,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034272304037585855,
+          "mse_over_zero_baseline": 0.8773709702883516,
+          "mean_offdiagonal_cosine": 0.0025621975169462315
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 31,
+      "global_step": 58962,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7041,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.39533919896969,
+          "probe_effective_features": 480,
+          "mean_norm": 0.018874187022447586,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003439890861045569,
+          "mse_over_zero_baseline": 0.8806120473055237,
+          "mean_offdiagonal_cosine": 0.000699602856355555
+        },
+        "43": {
+          "ndcg_at_10_x100": 7.375261749591488,
+          "probe_effective_features": 2545,
+          "mean_norm": 0.022819537669420242,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003434896934777498,
+          "mse_over_zero_baseline": 0.8793336021999478,
+          "mean_offdiagonal_cosine": 0.0024969208474252737
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 32,
+      "global_step": 60864,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6831,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.4292489351610245,
+          "probe_effective_features": 483,
+          "mean_norm": 0.018175246194005013,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000343432737281546,
+          "mse_over_zero_baseline": 0.8791877943398387,
+          "mean_offdiagonal_cosine": 0.0006053835737938974
+        },
+        "42": {
+          "ndcg_at_10_x100": 7.904501274066752,
+          "probe_effective_features": 2186,
+          "mean_norm": 0.021527182310819626,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003430140786804259,
+          "mse_over_zero_baseline": 0.8781160283369418,
+          "mean_offdiagonal_cosine": 0.002248255879271264
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 33,
+      "global_step": 62766,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6805,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 5.041397027260905,
+          "probe_effective_features": 480,
+          "mean_norm": 0.01896636188030243,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003431169898249209,
+          "mse_over_zero_baseline": 0.8783794808629233,
+          "mean_offdiagonal_cosine": 0.0006109041326186237
+        },
+        "41": {
+          "ndcg_at_10_x100": 7.495409661092718,
+          "probe_effective_features": 2349,
+          "mean_norm": 0.022824225947260857,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034264285932295024,
+          "mse_over_zero_baseline": 0.8771657067959651,
+          "mean_offdiagonal_cosine": 0.0024991367377486884
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 34,
+      "global_step": 64668,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6493,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.751997409608168,
+          "probe_effective_features": 483,
+          "mean_norm": 0.018427684903144836,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034278296516276896,
+          "mse_over_zero_baseline": 0.8775243777405564,
+          "mean_offdiagonal_cosine": 0.0006536890478695141
+        },
+        "40": {
+          "ndcg_at_10_x100": 8.11969930686818,
+          "probe_effective_features": 2156,
+          "mean_norm": 0.021659117192029953,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003423753660172224,
+          "mse_over_zero_baseline": 0.8764809239435059,
+          "mean_offdiagonal_cosine": 0.002270803264543122
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 35,
+      "global_step": 66570,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6707,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.907456939391613,
+          "probe_effective_features": 477,
+          "mean_norm": 0.018378574401140213,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034234102349728346,
+          "mse_over_zero_baseline": 0.8763930070937722,
+          "mean_offdiagonal_cosine": 0.0006023402307547775
+        },
+        "40": {
+          "ndcg_at_10_x100": 6.939309801974283,
+          "probe_effective_features": 2158,
+          "mean_norm": 0.021486634388566017,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034194899490103126,
+          "mse_over_zero_baseline": 0.8753894139023213,
+          "mean_offdiagonal_cosine": 0.0023166735967000327
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 36,
+      "global_step": 68472,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6828,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.451594784735794,
+          "probe_effective_features": 476,
+          "mean_norm": 0.017850926145911217,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003422264999244362,
+          "mse_over_zero_baseline": 0.876099826751652,
+          "mean_offdiagonal_cosine": 0.0007722784491146312
+        },
+        "39": {
+          "ndcg_at_10_x100": 7.407353653430611,
+          "probe_effective_features": 2214,
+          "mean_norm": 0.021028023213148117,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034183383104391396,
+          "mse_over_zero_baseline": 0.8750945944324942,
+          "mean_offdiagonal_cosine": 0.00240016264073989
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 37,
+      "global_step": 70374,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6597,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.8857351119687396,
+          "probe_effective_features": 483,
+          "mean_norm": 0.018137197941541672,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003418144478928298,
+          "mse_over_zero_baseline": 0.875044973566458,
+          "mean_offdiagonal_cosine": 0.0006835142771402995
+        },
+        "38": {
+          "ndcg_at_10_x100": 7.154508235129909,
+          "probe_effective_features": 2158,
+          "mean_norm": 0.02134893275797367,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034142081858590245,
+          "mse_over_zero_baseline": 0.8740372825557399,
+          "mean_offdiagonal_cosine": 0.0022200479226953842
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 38,
+      "global_step": 72276,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6917,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.085916502778083,
+          "probe_effective_features": 478,
+          "mean_norm": 0.018464911729097366,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034274058998562396,
+          "mse_over_zero_baseline": 0.8774158972886816,
+          "mean_offdiagonal_cosine": 0.0006703834907681335
+        },
+        "38": {
+          "ndcg_at_10_x100": 8.253449736482674,
+          "probe_effective_features": 2310,
+          "mean_norm": 0.02172302082180977,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034234250779263675,
+          "mse_over_zero_baseline": 0.87639680688982,
+          "mean_offdiagonal_cosine": 0.0022597457848343196
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 39,
+      "global_step": 74178,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6857,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.808279655369215,
+          "probe_effective_features": 482,
+          "mean_norm": 0.018292712047696114,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003429744974710047,
+          "mse_over_zero_baseline": 0.8780147004423335,
+          "mean_offdiagonal_cosine": 0.0006211561315199908
+        },
+        "37": {
+          "ndcg_at_10_x100": 7.742809452128501,
+          "probe_effective_features": 2208,
+          "mean_norm": 0.021467573940753937,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003425867180339992,
+          "mse_over_zero_baseline": 0.877021985098392,
+          "mean_offdiagonal_cosine": 0.002204125067766975
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 40,
+      "global_step": 76080,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6866,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.465631872428651,
+          "probe_effective_features": 478,
+          "mean_norm": 0.018057862296700478,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003427298506721854,
+          "mse_over_zero_baseline": 0.8773884046466887,
+          "mean_offdiagonal_cosine": 0.0007047615799249387
+        },
+        "36": {
+          "ndcg_at_10_x100": 8.287791868019754,
+          "probe_effective_features": 2187,
+          "mean_norm": 0.021182816475629807,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034234425402246416,
+          "mse_over_zero_baseline": 0.8764012772381116,
+          "mean_offdiagonal_cosine": 0.0022952098472445617
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 41,
+      "global_step": 77982,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6797,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.576571968556536,
+          "probe_effective_features": 480,
+          "mean_norm": 0.018352864310145378,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003423821472097188,
+          "mse_over_zero_baseline": 0.876498283796038,
+          "mean_offdiagonal_cosine": 0.0006324300578996247
+        },
+        "36": {
+          "ndcg_at_10_x100": 7.941536781104498,
+          "probe_effective_features": 2108,
+          "mean_norm": 0.0213641244918108,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034201127709820867,
+          "mse_over_zero_baseline": 0.8755488563247196,
+          "mean_offdiagonal_cosine": 0.0022332542082842658
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 42,
+      "global_step": 79884,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6902,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.290895789069451,
+          "probe_effective_features": 478,
+          "mean_norm": 0.01879238337278366,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034348430926911533,
+          "mse_over_zero_baseline": 0.8793198186260489,
+          "mean_offdiagonal_cosine": 0.0007100713019277536
+        },
+        "35": {
+          "ndcg_at_10_x100": 7.377043308367847,
+          "probe_effective_features": 2167,
+          "mean_norm": 0.022017326205968857,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034308742033317685,
+          "mse_over_zero_baseline": 0.8783037829651865,
+          "mean_offdiagonal_cosine": 0.0023093284345140643
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 43,
+      "global_step": 81786,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7049,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.8220474308157035,
+          "probe_effective_features": 477,
+          "mean_norm": 0.020934930071234703,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003424479509703815,
+          "mse_over_zero_baseline": 0.8766667414208242,
+          "mean_offdiagonal_cosine": 0.0006727176554062787
+        },
+        "34": {
+          "ndcg_at_10_x100": 8.174310596156998,
+          "probe_effective_features": 2571,
+          "mean_norm": 0.025187183171510696,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003419052518438548,
+          "mse_over_zero_baseline": 0.8752774316776182,
+          "mean_offdiagonal_cosine": 0.00428309627607757
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 44,
+      "global_step": 83688,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6950,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.168220662082389,
+          "probe_effective_features": 478,
+          "mean_norm": 0.019801326096057892,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034326291643083096,
+          "mse_over_zero_baseline": 0.8787530529684864,
+          "mean_offdiagonal_cosine": 0.0007442726808435776
+        },
+        "34": {
+          "ndcg_at_10_x100": 7.071685917091353,
+          "probe_effective_features": 2259,
+          "mean_norm": 0.02319549024105072,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003428396303206682,
+          "mse_over_zero_baseline": 0.8776694405426169,
+          "mean_offdiagonal_cosine": 0.0023479527118159278
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 45,
+      "global_step": 85590,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6994,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.439909221871162,
+          "probe_effective_features": 485,
+          "mean_norm": 0.019485000520944595,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034431059611961246,
+          "mse_over_zero_baseline": 0.8814351129318012,
+          "mean_offdiagonal_cosine": 0.0005897671568627451
+        },
+        "33": {
+          "ndcg_at_10_x100": 7.9747389274861025,
+          "probe_effective_features": 2219,
+          "mean_norm": 0.022721514105796814,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003439064312260598,
+          "mse_over_zero_baseline": 0.8804004508197241,
+          "mean_offdiagonal_cosine": 0.002159403118432737
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 46,
+      "global_step": 87492,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6665,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.194979830813548,
+          "probe_effective_features": 476,
+          "mean_norm": 0.019664868712425232,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003446577175054699,
+          "mse_over_zero_baseline": 0.8823237436663547,
+          "mean_offdiagonal_cosine": 0.0007055965124392042
+        },
+        "32": {
+          "ndcg_at_10_x100": 6.801813975661829,
+          "probe_effective_features": 2060,
+          "mean_norm": 0.0226794071495533,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034427971695549786,
+          "mse_over_zero_baseline": 0.8813560622728458,
+          "mean_offdiagonal_cosine": 0.002262264139512006
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 47,
+      "global_step": 89394,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6658,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.2656630010228795,
+          "probe_effective_features": 470,
+          "mean_norm": 0.01936514303088188,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000343874009558931,
+          "mse_over_zero_baseline": 0.8803174513531111,
+          "mean_offdiagonal_cosine": 0.0009178872201956955
+        },
+        "31": {
+          "ndcg_at_10_x100": 6.924705714270029,
+          "probe_effective_features": 2025,
+          "mean_norm": 0.02223943918943405,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034351416979916394,
+          "mse_over_zero_baseline": 0.8793962615818343,
+          "mean_offdiagonal_cosine": 0.0022317287968654257
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 48,
+      "global_step": 91296,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6574,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.8874961819338263,
+          "probe_effective_features": 473,
+          "mean_norm": 0.019040104001760483,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034312112256884575,
+          "mse_over_zero_baseline": 0.8783900606872133,
+          "mean_offdiagonal_cosine": 0.0008186237484801049
+        },
+        "31": {
+          "ndcg_at_10_x100": 6.575686443189792,
+          "probe_effective_features": 2018,
+          "mean_norm": 0.022135429084300995,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003427435294725001,
+          "mse_over_zero_baseline": 0.8774234223749724,
+          "mean_offdiagonal_cosine": 0.0022697551577698953
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 49,
+      "global_step": 93198,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6485,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.519006248234771,
+          "probe_effective_features": 469,
+          "mean_norm": 0.018915221095085144,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003424805763643235,
+          "mse_over_zero_baseline": 0.8767502624280712,
+          "mean_offdiagonal_cosine": 0.0009676344254437615
+        },
+        "30": {
+          "ndcg_at_10_x100": 6.401722065278017,
+          "probe_effective_features": 1933,
+          "mean_norm": 0.02173829823732376,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003421347064431757,
+          "mse_over_zero_baseline": 0.8758648354431267,
+          "mean_offdiagonal_cosine": 0.0022589566660862342
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 50,
+      "global_step": 95100,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6600,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.517139463057745,
+          "probe_effective_features": 470,
+          "mean_norm": 0.01854844018816948,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003433043311815709,
+          "mse_over_zero_baseline": 0.8788590747288008,
+          "mean_offdiagonal_cosine": 0.0007691514258291207
+        },
+        "29": {
+          "ndcg_at_10_x100": 7.031746410753463,
+          "probe_effective_features": 2031,
+          "mean_norm": 0.02170691080391407,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003429278440307826,
+          "mse_over_zero_baseline": 0.8778952676371445,
+          "mean_offdiagonal_cosine": 0.0023947407217586743
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 51,
+      "global_step": 97002,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6467,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.170208126482352,
+          "probe_effective_features": 473,
+          "mean_norm": 0.01865561492741108,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003428604395594448,
+          "mse_over_zero_baseline": 0.8777227121930911,
+          "mean_offdiagonal_cosine": 0.0008104754429237516
+        },
+        "29": {
+          "ndcg_at_10_x100": 6.709540554193989,
+          "probe_effective_features": 1992,
+          "mean_norm": 0.021591244265437126,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034250892349518836,
+          "mse_over_zero_baseline": 0.8768228310820039,
+          "mean_offdiagonal_cosine": 0.0021773581411324294
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 52,
+      "global_step": 98904,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6914,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.156784714096735,
+          "probe_effective_features": 478,
+          "mean_norm": 0.01983296498656273,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034414316178299487,
+          "mse_over_zero_baseline": 0.8810064810364473,
+          "mean_offdiagonal_cosine": 0.0007903671732135848
+        },
+        "28": {
+          "ndcg_at_10_x100": 6.9079816953655655,
+          "probe_effective_features": 2256,
+          "mean_norm": 0.02310916595160961,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003437319246586412,
+          "mse_over_zero_baseline": 0.8799537140137894,
+          "mean_offdiagonal_cosine": 0.002154249303481158
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 53,
+      "global_step": 100806,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6518,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.995679030830459,
+          "probe_effective_features": 475,
+          "mean_norm": 0.018795549869537354,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003432058438193053,
+          "mse_over_zero_baseline": 0.8786069470851579,
+          "mean_offdiagonal_cosine": 0.0007901504927990483
+        },
+        "27": {
+          "ndcg_at_10_x100": 6.682879277955388,
+          "probe_effective_features": 2010,
+          "mean_norm": 0.021675093099474907,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034286241861991584,
+          "mse_over_zero_baseline": 0.8777277785878215,
+          "mean_offdiagonal_cosine": 0.0022615900226667816
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 54,
+      "global_step": 102708,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6755,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.176440462072971,
+          "probe_effective_features": 477,
+          "mean_norm": 0.020219232887029648,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003428544441703707,
+          "mse_over_zero_baseline": 0.8777073639972901,
+          "mean_offdiagonal_cosine": 0.0008496518228568282
+        },
+        "27": {
+          "ndcg_at_10_x100": 6.797289773247945,
+          "probe_effective_features": 2304,
+          "mean_norm": 0.02362532541155815,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034242772380821407,
+          "mse_over_zero_baseline": 0.8766149598864472,
+          "mean_offdiagonal_cosine": 0.0025040883643954407
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 55,
+      "global_step": 104610,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6726,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.7275194838583525,
+          "probe_effective_features": 480,
+          "mean_norm": 0.02074018120765686,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034360727295279503,
+          "mse_over_zero_baseline": 0.8796346056515782,
+          "mean_offdiagonal_cosine": 0.0008319602293126723
+        },
+        "26": {
+          "ndcg_at_10_x100": 6.831482585832353,
+          "probe_effective_features": 2301,
+          "mean_norm": 0.02424481138586998,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003431605582591146,
+          "mse_over_zero_baseline": 0.8784910160527972,
+          "mean_offdiagonal_cosine": 0.0024683587691363166
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 56,
+      "global_step": 106512,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6722,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.6306465461465605,
+          "probe_effective_features": 479,
+          "mean_norm": 0.02025802806019783,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003427990013733506,
+          "mse_over_zero_baseline": 0.8775654304390337,
+          "mean_offdiagonal_cosine": 0.0008492170595655255
+        },
+        "25": {
+          "ndcg_at_10_x100": 6.990805331560554,
+          "probe_effective_features": 2213,
+          "mean_norm": 0.02392372116446495,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003423329908400774,
+          "mse_over_zero_baseline": 0.8763724434916311,
+          "mean_offdiagonal_cosine": 0.00249023530997482
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 57,
+      "global_step": 108414,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6901,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.827187677233136,
+          "probe_effective_features": 476,
+          "mean_norm": 0.021195095032453537,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003446182527113706,
+          "mse_over_zero_baseline": 0.8822227137949659,
+          "mean_offdiagonal_cosine": 0.0008145369735418582
+        },
+        "25": {
+          "ndcg_at_10_x100": 6.8211135855797,
+          "probe_effective_features": 2290,
+          "mean_norm": 0.025260865688323975,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003440861473791301,
+          "mse_over_zero_baseline": 0.8808605241647285,
+          "mean_offdiagonal_cosine": 0.002654067675272624
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 58,
+      "global_step": 110316,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6856,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.9159909272138917,
+          "probe_effective_features": 474,
+          "mean_norm": 0.02128286473453045,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003442384477239102,
+          "mse_over_zero_baseline": 0.8812504130415557,
+          "mean_offdiagonal_cosine": 0.000829763505973068
+        },
+        "24": {
+          "ndcg_at_10_x100": 7.199638011463643,
+          "probe_effective_features": 2285,
+          "mean_norm": 0.025449402630329132,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034370229695923626,
+          "mse_over_zero_baseline": 0.8798778671044429,
+          "mean_offdiagonal_cosine": 0.0025571486529181986
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 59,
+      "global_step": 112218,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6702,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.3968429854453617,
+          "probe_effective_features": 475,
+          "mean_norm": 0.02106635831296444,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003434449026826769,
+          "mse_over_zero_baseline": 0.8792189377662698,
+          "mean_offdiagonal_cosine": 0.0008786855959424786
+        },
+        "23": {
+          "ndcg_at_10_x100": 6.384190675909912,
+          "probe_effective_features": 2126,
+          "mean_norm": 0.024850960820913315,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003429594507906586,
+          "mse_over_zero_baseline": 0.8779761809412214,
+          "mean_offdiagonal_cosine": 0.002522529340257832
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 60,
+      "global_step": 114120,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7068,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.9692743422497587,
+          "probe_effective_features": 467,
+          "mean_norm": 0.022085662931203842,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034433984546922147,
+          "mse_over_zero_baseline": 0.8815099912656845,
+          "mean_offdiagonal_cosine": 0.0009465666378245634
+        },
+        "22": {
+          "ndcg_at_10_x100": 7.144763656559897,
+          "probe_effective_features": 2358,
+          "mean_norm": 0.026534684002399445,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034375907853245735,
+          "mse_over_zero_baseline": 0.8800232279297229,
+          "mean_offdiagonal_cosine": 0.002761090970506855
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 61,
+      "global_step": 116022,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6673,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.2362115368481663,
+          "probe_effective_features": 476,
+          "mean_norm": 0.020950814709067345,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003432725789025426,
+          "mse_over_zero_baseline": 0.8787777888956996,
+          "mean_offdiagonal_cosine": 0.000787507786470301
+        },
+        "22": {
+          "ndcg_at_10_x100": 6.71285331096728,
+          "probe_effective_features": 2151,
+          "mean_norm": 0.024701133370399475,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003427834890317172,
+          "mse_over_zero_baseline": 0.8775257188450438,
+          "mean_offdiagonal_cosine": 0.0024096526351629517
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 62,
+      "global_step": 117924,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6838,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.9981898913688227,
+          "probe_effective_features": 470,
+          "mean_norm": 0.021467462182044983,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003418761771172285,
+          "mse_over_zero_baseline": 0.875203000378564,
+          "mean_offdiagonal_cosine": 0.000978389908285702
+        },
+        "21": {
+          "ndcg_at_10_x100": 7.327638171278114,
+          "probe_effective_features": 2359,
+          "mean_norm": 0.025960873812437057,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003412934602238238,
+          "mse_over_zero_baseline": 0.8737112451536768,
+          "mean_offdiagonal_cosine": 0.004392638860964308
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 63,
+      "global_step": 119826,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7004,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.891530932624383,
+          "probe_effective_features": 472,
+          "mean_norm": 0.021267160773277283,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034347246401011944,
+          "mse_over_zero_baseline": 0.8792894947634713,
+          "mean_offdiagonal_cosine": 0.0008166832082411822
+        },
+        "20": {
+          "ndcg_at_10_x100": 6.58713436743121,
+          "probe_effective_features": 2290,
+          "mean_norm": 0.025293570011854172,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000342946732416749,
+          "mse_over_zero_baseline": 0.877943621904498,
+          "mean_offdiagonal_cosine": 0.002492790596157897
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 64,
+      "global_step": 121728,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6848,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.26338726697303,
+          "probe_effective_features": 474,
+          "mean_norm": 0.021128207445144653,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034378698910586536,
+          "mse_over_zero_baseline": 0.8800946789965827,
+          "mean_offdiagonal_cosine": 0.0010100652189815745
+        },
+        "20": {
+          "ndcg_at_10_x100": 6.940602399648769,
+          "probe_effective_features": 2214,
+          "mean_norm": 0.024999316781759262,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034328113542869687,
+          "mse_over_zero_baseline": 0.8787996936023281,
+          "mean_offdiagonal_cosine": 0.0025609455856622433
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 65,
+      "global_step": 123630,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6730,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.236746169905,
+          "probe_effective_features": 470,
+          "mean_norm": 0.020416662096977234,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034279777901247144,
+          "mse_over_zero_baseline": 0.8775623011952296,
+          "mean_offdiagonal_cosine": 0.0009315214905084348
+        },
+        "19": {
+          "ndcg_at_10_x100": 6.998479877735871,
+          "probe_effective_features": 2150,
+          "mean_norm": 0.024233810603618622,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034231485915370286,
+          "mse_over_zero_baseline": 0.876326026375204,
+          "mean_offdiagonal_cosine": 0.002645289664174996
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 66,
+      "global_step": 125532,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6691,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.803994681875491,
+          "probe_effective_features": 465,
+          "mean_norm": 0.020232003182172775,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003431864606682211,
+          "mse_over_zero_baseline": 0.8785573262191217,
+          "mean_offdiagonal_cosine": 0.0010429852149065803
+        },
+        "18": {
+          "ndcg_at_10_x100": 7.1765026179203,
+          "probe_effective_features": 2166,
+          "mean_norm": 0.023973986506462097,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003427158808335662,
+          "mse_over_zero_baseline": 0.8773526418603563,
+          "mean_offdiagonal_cosine": 0.0026193889917111865
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 67,
+      "global_step": 127434,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6746,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.8347063418009135,
+          "probe_effective_features": 479,
+          "mean_norm": 0.02044297382235527,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034242685069330037,
+          "mse_over_zero_baseline": 0.8766127247123014,
+          "mean_offdiagonal_cosine": 0.0008381221808639228
+        },
+        "18": {
+          "ndcg_at_10_x100": 7.229864036684989,
+          "probe_effective_features": 2155,
+          "mean_norm": 0.024138789623975754,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034195571788586676,
+          "mse_over_zero_baseline": 0.8754066247432437,
+          "mean_offdiagonal_cosine": 0.002329365412394206
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 68,
+      "global_step": 129336,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6813,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.495100700401847,
+          "probe_effective_features": 471,
+          "mean_norm": 0.020596366375684738,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034304329892620444,
+          "mse_over_zero_baseline": 0.8781908321650203,
+          "mean_offdiagonal_cosine": 0.0008733945734360639
+        },
+        "17": {
+          "ndcg_at_10_x100": 6.731415577885605,
+          "probe_effective_features": 2212,
+          "mean_norm": 0.024323370307683945,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003425664908718318,
+          "mse_over_zero_baseline": 0.876970203564015,
+          "mean_offdiagonal_cosine": 0.0023946331996543735
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 69,
+      "global_step": 131238,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7378,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.097445262383863,
+          "probe_effective_features": 469,
+          "mean_norm": 0.022605646401643753,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003428047930356115,
+          "mse_over_zero_baseline": 0.8775802570942006,
+          "mean_offdiagonal_cosine": 0.0009692168703266218
+        },
+        "16": {
+          "ndcg_at_10_x100": 6.798214665352352,
+          "probe_effective_features": 2401,
+          "mean_norm": 0.027733154594898224,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034212166792713106,
+          "mse_over_zero_baseline": 0.8758314568425498,
+          "mean_offdiagonal_cosine": 0.0026945385278439988
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 70,
+      "global_step": 133140,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7456,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.08806094217804,
+          "probe_effective_features": 471,
+          "mean_norm": 0.022818012163043022,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034353494993411005,
+          "mse_over_zero_baseline": 0.8794494587265036,
+          "mean_offdiagonal_cosine": 0.0009582012307410146
+        },
+        "16": {
+          "ndcg_at_10_x100": 7.4905666035532334,
+          "probe_effective_features": 2401,
+          "mean_norm": 0.027920430526137352,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003428597701713443,
+          "mse_over_zero_baseline": 0.8777209985595793,
+          "mean_offdiagonal_cosine": 0.0027150434606215534
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 71,
+      "global_step": 135042,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7393,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.0390740626977175,
+          "probe_effective_features": 473,
+          "mean_norm": 0.022455105558037758,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003440325672272593,
+          "mse_over_zero_baseline": 0.880723358977983,
+          "mean_offdiagonal_cosine": 0.0009827459559721104
+        },
+        "15": {
+          "ndcg_at_10_x100": 6.854695044604157,
+          "probe_effective_features": 2241,
+          "mean_norm": 0.02744591422379017,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034339443664066494,
+          "mse_over_zero_baseline": 0.8790897447006443,
+          "mean_offdiagonal_cosine": 0.002666818861867867
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 72,
+      "global_step": 136944,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7510,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.085891050869192,
+          "probe_effective_features": 474,
+          "mean_norm": 0.022936172783374786,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003434023819863796,
+          "mse_over_zero_baseline": 0.8791100847853708,
+          "mean_offdiagonal_cosine": 0.0009185847114114201
+        },
+        "14": {
+          "ndcg_at_10_x100": 6.7617697567738535,
+          "probe_effective_features": 2234,
+          "mean_norm": 0.028229791671037674,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000342729123076424,
+          "mse_over_zero_baseline": 0.8773865420015672,
+          "mean_offdiagonal_cosine": 0.0027296935810762293
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 73,
+      "global_step": 138846,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7482,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.80278165199614,
+          "probe_effective_features": 469,
+          "mean_norm": 0.022697482258081436,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000344467960530892,
+          "mse_over_zero_baseline": 0.8818379658186739,
+          "mean_offdiagonal_cosine": 0.0009929960849238376
+        },
+        "13": {
+          "ndcg_at_10_x100": 6.430588964240025,
+          "probe_effective_features": 2151,
+          "mean_norm": 0.027739431709051132,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034382668673060834,
+          "mse_over_zero_baseline": 0.8801963049144104,
+          "mean_offdiagonal_cosine": 0.0026203202266319127
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 74,
+      "global_step": 140748,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7282,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.7258013174796853,
+          "probe_effective_features": 473,
+          "mean_norm": 0.022299297153949738,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034398012212477624,
+          "mse_over_zero_baseline": 0.8805890995176271,
+          "mean_offdiagonal_cosine": 0.0009216703620611453
+        },
+        "13": {
+          "ndcg_at_10_x100": 6.019145266560118,
+          "probe_effective_features": 2111,
+          "mean_norm": 0.027057617902755737,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034338844125159085,
+          "mse_over_zero_baseline": 0.8790743965048433,
+          "mean_offdiagonal_cosine": 0.0026293343188715916
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 75,
+      "global_step": 142650,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7162,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.7625551991166435,
+          "probe_effective_features": 471,
+          "mean_norm": 0.02187550999224186,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003434570971876383,
+          "mse_over_zero_baseline": 0.8792501556985057,
+          "mean_offdiagonal_cosine": 0.0009810709485820696
+        },
+        "12": {
+          "ndcg_at_10_x100": 6.060479228677366,
+          "probe_effective_features": 1980,
+          "mean_norm": 0.026393484324216843,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003429073840379715,
+          "mse_over_zero_baseline": 0.8778428900563287,
+          "mean_offdiagonal_cosine": 0.002577686309814453
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 76,
+      "global_step": 144552,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7249,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.791204561529239,
+          "probe_effective_features": 474,
+          "mean_norm": 0.021393556147813797,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034311399213038385,
+          "mse_over_zero_baseline": 0.8783718067650228,
+          "mean_offdiagonal_cosine": 0.0007986498814003141
+        },
+        "11": {
+          "ndcg_at_10_x100": 5.3547084167245655,
+          "probe_effective_features": 1929,
+          "mean_norm": 0.025882506743073463,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034258057712577283,
+          "mse_over_zero_baseline": 0.8770062643735668,
+          "mean_offdiagonal_cosine": 0.0024372147578819127
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 77,
+      "global_step": 146454,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7619,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.4878077250856676,
+          "probe_effective_features": 477,
+          "mean_norm": 0.022699899971485138,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003427200426813215,
+          "mse_over_zero_baseline": 0.8773632961904512,
+          "mean_offdiagonal_cosine": 0.0008137104558009727
+        },
+        "11": {
+          "ndcg_at_10_x100": 5.461041471947642,
+          "probe_effective_features": 1963,
+          "mean_norm": 0.028032997623085976,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003420822031330317,
+          "mse_over_zero_baseline": 0.875730426971161,
+          "mean_offdiagonal_cosine": 0.00259553310917873
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 78,
+      "global_step": 148356,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7479,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.8307969969847133,
+          "probe_effective_features": 477,
+          "mean_norm": 0.02258431538939476,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000342590210493654,
+          "mse_over_zero_baseline": 0.8770309257949751,
+          "mean_offdiagonal_cosine": 0.0008673483250187892
+        },
+        "10": {
+          "ndcg_at_10_x100": 5.654983231955661,
+          "probe_effective_features": 1828,
+          "mean_norm": 0.027841292321681976,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034197952481918037,
+          "mse_over_zero_baseline": 0.8754675704916184,
+          "mean_offdiagonal_cosine": 0.002434962871027928
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 79,
+      "global_step": 150258,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7489,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.3232661294052313,
+          "probe_effective_features": 469,
+          "mean_norm": 0.023510828614234924,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003423377056606114,
+          "mse_over_zero_baseline": 0.8763845134320183,
+          "mean_offdiagonal_cosine": 0.0009863194297341739
+        },
+        "9": {
+          "ndcg_at_10_x100": 5.445686653620308,
+          "probe_effective_features": 1702,
+          "mean_norm": 0.02910766378045082,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034169701393693686,
+          "mse_over_zero_baseline": 0.8747443426438519,
+          "mean_offdiagonal_cosine": 0.0025002376705992456
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 80,
+      "global_step": 152160,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7677,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.3387062119641655,
+          "probe_effective_features": 481,
+          "mean_norm": 0.023040952160954475,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034187687560915947,
+          "mse_over_zero_baseline": 0.8752047885178806,
+          "mean_offdiagonal_cosine": 0.000858607011682847
+        },
+        "9": {
+          "ndcg_at_10_x100": 5.625089362834965,
+          "probe_effective_features": 1692,
+          "mean_norm": 0.029004313051700592,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003412187215872109,
+          "mse_over_zero_baseline": 0.8735199142467989,
+          "mean_offdiagonal_cosine": 0.0023308038711547852
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 81,
+      "global_step": 154062,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7624,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.700399045792292,
+          "probe_effective_features": 473,
+          "mean_norm": 0.024389108642935753,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003419195127207786,
+          "mse_over_zero_baseline": 0.8753139395219991,
+          "mean_offdiagonal_cosine": 0.0008170240065630745
+        },
+        "8": {
+          "ndcg_at_10_x100": 6.407059100932494,
+          "probe_effective_features": 1552,
+          "mean_norm": 0.03128846734762192,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003411817306187004,
+          "mse_over_zero_baseline": 0.8734252173688231,
+          "mean_offdiagonal_cosine": 0.0024202954535390815
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 82,
+      "global_step": 155964,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7473,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.75596859018676,
+          "probe_effective_features": 471,
+          "mean_norm": 0.025284532457590103,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003412303049117327,
+          "mse_over_zero_baseline": 0.8735495675571328,
+          "mean_offdiagonal_cosine": 0.0010609131233364928
+        },
+        "7": {
+          "ndcg_at_10_x100": 5.856014825635431,
+          "probe_effective_features": 1395,
+          "mean_norm": 0.032690368592739105,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034046825021505356,
+          "mse_over_zero_baseline": 0.8715987075627043,
+          "mean_offdiagonal_cosine": 0.0025904108496273264
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 83,
+      "global_step": 157866,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7457,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.6392800561896115,
+          "probe_effective_features": 470,
+          "mean_norm": 0.026400066912174225,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003407617041375488,
+          "mse_over_zero_baseline": 0.8723499495930978,
+          "mean_offdiagonal_cosine": 0.001105207087946873
+        },
+        "7": {
+          "ndcg_at_10_x100": 5.584264223234946,
+          "probe_effective_features": 1402,
+          "mean_norm": 0.03504122421145439,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00033989216899499297,
+          "mse_over_zero_baseline": 0.870123939661325,
+          "mean_offdiagonal_cosine": 0.0025678225592070934
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 84,
+      "global_step": 159768,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7392,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.4647071454263,
+          "probe_effective_features": 474,
+          "mean_norm": 0.029276493936777115,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034066953230649233,
+          "mse_over_zero_baseline": 0.8721139897091092,
+          "mean_offdiagonal_cosine": 0.000865323403302361
+        },
+        "6": {
+          "ndcg_at_10_x100": 5.445979929910355,
+          "probe_effective_features": 1257,
+          "mean_norm": 0.03884825110435486,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003397091932129115,
+          "mse_over_zero_baseline": 0.8696555216661763,
+          "mean_offdiagonal_cosine": 0.0020894835976993337
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 85,
+      "global_step": 161670,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7264,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.492815178146207,
+          "probe_effective_features": 472,
+          "mean_norm": 0.03404196351766586,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003410664794500917,
+          "mse_over_zero_baseline": 0.8731301743815814,
+          "mean_offdiagonal_cosine": 0.0012046122083476947
+        },
+        "5": {
+          "ndcg_at_10_x100": 4.860025975910281,
+          "probe_effective_features": 1065,
+          "mean_norm": 0.045367851853370667,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000339856167556718,
+          "mse_over_zero_baseline": 0.8700317759807144,
+          "mean_offdiagonal_cosine": 0.002214464486814013
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 86,
+      "global_step": 163572,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7231,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.127096064878255,
+          "probe_effective_features": 472,
+          "mean_norm": 0.04198325797915459,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003447819617576897,
+          "mse_over_zero_baseline": 0.8826418089472978,
+          "mean_offdiagonal_cosine": 0.0011750469020768708
+        },
+        "4": {
+          "ndcg_at_10_x100": 5.387274358886665,
+          "probe_effective_features": 893,
+          "mean_norm": 0.05420011281967163,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034333590883761644,
+          "mse_over_zero_baseline": 0.8789399135270728,
+          "mean_offdiagonal_cosine": 0.0018109751682655485
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 87,
+      "global_step": 165474,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7039,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.5063959081332583,
+          "probe_effective_features": 459,
+          "mean_norm": 0.046229034662246704,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003490208473522216,
+          "mse_over_zero_baseline": 0.8934933559075988,
+          "mean_offdiagonal_cosine": 0.0014266867263644349
+        },
+        "4": {
+          "ndcg_at_10_x100": 5.377979965505355,
+          "probe_effective_features": 860,
+          "mean_norm": 0.06022106483578682,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00034723590943031013,
+          "mse_over_zero_baseline": 0.8889239148955954,
+          "mean_offdiagonal_cosine": 0.0022522533641142002
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 88,
+      "global_step": 167376,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7281,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.354076759868132,
+          "probe_effective_features": 465,
+          "mean_norm": 0.05182017385959625,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003541526384651661,
+          "mse_over_zero_baseline": 0.9066307409609744,
+          "mean_offdiagonal_cosine": 0.0013691196254655427
+        },
+        "3": {
+          "ndcg_at_10_x100": 4.207912537620765,
+          "probe_effective_features": 666,
+          "mean_norm": 0.06089044362306595,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00035298458533361554,
+          "mse_over_zero_baseline": 0.9036405249887627,
+          "mean_offdiagonal_cosine": 0.00196685276779474
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 89,
+      "global_step": 169278,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 4693,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.802551648031848,
+          "probe_effective_features": 432,
+          "mean_norm": 0.0544465109705925,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003543192578945309,
+          "mse_over_zero_baseline": 0.9070572866937923,
+          "mean_offdiagonal_cosine": 0.001677234500062232
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 90,
+      "global_step": 171180,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6523,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.943376161930283,
+          "probe_effective_features": 465,
+          "mean_norm": 0.05922181159257889,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000359740195563063,
+          "mse_over_zero_baseline": 0.9209348869184422,
+          "mean_offdiagonal_cosine": 0.001200264107947256
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 91,
+      "global_step": 173082,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6711,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 2.7544175935346695,
+          "probe_effective_features": 470,
+          "mean_norm": 0.06020241230726242,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003609864797908813,
+          "mse_over_zero_baseline": 0.9241253744941149,
+          "mean_offdiagonal_cosine": 0.0012099574593936696
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 92,
+      "global_step": 174984,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6789,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 2.912857714666149,
+          "probe_effective_features": 458,
+          "mean_norm": 0.06159073859453201,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003624505770858377,
+          "mse_over_zero_baseline": 0.9278734635133525,
+          "mean_offdiagonal_cosine": 0.0015499629226385378
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 93,
+      "global_step": 176886,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 6850,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.9963393617702896,
+          "probe_effective_features": 468,
+          "mean_norm": 0.06242603436112404,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000363686092896387,
+          "mse_over_zero_baseline": 0.9310363839412275,
+          "mean_offdiagonal_cosine": 0.0012132948520136814
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 94,
+      "global_step": 178788,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7026,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.570381038181116,
+          "probe_effective_features": 468,
+          "mean_norm": 0.063572958111763,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00036486468161456287,
+          "mse_over_zero_baseline": 0.9340535710147981,
+          "mean_offdiagonal_cosine": 0.0012807864768832338
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 95,
+      "global_step": 180690,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7010,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.7955065391365252,
+          "probe_effective_features": 464,
+          "mean_norm": 0.06482648104429245,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00036746583646163344,
+          "mse_over_zero_baseline": 0.9407125273240726,
+          "mean_offdiagonal_cosine": 0.0013219566906199735
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 96,
+      "global_step": 182592,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7113,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.54757006096667,
+          "probe_effective_features": 455,
+          "mean_norm": 0.06616994738578796,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00036855050711892545,
+          "mse_over_zero_baseline": 0.9434892841653633,
+          "mean_offdiagonal_cosine": 0.0014982027166029986
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 97,
+      "global_step": 184494,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7168,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.8600579105588473,
+          "probe_effective_features": 464,
+          "mean_norm": 0.06688408553600311,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003696161147672683,
+          "mse_over_zero_baseline": 0.9462172397044712,
+          "mean_offdiagonal_cosine": 0.0011633779488357844
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 98,
+      "global_step": 186396,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7193,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.8353843772046363,
+          "probe_effective_features": 464,
+          "mean_norm": 0.06782050430774689,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000370892696082592,
+          "mse_over_zero_baseline": 0.9494852878230022,
+          "mean_offdiagonal_cosine": 0.0013035390891280828
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 99,
+      "global_step": 188298,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7214,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.5758845601036273,
+          "probe_effective_features": 463,
+          "mean_norm": 0.06866157054901123,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003721994289662689,
+          "mse_over_zero_baseline": 0.9528305239553672,
+          "mean_offdiagonal_cosine": 0.0013176787133310356
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 100,
+      "global_step": 190200,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7281,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.916489235499305,
+          "probe_effective_features": 457,
+          "mean_norm": 0.06929215043783188,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000373115879483521,
+          "mse_over_zero_baseline": 0.9551766372445727,
+          "mean_offdiagonal_cosine": 0.0015161598429960363
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 101,
+      "global_step": 192102,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7297,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.9223129053050383,
+          "probe_effective_features": 459,
+          "mean_norm": 0.0697568878531456,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00037450858508236706,
+          "mse_over_zero_baseline": 0.9587419635244911,
+          "mean_offdiagonal_cosine": 0.0013867429658478382
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 102,
+      "global_step": 194004,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7387,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.4154814054115055,
+          "probe_effective_features": 448,
+          "mean_norm": 0.07033520191907883,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003751053009182215,
+          "mse_over_zero_baseline": 0.9602695560415155,
+          "mean_offdiagonal_cosine": 0.0016534113416484758
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 103,
+      "global_step": 195906,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7460,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.145323200489734,
+          "probe_effective_features": 460,
+          "mean_norm": 0.07078562676906586,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00037599942879751325,
+          "mse_over_zero_baseline": 0.9625585233783942,
+          "mean_offdiagonal_cosine": 0.0014586832009109796
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 104,
+      "global_step": 197808,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7464,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.9005990164409043,
+          "probe_effective_features": 459,
+          "mean_norm": 0.0716361477971077,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00037629465805366635,
+          "mse_over_zero_baseline": 0.963314310262884,
+          "mean_offdiagonal_cosine": 0.001372205042371563
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 105,
+      "global_step": 199710,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7491,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.858403984045426,
+          "probe_effective_features": 462,
+          "mean_norm": 0.07194250822067261,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00037680237437598407,
+          "mse_over_zero_baseline": 0.9646140640286496,
+          "mean_offdiagonal_cosine": 0.0013166212568096085
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 106,
+      "global_step": 201612,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7539,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.226572661055983,
+          "probe_effective_features": 461,
+          "mean_norm": 0.07251709699630737,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003780449915211648,
+          "mse_over_zero_baseline": 0.9677951638729101,
+          "mean_offdiagonal_cosine": 0.001389761999541638
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 107,
+      "global_step": 203514,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7630,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.17142441516863,
+          "probe_effective_features": 463,
+          "mean_norm": 0.0729491114616394,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00037865620106458664,
+          "mse_over_zero_baseline": 0.9693598602807543,
+          "mean_offdiagonal_cosine": 0.001349795098398246
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 108,
+      "global_step": 205416,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7588,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.131507921455668,
+          "probe_effective_features": 468,
+          "mean_norm": 0.07311449199914932,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003793070209212601,
+          "mse_over_zero_baseline": 0.9710259590890116,
+          "mean_offdiagonal_cosine": 0.001296840929517559
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 109,
+      "global_step": 207318,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7573,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.685684846199843,
+          "probe_effective_features": 466,
+          "mean_norm": 0.07385030388832092,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00038059274083934724,
+          "mse_over_zero_baseline": 0.9743174020302683,
+          "mean_offdiagonal_cosine": 0.001300504160862343
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 110,
+      "global_step": 209220,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7590,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.223004383937707,
+          "probe_effective_features": 466,
+          "mean_norm": 0.0742960274219513,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00038115083589218557,
+          "mse_over_zero_baseline": 0.9757461253442448,
+          "mean_offdiagonal_cosine": 0.0013356320998247932
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 111,
+      "global_step": 211122,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7599,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.595418485395139,
+          "probe_effective_features": 468,
+          "mean_norm": 0.07474180310964584,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00038220174610614777,
+          "mse_over_zero_baseline": 0.978436455451899,
+          "mean_offdiagonal_cosine": 0.0013269704930922565
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 112,
+      "global_step": 213024,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7566,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.046727827057875,
+          "probe_effective_features": 466,
+          "mean_norm": 0.07460008561611176,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003825137100648135,
+          "mse_over_zero_baseline": 0.9792350831741827,
+          "mean_offdiagonal_cosine": 0.001378343619552313
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 113,
+      "global_step": 214926,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7695,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.5947558342060226,
+          "probe_effective_features": 466,
+          "mean_norm": 0.07509076595306396,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003828707558568567,
+          "mse_over_zero_baseline": 0.9801491203881931,
+          "mean_offdiagonal_cosine": 0.0013649547801298254
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 114,
+      "global_step": 216828,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7694,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.824506321108925,
+          "probe_effective_features": 463,
+          "mean_norm": 0.07570309937000275,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003845473693218082,
+          "mse_over_zero_baseline": 0.9844412507945113,
+          "mean_offdiagonal_cosine": 0.0014225305295458028
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 115,
+      "global_step": 218730,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7661,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.192922671216382,
+          "probe_effective_features": 465,
+          "mean_norm": 0.07576778531074524,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00038546277210116386,
+          "mse_over_zero_baseline": 0.9867846818747419,
+          "mean_offdiagonal_cosine": 0.001404747775956696
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 116,
+      "global_step": 220632,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7645,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.6090796606064623,
+          "probe_effective_features": 466,
+          "mean_norm": 0.07615247368812561,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003861758450511843,
+          "mse_over_zero_baseline": 0.9886101485995926,
+          "mean_offdiagonal_cosine": 0.0012901652093027152
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 117,
+      "global_step": 222534,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7646,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.7932372894224726,
+          "probe_effective_features": 463,
+          "mean_norm": 0.07697777450084686,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00038727206992916763,
+          "mse_over_zero_baseline": 0.9914164842454123,
+          "mean_offdiagonal_cosine": 0.0014307531656003467
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 118,
+      "global_step": 224436,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7619,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.965919369797267,
+          "probe_effective_features": 466,
+          "mean_norm": 0.0766812413930893,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00038849643897265196,
+          "mse_over_zero_baseline": 0.9945508689500262,
+          "mean_offdiagonal_cosine": 0.0013342950858321843
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 119,
+      "global_step": 226338,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7539,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.965316589891598,
+          "probe_effective_features": 470,
+          "mean_norm": 0.07690776139497757,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003892143431585282,
+          "mse_over_zero_baseline": 0.9963887036384835,
+          "mean_offdiagonal_cosine": 0.0012628312204398362
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 120,
+      "global_step": 228240,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7638,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.675583103583367,
+          "probe_effective_features": 464,
+          "mean_norm": 0.07775543630123138,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00039109267527237535,
+          "mse_over_zero_baseline": 1.0011972337782795,
+          "mean_offdiagonal_cosine": 0.0014442605130812701
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 121,
+      "global_step": 230142,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7622,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.79510709171677,
+          "probe_effective_features": 464,
+          "mean_norm": 0.0774664506316185,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003919729497283697,
+          "mse_over_zero_baseline": 1.0034507363520453,
+          "mean_offdiagonal_cosine": 0.0013923364527085248
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 122,
+      "global_step": 232044,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7560,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 3.8779909506297976,
+          "probe_effective_features": 470,
+          "mean_norm": 0.07768991589546204,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00039366685086861253,
+          "mse_over_zero_baseline": 1.0077871232064497,
+          "mean_offdiagonal_cosine": 0.0012267355825386795
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 123,
+      "global_step": 233946,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7618,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.620532996428856,
+          "probe_effective_features": 459,
+          "mean_norm": 0.07853870093822479,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0003954748099204153,
+          "mse_over_zero_baseline": 1.0124154983100966,
+          "mean_offdiagonal_cosine": 0.0014093370998606962
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 124,
+      "global_step": 235848,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7656,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.529075182766053,
+          "probe_effective_features": 464,
+          "mean_norm": 0.07867426425218582,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.000396254297811538,
+          "mse_over_zero_baseline": 1.0144109872816356,
+          "mean_offdiagonal_cosine": 0.0013010221369126264
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 125,
+      "global_step": 237750,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7627,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.119291446573886,
+          "probe_effective_features": 471,
+          "mean_norm": 0.0789242535829544,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00039811068563722074,
+          "mse_over_zero_baseline": 1.0191633400445679,
+          "mean_offdiagonal_cosine": 0.0011715323317284677
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 126,
+      "global_step": 239652,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7731,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.916592027400612,
+          "probe_effective_features": 464,
+          "mean_norm": 0.07962993532419205,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00039933310472406447,
+          "mse_over_zero_baseline": 1.0222927328602562,
+          "mean_offdiagonal_cosine": 0.001334518778557871
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 127,
+      "global_step": 241554,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7658,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.413224853779643,
+          "probe_effective_features": 469,
+          "mean_norm": 0.07972098886966705,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.0004006203671451658,
+          "mse_over_zero_baseline": 1.0255881246091705,
+          "mean_offdiagonal_cosine": 0.0012853538288789637
+        }
+      },
+      "warnings": []
+    },
+    {
+      "epoch": 128,
+      "global_step": 243456,
+      "task": "NFCorpus",
+      "partition": "official validation",
+      "queries": 324,
+      "corpus_documents": 3633,
+      "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+      "dense_ndcg_at_10_x100": 37.882570016991295,
+      "checkpoint_selection": "fixed budget",
+      "counter_active_features": 7609,
+      "counter_window": "30 training forwards, not 30 optimizer steps",
+      "probe_rows": 256,
+      "per_k": {
+        "2": {
+          "ndcg_at_10_x100": 4.634059302148359,
+          "probe_effective_features": 468,
+          "mean_norm": 0.08023330569267273,
+          "zero_vectors": 0,
+          "reconstruction_mse": 0.00040235184133052826,
+          "mse_over_zero_baseline": 1.0300206984576479,
+          "mean_offdiagonal_cosine": 0.0012081529579910577
+        }
+      },
+      "warnings": []
+    }
+  ]
+}
