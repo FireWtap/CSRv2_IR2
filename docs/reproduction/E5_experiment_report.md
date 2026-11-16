@@ -1,0 +1,393 @@
+# E5: CSRv2-linear reproduction — two training attempts
+
+**Report date:** 2026-11-16. **Status:** improved results, incomplete reproduction.
+
+We trained a shared linear sparse head on frozen Qwen3-Embedding-4B embeddings for
+the eight retrieval datasets in CSRv2. The first attempt used a local interpretation
+of the paper's equations and suffered severe feature collapse. The second restored
+the released implementation's loss semantics, changed sampling, and matched the
+paper's batch size. Retrieval improved at every evaluated sparsity, but remains
+below the paper. We have not isolated the cause of the remaining gap.
+
+This report distinguishes measured findings from hypotheses. Several settings changed
+between attempts, so their individual contributions cannot be inferred from the
+before/after comparison. Historical reports describing the first objective as a
+correction of upstream normalization are superseded by decision D-021.
+
+## 1. Objective and common setup
+
+The target is the **CSRv2-linear retrieval column of Table 3**, using the original
+Qwen3-Embedding-4B checkpoint. There is **no LoRA or backbone fine-tuning** in either
+attempt. One head is shared across ArguAna, NFCorpus, CQADupstackGamingRetrieval,
+CQADupstackUnixRetrieval, ClimateFEVERHardNegatives, FiQA2018, SCIDOCS and SciFact.
+
+| Setting | Both attempts |
+|---|---|
+| Dense input / sparse latent dimensions | 2,560 / 10,240 |
+| Architecture | Upstream tied encoder–decoder SAE |
+| Epochs | 128 |
+| Training k | Linear annealing from 64 to 2 over 70% of optimizer steps; then hold 2 |
+| Evaluation k | 2, 4, 16, 64, 2560 on the same final head |
+| Optimizer | Adam; learning rate 2e-5; weight decay 1e-4; upstream epsilon |
+| Auxiliary k / coefficients | 1024; beta=0.1; gamma=1 |
+| Precision / seed | fp32, no AMP or TF32; seed 1227 |
+| Training budget | 486,688 row appearances per epoch; 62,296,064 over 128 epochs |
+| Checkpoint selection | Final epoch 128; no validation-based selection |
+| Hardware / requested limit | One H100; six hours |
+
+The input pool contains 13,756 training queries and 240,884 corpus documents.
+Repeated appearances preserve positive-pair frequencies; these are not 62 million
+distinct examples. Embeddings use the recorded upstream task prompts on both query
+and document sides, maximum sequence length 512, and normalized dense vectors.
+
+Original upstream code remains pinned and unmodified in `third_party/CSRv2`.
+Local wrappers reuse its architecture, initialization, optimizer conventions and
+annealing function. Large caches and checkpoints remain on scratch.
+
+Sources: [paper targets](targets.md), [training data](training_data.md),
+[first configuration](../../configs/E5_linear_h100.toml),
+[second configuration](../../configs/E5_author_h100.toml), and
+[decisions D-007–D-023](../../ledger/decisions.md).
+
+## 2. Data splits and evaluation protocol
+
+For the five tasks without official training splits—ArguAna, the two CQADupstack
+tasks, ClimateFEVERHardNegatives and SCIDOCS—we use a fixed 80/20 query split. It is
+reproducible from sorted IDs and seed 42; it is not guaranteed to reproduce the
+authors' exact IDs because their code shuffles a list constructed from a set.
+NFCorpus, FiQA2018 and SciFact retain their official partitions. Validation queries
+and held-out judgments do not enter training supervision. The full corpus remains
+available as an unlabeled reconstruction pool.
+
+Each final checkpoint is evaluated in two ways using the **same rankings and full
+corpus**:
+
+| Protocol | Queries across eight tasks | Interpretation |
+|---|---:|---|
+| Protected held-out | 2,487 | Primary generalization result: held-out 20% for fallback tasks; official test for the other three |
+| Full test | 7,344 | Diagnostic comparison with the authors' evaluation scope; includes training-query overlap in the five fallback tasks |
+
+Both use cosine similarity, MTEB 1.38.39 exact search, the original graded qrels,
+task-specific identical-ID exclusions, and pytrec_eval nDCG@10. Reported scores are
+the unweighted mean across the eight tasks, multiplied by 100. Missing judged
+documents are not fabricated or silently removed from the judgments.
+
+Full-test evaluation does not recreate the authors' training data or prove exact
+paper equivalence. Conversely, the small full-test/held-out difference does not
+rule out an effect from differences in **training** supervision.
+
+Sources: [split protocol](splits.md), [manifest](../../results/E3/split_manifest.json),
+[evaluator](../../src/csrv2_repro/e5_evaluate.py), decision D-020.
+
+## 3. First attempt: literal-equation objective
+
+### What we trained
+
+The initial implementation treated details absent from the printed equations as
+changes to remove from the released code. It used raw-dot-product contrastive
+logits without temperature, removed duplicated self-positive views, and used plain
+auxiliary MSE instead of variance-normalized auxiliary MSE. Unlabeled items were
+excluded from contrastive supervision. Activity counters advanced once per
+optimizer step, and positive-pair units were packed into distinct-ID batches.
+
+The H100 configuration specified a batch cap of 512, but the packing constraints
+produced actual batches of **357 or 358**, giving **1,363 batches per epoch** and
+**174,464 optimizer steps**. This was not the paper's batch size of 256.
+
+### Execution and storage correction
+
+The initial H100 allocation, job `29180698`, was severely slowed by random reads
+from shared GPFS-backed memory maps. It was checkpointed at step 309. We added
+`--constraint=scratch-node` and checksum-verified copying of embedding shards to
+node-local NVMe. Job `29194539` resumed the same training state and completed on
+November 13 in **2h39m48s after the resume**. That is not the total runtime including
+the earlier slow allocation.
+
+Checkpoint tensor, optimizer, RNG and cursor parity were verified across the
+storage migration. Later inspection found collapse already developing at step 309,
+so it preceded the storage change. The I/O repair addressed throughput, not the
+representation-learning problem.
+
+### Loss and collapse findings
+
+| Epoch | k at epoch end | Total loss | Reconstruction MSE |
+|---:|---:|---:|---:|
+| 1 | 63 | 1.1446 | 0.036568 |
+| 40 | 36 | 0.4983 | 0.015246 |
+| 90 | 2 | 0.9450 | 0.012720 |
+| 128 | 2 | 0.8553 | 0.013342 |
+
+The total loss decreased again once k was fixed at 2, but final training
+reconstruction error was about **34 times worse than predicting the zero vector**.
+On normalized 2,560-dimensional inputs, that baseline MSE is approximately 1/2560.
+
+The post-result audit found:
+
+- Only **22 of 10,240 features** had been active in the last 30 training batches.
+- On a fixed 256-vector audit sample at k=2, only **19 features** were used across
+  all embeddings, and one feature appeared in every vector.
+- That dominant coordinate carried approximately **96% of embedding energy**.
+- Average off-diagonal cosine similarity was **0.967**.
+- Probe reconstruction MSE was approximately **33 times the zero-vector baseline**.
+
+Thus, finite gradients, decreasing total loss and checkpoint integrity were
+insufficient acceptance criteria. The resulting head had lost useful distinctions
+between inputs. The prior assurance that the implementation was correct for paper
+reproduction was too strong.
+
+Sources: [epoch metrics](../../results/E5/linear_h100_fp32/epoch_metrics.csv),
+[completion verification](../../results/E5/linear_h100_fp32/verification.json),
+[storage migration](../../results/E5/linear_h100_fp32/loader_migration.json),
+[audit findings](../../results/E5/post_result_audit/findings.json), and
+[checkpoint diagnostics](../../results/E5/post_result_audit/checkpoint_diagnostics.json).
+
+## 4. Correction: restore the released loss semantics
+
+The audit established that cosine normalization, temperature and auxiliary variance
+normalization were deliberate choices in the released trainers, not demonstrated
+bugs. We withdrew that earlier interpretation and implemented a separate
+`author` objective without altering the historical variant or upstream files.
+
+| Component | First attempt | Corrected attempt |
+|---|---|---|
+| Contrastive similarity | Raw dot product | L2-normalized sparse vectors, temperature 0.2 |
+| Views / self-positive | No duplicated self-positive view | Two deterministic views; each item has a self-view positive |
+| Auxiliary objective | Plain MSE | Actual upstream variance-normalized MSE and residual convention |
+| Unlabeled items | Excluded from contrastive term | Self-view instance discrimination; no invented external positives |
+| Activity counter | Target-k forward once per step | All three k / 4k / k forwards, matching released trainer |
+| Sampling | Packed positive pairs; distinct IDs per batch | Shuffled row-frequency pool; repeated IDs allowed |
+| Batch size | Cap 512; actual 357/358 | 256, with a final batch of 32 |
+| Quality monitoring | No epoch-wise retrieval monitor | Official NFCorpus validation plus fixed feature/reconstruction probe each epoch |
+
+The total objective is:
+
+`L = MSE(k) + 0.125 × MSE(4k) + 0.1 × normalized_aux_MSE + contrastive_loss`.
+
+Loss values, parameter gradients and counter behavior were checked against the
+actual upstream functions on scalar-label cases. Additional checks covered
+singleton and duplicate identities, many-to-many memberships, exact resume, and
+monitor isolation. Thirty-nine focused tests passed before submission. The full-data
+CPU preflight also verified the updated batch-256 schedule and finite gradients.
+
+We retained the nonmutating TopK repair, explicit positive memberships, protected
+splits and a guard against zero-variance auxiliary division. These remain local
+choices; passing parity tests does not establish equivalence of the entire data
+pipeline to the paper's experiment.
+
+The corrected run started **fresh**, not from the collapsed checkpoint. An initially
+queued batch-512 job (`29272641`) was cancelled before starting; it produced no
+training result. The final run used batch 256 per the user's request and D-023.
+
+Sources: [author loss](../../src/csrv2_repro/author_sae.py),
+[parity tests](../../tests/test_author_sae.py),
+[batch-256 preflight](../../results/E5/author_loss_fp32/batch256/preflight.json),
+decisions D-021–D-023.
+
+## 5. Corrected training: completion and loss behavior
+
+Job `29272943` completed on November 15 in **2h16m36s**, exit code 0:0. It finished
+all **128 epochs and 243,456 optimizer steps**: 1,901 full batches of 256 plus one
+batch of 32 per epoch. The checkpoint, configuration, source hashes, finite weights
+and Adam states were verified. The evaluation transform matched the training
+encoder exactly on the checked inputs at all five k values.
+
+| Epoch | k at epoch end | Total loss | Contrastive | Auxiliary, before ×0.1 | Reconstruction MSE |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 63 | 1.3096 | 1.2062 | 1.0303 | 0.000315 |
+| 40 | 36 | 1.2485 | 1.1469 | 1.0119 | 0.000337 |
+| 90 | 2 | 1.2384 | 1.1507 | 0.8732 | 0.000344 |
+| 128 | 2 | 1.2239 | 1.1491 | 0.7433 | 0.000377 |
+
+These are epoch means, not the final logged minibatch. Total loss values are **not
+directly comparable between attempts**, because the objectives and batches changed.
+Within an annealing run, changing k also changes the optimization problem.
+
+The new monitoring probe did not exhibit the previous common-direction collapse:
+at the final k=2 checkpoint, 468 features were used across 256 probe vectors,
+there were no zero vectors, and average off-diagonal cosine was **0.00121**.
+Probe reconstruction error was **1.03 times the zero-vector baseline**. The old
+audit and new monitor use different fixed samples, so these are diagnostic
+comparisons, not a paired estimate of the size of the improvement.
+
+However, the learning behavior remains concerning. In the final fixed-k phase,
+the contrastive term barely improved, the auxiliary term supplied most of the
+total-loss reduction, and reconstruction worsened. Official NFCorpus validation
+at fixed k=2 peaked at **6.07 in epoch 4** and ended at **4.63**; dense Qwen on those
+same validation inputs scores **37.88**. This is one validation dataset, not the
+eight-task test average.
+
+**Checkpoint selection stayed fixed at epoch 128.** Validation was monitoring only;
+it did not trigger early stopping or choose weights. The trainer overwrote its
+rolling checkpoint and did not retain an epoch-4 checkpoint or a separate `best.pth`.
+The early peak therefore does not provide an alternative checkpoint we can now evaluate.
+
+Sources: [training summary](../../results/E5/author_loss_fp32/batch256/completion/summary.json),
+[epoch losses](../../results/E5/author_loss_fp32/batch256/completion/epoch_metrics.csv),
+[monitor history](../../results/E5/author_loss_fp32/batch256/completion/monitor_history.json),
+[verification](../../results/E5/author_loss_fp32/batch256/completion/verification.json).
+
+## 6. Retrieval results
+
+Both evaluations use the final epoch-128 checkpoint from their respective training
+attempt. Values are eight-task macro nDCG@10 ×100, rounded here to two decimals.
+
+| k | First full-test | First held-out | Corrected full-test | Corrected held-out | Paper CSRv2-linear |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 0.94 | 0.85 | 12.13 | 11.55 | 18.47 |
+| 4 | 2.12 | 2.00 | 17.38 | 16.48 | 24.82 |
+| 16 | 5.78 | 5.87 | 26.82 | 26.32 | 39.09 |
+| 64 | 18.44 | 18.05 | 31.28 | 30.92 | 53.22 |
+| 2560 | 18.43 | 18.04 | 43.47 | 43.02 | 58.74 |
+
+The corrected run improves across every k, but even its full-test scores remain
+substantially below the paper. Changing evaluation query selection alone does not
+close the gap. The paper column uses its reported protocol, not our protected split.
+
+Corrected **held-out** scores by dataset:
+
+| Dataset | k=2 | k=4 | k=16 | k=64 | k=2560 |
+|---|---:|---:|---:|---:|---:|
+| ArguAna | 24.07 | 31.53 | 45.11 | 53.83 | 68.33 |
+| NFCorpus | 4.41 | 6.97 | 9.65 | 11.26 | 14.82 |
+| CQADupstackGamingRetrieval | 8.37 | 13.96 | 28.46 | 32.68 | 51.52 |
+| CQADupstackUnixRetrieval | 9.33 | 16.84 | 29.04 | 32.79 | 48.60 |
+| ClimateFEVERHardNegatives | 11.85 | 10.73 | 12.03 | 14.77 | 29.55 |
+| FiQA2018 | 8.83 | 15.82 | 25.88 | 28.65 | 42.41 |
+| SCIDOCS | 6.74 | 8.77 | 12.78 | 13.56 | 21.10 |
+| SciFact | 18.82 | 27.25 | 47.58 | 59.85 | 67.82 |
+
+The first evaluation (`29233990`) completed in 51 seconds; the corrected evaluation
+(`29279342`) completed in 54 seconds. Each produced 40 rankings (eight tasks × five
+k values) and 80 task/protocol scores. Saved predictions were independently rescored
+with graded qrels; query coverage, checkpoint/index identity, per-query values and
+macro aggregation were checked.
+
+Sources: [first metrics](../../results/E5/linear_h100_dual_fp32/metrics.csv),
+[corrected metrics](../../results/E5/author_loss_fp32/batch256/evaluation/metrics.csv),
+[comparison](../../results/E5/author_loss_fp32/batch256/evaluation/comparison.json),
+[evaluation verification](../../results/E5/author_loss_fp32/batch256/evaluation/verification.json),
+[paper targets](targets.md).
+
+## 7. Why might the remaining gap exist?
+
+### A. Training target k versus evaluation k
+
+**Confirmed difference in experimental design:** our entire table comes from one
+head trained to target k=2. The released pipeline accepts a training target k,
+trains one model, and packages it for evaluation with that same k. The paper also
+specifies initialization conditional on the target: 64 for targets below 64,
+otherwise 4k.
+
+**Hypothesis:** using the target-2 head at k=16, 64 or 2560 may underperform heads
+trained for those targets. We have not established which exact checkpoints produced
+every paper row, so this remains a hypothesis rather than a reconstruction of their
+undocumented experiment history. It cannot explain the remaining gap at k=2.
+
+**Discriminating test:** a separately trained target-64 head, initialized at k=256,
+with the remaining recipe held fixed. The highest-k recipe needs separate resolution:
+the appendix lists 4096, while the Qwen retrieval table reports 2560, and the 4k
+branch imposes latent-capacity constraints.
+
+Source: [upstream training/evaluation pipeline](../../third_party/CSRv2/text/all_step_pipeline_mteb_evaluation.py),
+[paper hyperparameters](targets.md).
+
+### B. Labels, splits and training population
+
+**Confirmed differences:** our repaired data pipeline uses direct shared query
+memberships, positive relevance grades and protected training judgments. The upstream
+preparer assigns one scalar document label, overwriting it when documents belong to
+multiple query groups. It constructs labels from judgments across splits, merges
+available validation pairs into training, discards relevance grades when constructing
+pairs, and selects singleton corpus rows using all-split pairing information.
+
+Our full-corpus pool, training-only memberships and singleton policy consequently
+do not reproduce its exact row population or positive/negative masks. The upstream
+`label` versus `labels` key mismatch is another proven defect; blindly running the
+unmodified chain would not establish faithful supervision.
+
+**Hypothesis:** these differences may materially change supervision density, task
+weighting and the balance between instance discrimination and retrieval relevance.
+The loss parity tests use identical supplied labels/masks; they do not validate
+equivalence of the labels produced by two different preparation pipelines.
+
+**Discriminating test:** first compare dataset populations and real batch statistics
+without training: task frequencies, duplicate identities, positive/negative counts,
+query–document versus document–document positives, and singleton exposure. Any
+upstream-label control must be explicitly named and keep its leakage implications
+separate from the protected primary experiment.
+
+Sources: [upstream retrieval preparer](../../third_party/CSRv2/text/data_preparation/get_embeddings_for_training.py),
+[our training data](../../src/csrv2_repro/training_data.py),
+[samplers](../../src/csrv2_repro/sae_sampling.py).
+
+### C. Objective reduction is not retrieval improvement
+
+**Observed:** late total-loss reduction mainly comes from the auxiliary term, while
+reconstruction worsens and NFCorpus validation does not recover its early peak.
+The former feature collapse is absent on the monitored probe, but semantic quality
+is still inadequate.
+
+**Hypothesis:** the effective loss balance and supervision may be poorly suited to
+our actual data distribution, or final-budget selection may discard a better earlier
+representation. Neither explanation has been isolated. One dataset's validation
+peak does not prove that epoch 4 would maximize the eight-task score.
+
+**Discriminating test:** inspect component gradient magnitudes and batch supervision;
+in a future controlled run, retain final and validation-best checkpoints separately
+under a predeclared criterion. This is a proposed protocol change, not something
+retroactively applied to the reported results.
+
+### D. Dense baseline and preprocessing must anchor the comparison
+
+**Unresolved control:** this report does not establish an eight-task dense-Qwen
+baseline on the exact caches used for these runs that matches the paper's backbone
+score. The existing NFCorpus validation control and two-task dense results are not
+that full benchmark comparison.
+
+**Hypothesis:** some gap may originate before the SAE, through input text formatting,
+prompt handling, truncation, or dataset revisions. Current cache checks establish
+internal identity and consistency, not identity with undocumented author artifacts.
+
+**Discriminating test:** evaluate dense Qwen directly from the same audited caches
+on all eight tasks and compare per-task results. This separates upstream embedding
+quality from degradation introduced by sparse training, without re-encoding inputs.
+
+## 8. Recommended next work
+
+1. Establish the exact-cache eight-task dense baseline and its per-task comparison.
+2. Audit actual label masks and sampling distributions against the released preparer.
+3. Use those findings to specify a controlled comparison; test a separately trained
+   target-64 head to address the shared-checkpoint question.
+4. For subsequent runs, retain final and validation-best checkpoints separately,
+   with checkpoint selection fixed before evaluating test results.
+
+These are proposals, not submitted jobs. Another unchanged 128-epoch run would not
+isolate the source of the gap. Any change to data, loss weights, k targets or selection
+protocol requires its own decision entry and clearly identified results.
+
+## 9. Run identity and artifacts
+
+| Item | First attempt | Corrected attempt |
+|---|---|---|
+| Training jobs | 29180698, resumed as 29194539 | 29272943 |
+| Evaluation job | 29233990 | 29279342 |
+| Reviewed training launch commit | 394f490 for storage-safe resume | 94bab9f |
+| Reviewed evaluation launch commit | 8995289 | a10b68b |
+| Result collection commit | 22e1c1f | 8adda92 |
+
+Launch commits above identify reviewed source. Execution provenance may record a
+later metadata-only commit; full source/config identities are retained in the linked
+JSON artifacts.
+
+- Upstream commit: `3b2d4d27ec1f9d70af943806ece8dfd665b8d28b`.
+- Frozen Qwen revision: `5cf2132abc99cad020ac570b19d031efec650f2b`.
+- First checkpoint SHA256: `a1299d9b0760e75d265ccf6c5e4265743918cca31d8333b58b64910d0057efe3`.
+- Corrected checkpoint SHA256: `10cf3a3eafd2ee74580b49370a2fe7f9883c457ed2cacb72eb7ed23b92158703`.
+- First run directory: `/scratch-shared/scur0944/csrv2/sae_training/E5-linear-h100-bs512-20261112/`.
+- Corrected run directory: `/scratch-shared/scur0944/csrv2/sae_training/E5-author-h100-bs256-20261115/`.
+- Corrected evaluation directory: `/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/`.
+
+The authoritative numeric records are the JSON/CSV files under `results/E5/`, not
+the rounded values in this report. The work improved the reproduction substantially,
+but the remaining paper gap is unresolved and no single causal explanation has yet
+been demonstrated.
