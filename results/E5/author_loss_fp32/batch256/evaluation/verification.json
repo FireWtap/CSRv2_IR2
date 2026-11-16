@@ -1,0 +1,298 @@
+{
+  "verified_at_utc": "2026-11-16T12:21:21.465020+00:00",
+  "evaluator_provenance": {
+    "timestamp_utc": "2026-11-15T18:06:22+00:00",
+    "git_commit": "870382b21f7f74733ab4efb4af3fee9d90d677f9",
+    "git_dirty": false,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": "29279342",
+    "host": "gcn91.local.snellius.surf.nl",
+    "gpu": "NVIDIA H100",
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E5",
+      "run_name": "author_h100_bs256_dual_fp32",
+      "checkpoint": "/scratch-shared/scur0944/csrv2/sae_training/E5-author-h100-bs256-20261115/checkpoint.pth",
+      "checkpoint_sha256": "10cf3a3eafd2ee74580b49370a2fe7f9883c457ed2cacb72eb7ed23b92158703",
+      "training_dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "split_manifest": "results/E3/split_manifest.json",
+      "cache_root": "/scratch-shared/scur0944/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32",
+      "ks": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "tasks": [
+        "ArguAna",
+        "NFCorpus",
+        "CQADupstackGamingRetrieval",
+        "CQADupstackUnixRetrieval",
+        "ClimateFEVERHardNegatives",
+        "FiQA2018",
+        "SCIDOCS",
+        "SciFact"
+      ],
+      "corpus_chunk_size": 50000,
+      "projection_batch_size": 4096
+    }
+  },
+  "checkpoint_sha256": "10cf3a3eafd2ee74580b49370a2fe7f9883c457ed2cacb72eb7ed23b92158703",
+  "index_sha256": "07aa7cb560d1d4b6f8e054efef239aa48cebe466559bd9acb1fd20b74f6ddb01",
+  "summary_sha256": "d2c6d9a49b76e7f1d4cf1b5968611fd245aef7d4d5eaeda72627cc5aa7705dfe",
+  "all_40_rankings_verified": true,
+  "all_80_task_protocol_scores_rescored": true,
+  "all_10_macro_scores_verified": true,
+  "heldout_disjoint_from_training": true,
+  "rankings": [
+    {
+      "task": "ArguAna",
+      "k": 2,
+      "queries": 1406,
+      "prediction_sha256": "5481e54f4c120097500aed76bf3f6972b4cd4c6ea52b5827950e11c8ea019ae0"
+    },
+    {
+      "task": "ArguAna",
+      "k": 4,
+      "queries": 1406,
+      "prediction_sha256": "cea0184fad0bcec9370b1a336cbf92df39a8f2171647b626206901ac32ed41d3"
+    },
+    {
+      "task": "ArguAna",
+      "k": 16,
+      "queries": 1406,
+      "prediction_sha256": "bbee1adc4c2c910277142eaddf9b6a13a1b22661797bc3e09d2a9ec3a05c12b9"
+    },
+    {
+      "task": "ArguAna",
+      "k": 64,
+      "queries": 1406,
+      "prediction_sha256": "4aa9dbc45ff631eebb5d4de78a59c7a4d808211972b774349bbe39d9f1dbf0c3"
+    },
+    {
+      "task": "ArguAna",
+      "k": 2560,
+      "queries": 1406,
+      "prediction_sha256": "597a4194ea346703b6aef62dc62e0afaf89767510331223170dfa87dbc8b416d"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 2,
+      "queries": 323,
+      "prediction_sha256": "48fdfab544d3848830764cb20754eae44108d9414e70d23bcfe9295a09d6a5e9"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 4,
+      "queries": 323,
+      "prediction_sha256": "02f87b113c309b28ca25fbfae49b9831056b961574968ff1637500696fb2582b"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 16,
+      "queries": 323,
+      "prediction_sha256": "407300489342701eed9023cba59eacc5438b5ccbfb0a5ccb26efd0fb28ef1b4f"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 64,
+      "queries": 323,
+      "prediction_sha256": "3a7e6e86c246358e53c9e59ed09bf1f48cd74afe94a46bd2eac0e6bcaa39b0ba"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 2560,
+      "queries": 323,
+      "prediction_sha256": "ca28b5af2112f5d65c25cc45918423fd0c4465fc04cf790f3a6b47243d5eee8e"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 2,
+      "queries": 1595,
+      "prediction_sha256": "4cb25867324ec57560a054dbca6f5b54c943d416370139406c691c60359d3cb1"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 4,
+      "queries": 1595,
+      "prediction_sha256": "e0b232a2b7571bbb1af3b5b4eaff6dd3c851fd56580da874635d8382588c77c1"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 16,
+      "queries": 1595,
+      "prediction_sha256": "e6e2f5028e3560874c22fd13034f7f2f544d35ce0b7b421bb6da80a4ac2176e7"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 64,
+      "queries": 1595,
+      "prediction_sha256": "00af94852c24cc18ffcc1e9a42b56df2ddd65db3588566e1b0c2f849ccc5f4df"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 2560,
+      "queries": 1595,
+      "prediction_sha256": "ed9735408d2fd367e79dae81497c735a75736aa44ea1cbdf090b61ecbdecff0a"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 2,
+      "queries": 1072,
+      "prediction_sha256": "0bba100dbfa07f85ad084fd2debd6a6db6b61ebedb66b2281525f3beb845b0de"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 4,
+      "queries": 1072,
+      "prediction_sha256": "5f5cfb21a9f1b51778a7d97db9f7f833ea8d90a9de1149ea50036befa13953a3"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 16,
+      "queries": 1072,
+      "prediction_sha256": "70473feb4a2789c859de9f808d61380ece86394881732e54306664a6f5c94b45"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 64,
+      "queries": 1072,
+      "prediction_sha256": "493441b4d04649533f129b5839d35f3c4b4d61b2f06a7141af778e240cffa16b"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 2560,
+      "queries": 1072,
+      "prediction_sha256": "30628de6e339f37da63c838e9137a39f09356157c1281faac706532cfdd1dede"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 2,
+      "queries": 1000,
+      "prediction_sha256": "97a1f945be97ba0ef23aa0150a1b5a866d68640c9dbad7ff1d4b31effdc0a25c"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 4,
+      "queries": 1000,
+      "prediction_sha256": "b933ae388a9eda09e5c71979099326a76219115ef22220a45b1f4d540235647d"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 16,
+      "queries": 1000,
+      "prediction_sha256": "78ad09cc3bfb5728741e37d4a028973de016caeeb7635464e3baed91afd0ef95"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 64,
+      "queries": 1000,
+      "prediction_sha256": "2d90ad17fc5ce3818d910a57519e6eb5e9ceb7757ee5491e7911de2d05c6f489"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 2560,
+      "queries": 1000,
+      "prediction_sha256": "0ef814a3b20a3eeef301356bbd58a5662acf8932940f965dcd37aaaecc1ce6e4"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 2,
+      "queries": 648,
+      "prediction_sha256": "76be5c3a33fcd08f6c2c9ee959b477801407a970c1b853e9f5b8149f7716662c"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 4,
+      "queries": 648,
+      "prediction_sha256": "01078f1d66bc81629144f37a97040f3769420d145737619426a3647a2b834221"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 16,
+      "queries": 648,
+      "prediction_sha256": "294511f6435d5199d13af9998bb53476f8ac0450d114bd7157da7197b5202547"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 64,
+      "queries": 648,
+      "prediction_sha256": "1a36e350a31d907a7db478d57ba74cc65622786965ea659a6b714436306f8549"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 2560,
+      "queries": 648,
+      "prediction_sha256": "2c40b3394456719d28c028b98c07b42a84d3713559c2f5e12e9b7de56c20809f"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 2,
+      "queries": 1000,
+      "prediction_sha256": "7ead5c0398e4f1ebb9723a58309f35a1f274d2a41972c73bfe8682227e096f49"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 4,
+      "queries": 1000,
+      "prediction_sha256": "7d5f9aa412a6529b891386af5f7c6d3177dd9669773a41feaa4dbc7d07f5bd61"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 16,
+      "queries": 1000,
+      "prediction_sha256": "3eba907bed32c5e8a70ebd8c4133f7e058450d1987ff94c7150153ee3d2696ed"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 64,
+      "queries": 1000,
+      "prediction_sha256": "54dc14c106a72382efef63172b4f5dd48e622bcdbd13a3e5b09ee045b9790610"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 2560,
+      "queries": 1000,
+      "prediction_sha256": "58f62b386d56de2440a595665592e92ff2fe3f0854dc84c15df728f600b7d858"
+    },
+    {
+      "task": "SciFact",
+      "k": 2,
+      "queries": 300,
+      "prediction_sha256": "a4f79914b9d4704792d7d896cf0dd632327f4a32aa886863a2d847639810f8b7"
+    },
+    {
+      "task": "SciFact",
+      "k": 4,
+      "queries": 300,
+      "prediction_sha256": "a68d9ee12d4f38ad842cba88ed7ba038a2f4841ce736c49a314e10ccec9244b8"
+    },
+    {
+      "task": "SciFact",
+      "k": 16,
+      "queries": 300,
+      "prediction_sha256": "46e776e43850f658d75a569fed72e49dcae81de2d2f4e153d7d751eceddb9810"
+    },
+    {
+      "task": "SciFact",
+      "k": 64,
+      "queries": 300,
+      "prediction_sha256": "cae4043a99446c460bc11d7d99e1a721205a378136c0f3db7c9b4c336b79b841"
+    },
+    {
+      "task": "SciFact",
+      "k": 2560,
+      "queries": 300,
+      "prediction_sha256": "fccdf40074cb1ac0b6b0f5f326fb59c1ef0fc1ebb421a754188238e12ec1db97"
+    }
+  ],
+  "slurm_accounting": "JobID|State|ExitCode|Elapsed|Start|End|NodeList\n29279342|COMPLETED|0:0|00:00:54|2026-11-15T19:05:53|2026-11-15T19:06:47|gcn91\n29279342.batch|COMPLETED|0:0|00:00:54|2026-11-15T19:05:53|2026-11-15T19:06:47|gcn91\n29279342.extern|COMPLETED|0:0|00:00:55|2026-11-15T19:05:53|2026-11-15T19:06:48|gcn91\n29279342.0|COMPLETED|0:0|00:00:43|2026-11-15T19:06:04|2026-11-15T19:06:47|gcn91\n"
+}
