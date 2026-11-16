@@ -1,0 +1,34 @@
+{
+  "real_completed_seed1227_binding": true,
+  "all_eight_task_inputs_unchanged": true,
+  "seed1228": {
+    "exit_code": 0,
+    "calls": [
+      "--export=ALL uv run --frozen --no-sync python -m csrv2_repro.sae_train --config configs/E5_author_seed1228.toml --output /gpfs/home3/scur0944/CSRv2_IR2/outputs/E5-seed-launch-17_8gyoz/seed1228 --stage-embeddings-to /scratch-node/seed-launch-test/csrv2-embeddings",
+      "--export=ALL uv run --frozen --no-sync python -m csrv2_repro.e5_seed_evaluate --config configs/E5_author_seed1228.toml --training-output /gpfs/home3/scur0944/CSRv2_IR2/outputs/E5-seed-launch-17_8gyoz/seed1228 --template-index /scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json --output /gpfs/home3/scur0944/CSRv2_IR2/outputs/E5-seed-launch-17_8gyoz/seed1228/evaluation --stage /scratch-node/seed-launch-test/csrv2-eval-embeddings"
+    ]
+  },
+  "seed1229": {
+    "exit_code": 0,
+    "calls": [
+      "--export=ALL uv run --frozen --no-sync python -m csrv2_repro.sae_train --config configs/E5_author_seed1229.toml --output /gpfs/home3/scur0944/CSRv2_IR2/outputs/E5-seed-launch-17_8gyoz/seed1229 --stage-embeddings-to /scratch-node/seed-launch-test/csrv2-embeddings",
+      "--export=ALL uv run --frozen --no-sync python -m csrv2_repro.e5_seed_evaluate --config configs/E5_author_seed1229.toml --training-output /gpfs/home3/scur0944/CSRv2_IR2/outputs/E5-seed-launch-17_8gyoz/seed1229 --template-index /scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json --output /gpfs/home3/scur0944/CSRv2_IR2/outputs/E5-seed-launch-17_8gyoz/seed1229/evaluation --stage /scratch-node/seed-launch-test/csrv2-eval-embeddings"
+    ]
+  },
+  "training_failure": {
+    "exit_code": 75,
+    "calls": [
+      "--export=ALL uv run --frozen --no-sync python -m csrv2_repro.sae_train --config configs/E5_author_seed1228.toml --output /gpfs/home3/scur0944/CSRv2_IR2/outputs/E5-seed-launch-17_8gyoz/training_failure --stage-embeddings-to /scratch-node/seed-launch-test/csrv2-embeddings"
+    ]
+  },
+  "reject_gpfs": {
+    "exit_code": 1,
+    "calls": []
+  },
+  "reviewed_commit": "d07abe988786f4776616715a7e4c85ed436fbb75",
+  "tests": "9 passed: checkpoint binding rejection/parity and existing dual-evaluation tests",
+  "lint": "passed",
+  "shell_syntax": "passed",
+  "launcher_stubs": "module/findmnt/srun only; real git source guard; no GPU allocation",
+  "existing_local_edits": "Only .gitignore and pre-existing ledger notes; guarded training source clean"
+}

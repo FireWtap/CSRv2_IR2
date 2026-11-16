@@ -1,0 +1,27 @@
+{
+  "seeds": {
+    "1228": {
+      "config_only_changes": [
+        "seed",
+        "run_name"
+      ],
+      "training_core_identical_to_seed1227": true,
+      "full_schedule_and_gradients_verified": true,
+      "first_epoch_order_sha256": "ccd76e586588083b3e1fc0f7db7aef7f48c30efc4ed0816a31b9c2cd06dc1ee7"
+    },
+    "1229": {
+      "config_only_changes": [
+        "seed",
+        "run_name"
+      ],
+      "training_core_identical_to_seed1227": true,
+      "full_schedule_and_gradients_verified": true,
+      "first_epoch_order_sha256": "3a45050c762c93bf67572bd06847c6195cbe278af4ec6cb4209ed52f721befaf"
+    }
+  },
+  "slurm_test_only": "accepted six-hour H100/scratch-node request; no allocation",
+  "seed1227_reference": "results/E5/author_loss_fp32/batch256/",
+  "evaluation": "same allocation after completed training; same audited task inputs and five k",
+  "checkpoint_selection": "final epoch128",
+  "aggregation": "all three seeds; mean and sample standard deviation; do not select best seed"
+}
