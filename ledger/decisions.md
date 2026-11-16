@@ -279,3 +279,13 @@ limit and all other D-022 settings. The same 486688 row appearances yield 1902 b
 (1901x256 plus 32), 243456 optimizer steps total; annealing uses the recomputed total steps.
 Recheck the actual full-data schedule and finite first-batch gradients on CPU before submission;
 no extra GPU smoke job. Status: active; supersedes D-022 batch size only.
+
+## D-024 (2026-11-16, Samu / codex) Consolidate into one working folder
+User explicitly requests merging the extra checkout into the original project directory.
+Use /gpfs/home3/scur0944/CSRv2_IR2 as the sole working folder going forward. Consolidate
+H100 code/results/report and the earlier E3 checkout's remaining ledger commits; preserve
+original uncommitted edits and copy/verify ignored logs and paper files before removing
+extra worktrees. Retain Git branches/history and scratch checkpoints/embeddings. No jobs
+are active at consolidation. Historical provenance paths remain unchanged as records of
+where jobs executed. This supersedes D-018's separate-worktree arrangement; do not create
+additional worktrees for future work without the user's explicit request. Status: active.
