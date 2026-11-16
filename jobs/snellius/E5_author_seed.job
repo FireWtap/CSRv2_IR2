@@ -1,0 +1,42 @@
+#!/bin/bash
+#SBATCH --job-name=E5-author-seed
+#SBATCH --partition=gpu_h100
+#SBATCH --constraint=scratch-node
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=06:00:00
+#SBATCH --signal=USR1@120
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export TRAIN_COMMIT="${1:?Pass the reviewed commit}"
+TRAIN_CONFIG="${2:?Pass the seed config}"
+export TRAIN_OUTPUT="${3:?Pass the fresh scratch training directory}"
+EVAL_INDEX="${4:?Pass the audited evaluation index}"
+export SLURM_EXPORT_ENV=ALL
+git diff --quiet "$TRAIN_COMMIT" -- src configs jobs third_party pyproject.toml uv.lock
+test -z "$(git status --porcelain -- src configs jobs third_party pyproject.toml uv.lock)"
+test ! -e "$TRAIN_OUTPUT/checkpoint.pth"
+test ! -e "$TRAIN_OUTPUT/evaluation"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=8
+export TRAIN_JOB_START_EPOCH="$(date +%s)"
+case "${TMPDIR:-}" in
+    /scratch-node/*) ;;
+    *) echo "Expected node-local TMPDIR from --constraint=scratch-node" >&2; exit 1 ;;
+esac
+scratch_fs=$(findmnt -n -T "$TMPDIR" -o FSTYPE)
+[[ "$scratch_fs" != gpfs && -n "$scratch_fs" ]]
+printf 'Embedding staging: %s (filesystem %s)\n' "$TMPDIR" "$scratch_fs"
+srun --export=ALL uv run --frozen --no-sync python -m csrv2_repro.sae_train \
+    --config "$TRAIN_CONFIG" --output "$TRAIN_OUTPUT" \
+    --stage-embeddings-to "$TMPDIR/csrv2-embeddings"
+# set -e prevents evaluating failed or interrupted training. The binder also checks
+# completion, exact config, checkpoint hash and the frozen data/split identities.
+srun --export=ALL uv run --frozen --no-sync python -m csrv2_repro.e5_seed_evaluate \
+    --config "$TRAIN_CONFIG" --training-output "$TRAIN_OUTPUT" \
+    --template-index "$EVAL_INDEX" --output "$TRAIN_OUTPUT/evaluation" \
+    --stage "$TMPDIR/csrv2-eval-embeddings"

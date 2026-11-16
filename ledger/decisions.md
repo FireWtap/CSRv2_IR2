@@ -289,3 +289,21 @@ extra worktrees. Retain Git branches/history and scratch checkpoints/embeddings.
 are active at consolidation. Historical provenance paths remain unchanged as records of
 where jobs executed. This supersedes D-018's separate-worktree arrangement; do not create
 additional worktrees for future work without the user's explicit request. Status: active.
+
+## D-025 (2026-11-16, Samu / codex) Two prespecified seed repeats of corrected E5
+User authorizes two additional seeds to test training variance. Use seeds1228 and1229
+alongside the existing seed1227, chosen before observing results. Change only seed and
+run_name from configs/E5_author_h100.toml: frozen original Qwen/no LoRA, same D-007
+splits, full corpus, author objective, row-shuffle, batch256, 128 epochs, k64-to-2,
+optimizer and final-epoch selection. Each run has243456 steps and62296064 appearances.
+Keep the fixed monitor probe (seed1227 inside TrainingMonitor) and official validation
+identical; initialization and training row order vary. Do not select a winning seed.
+Use one H100/scratch-node allocation per repeat, six-hour limit, fresh outputs and no
+extra GPU smoke. Run the existing dual evaluator immediately after successful training
+within the same allocation, avoiding a second queue wait. Bind the audited evaluation
+index to each completed checkpoint only after verifying config, hash and data/split
+identity; evaluate all8 tasks at k2/4/16/64/2560 under both D-020 protocols. Keep the
+original project folder (D-024), preserve local edits, and retain historical provenance.
+Report all three runs and mean/sample standard deviation when results are complete;
+three seeds estimate variability but do not by themselves establish a causal explanation
+or a statistically secure paper comparison. Status: active; no hyperparameter tuning.
