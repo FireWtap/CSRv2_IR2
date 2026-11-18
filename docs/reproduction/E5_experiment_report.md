@@ -1,6 +1,6 @@
 # E5: CSRv2-linear reproduction — two training attempts
 
-**Report date:** 2026-11-16. **Status:** improved results, incomplete reproduction.
+**Report date:** 2026-11-18. **Status:** improved results, incomplete reproduction.
 
 We trained a shared linear sparse head on frozen Qwen3-Embedding-4B embeddings for
 the eight retrieval datasets in CSRv2. The first attempt used a local interpretation
@@ -391,3 +391,55 @@ The authoritative numeric records are the JSON/CSV files under `results/E5/`, no
 the rounded values in this report. The work improved the reproduction substantially,
 but the remaining paper gap is unresolved and no single causal explanation has yet
 been demonstrated.
+
+
+## 10. Three-seed repeat of the corrected recipe (D-025)
+
+Seeds 1228 and 1229 completed on 2026-11-17, in jobs 29310394 and
+29310395. Both trained all 128 epochs (243,456 optimizer steps), then evaluated
+all eight tasks at all five k values. Total allocation times, including evaluation,
+were 2h35m53s and 2h34m41s. Each run used a fresh initialization, batch 256,
+k64-to-2 annealing, frozen Qwen embeddings, and the same data and author-loss
+implementation as seed 1227. Only the seed and run name changed. Every score
+below uses the final epoch-128 checkpoint; no seed or checkpoint was selected
+using test results.
+
+Scores are nDCG@10 ×100, macro-averaged over eight tasks. SD is the sample
+standard deviation across seeds 1227, 1228 and 1229 (ddof=1), not a confidence
+interval. The paper uses its reported evaluation protocol; the protected heldout
+column uses our D-007 split and is therefore not an identical test population.
+
+| k | Full test, mean ± SD | Protected heldout, mean ± SD | Paper CSRv2-linear |
+|---|---:|---:|---:|
+| 2 | 12.34 ± 0.31 | 11.53 ± 0.19 | 18.47 |
+| 4 | 17.73 ± 0.44 | 16.88 ± 0.76 | 24.82 |
+| 16 | 26.69 ± 0.82 | 26.16 ± 0.77 | 39.09 |
+| 64 | 31.24 ± 1.44 | 30.99 ± 1.38 | 53.22 |
+| 2560 | 43.64 ± 2.37 | 43.13 ± 2.32 | 58.74 |
+
+The three runs do not support training-seed variance alone explaining the paper
+gap. At k2, full-test performance is 12.34 ±0.31 against 18.47 in the paper;
+at k64 it is 31.24 ±1.44 against 53.22. Variation grows at higher k, but even
+the highest-scoring seed remains well below the paper at every k. Three seeds
+cannot characterize the full outcome distribution or identify the cause of the
+gap. The checkpoint-target, training-data/labels, loss balance and dense-baseline
+questions in Sections 7–8 remain open. This repeat changes the evidence for the
+variance hypothesis; it does not isolate those other explanations.
+
+Both new runs reduced total training loss from about 1.31 to about 1.23. Their
+final monitoring probes reported no zero vectors or warnings; these observations
+do not establish retrieval convergence or validate the remaining reproduction
+choices. Complete per-epoch losses are saved alongside the training summaries.
+
+Verification independently rescored all 40 saved rankings per new seed with
+pytrec_eval, checked every per-query score, all 80 task/protocol scores and all
+10 macro scores, and confirmed protected query disjointness. Checkpoint hashes,
+training-source hashes, config identity, and the unchanged audited evaluation
+data also passed. SLURM records confirm successful training and evaluation.
+
+- [Three-seed summary](../../results/E5/seed_variance/three_seed_summary.json)
+- [All individual and aggregate task scores](../../results/E5/seed_variance/three_seed_metrics.csv)
+- [Seed 1228 verification](../../results/E5/seed_variance/seed1228/evaluation/verification.json)
+- [Seed 1229 verification](../../results/E5/seed_variance/seed1229/evaluation/verification.json)
+- [Seed 1228 losses](../../results/E5/seed_variance/seed1228/completion/epochs.csv)
+- [Seed 1229 losses](../../results/E5/seed_variance/seed1229/completion/epochs.csv)
