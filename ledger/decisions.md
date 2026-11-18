@@ -307,3 +307,32 @@ original project folder (D-024), preserve local edits, and retain historical pro
 Report all three runs and mean/sample standard deviation when results are complete;
 three seeds estimate variability but do not by themselves establish a causal explanation
 or a statistically secure paper comparison. Status: active; no hyperparameter tuning.
+
+## D-026 (2026-11-18, Samu / codex) Resolve released-code recipe conflicts before per-k heads
+The paper's Qwen CSRv2 table specifies weight decay 1e-4 and contrastive coefficient
+gamma=1, which is the recipe used by the completed seed1227/1228/1229 runs. The released
+MTEB pipeline instead omits `--wd` (so `CSR_training.py` uses its default 0) and defaults
+and documents `--cl_coef 0.1`. Use the authors' trainer seed1227 and target k=2 for a
+2x2 controlled comparison: retain the existing (1e-4,1) run; add (0,1) to isolate weight
+decay, (1e-4,0.1) to isolate the contrastive coefficient, and (0,0.1) to measure the
+released settings and their interaction. Keep all other data, model, loss, sampling,
+batch, schedule, optimizer, epoch, checkpoint-selection and dual-evaluation choices fixed.
+Only the k=2 score is confirmatory; other k values from a target-k=2 head are diagnostics.
+The paper's per-target initialization rule and released single-`--topk` train/package/eval
+pipeline imply one checkpoint per reported k. After selecting the documented recipe from
+the target-k=2 controls, train separate seed1227 heads for k=4,16,64,2560; do not reuse the
+k=2 head as the primary result for those rows. The Qwen hyperparameter table's terminal
+4096 is inconsistent with its d=2560 and Table 3; use 2560 and record this paper typo.
+
+## D-027 (2026-11-18, Samu / codex) Paper recipe is primary; per-k heads precede code-default ablations
+Supersedes D-026's experiment order after user clarification. The reproduction targets
+the paper's reported numbers, so retain its weight decay 1e-4 and contrastive coefficient
+gamma=1. The released pipeline's effective weight decay 0 and documented `cl_coef=0.1`
+remain genuine code/paper discrepancies, but they are secondary ablations rather than the
+primary recipe. Resolve the confirmed checkpoint-target mismatch first: reuse the completed
+seed1227 target-k=2 run, and train seed1227 heads for target k=4,16,64,2560 with every other
+paper setting unchanged. Use the paper initialization rule (64 for k<64, 4k otherwise),
+subject to the released trainer's required 4k loss fitting h=10240: initial k is 64, 64, 256,
+and 2560 respectively. Evaluate each row primarily with its matching target-k checkpoint.
+The all-k evaluation of any one head is diagnostic only. If the matching k=2 row remains
+unexplained after the per-k table is complete, revisit the code-default ablations explicitly.
