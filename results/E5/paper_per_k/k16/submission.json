@@ -1,0 +1,21 @@
+{
+  "submitted_at_utc": "2026-11-18T11:35:08Z",
+  "job_id": "29418533",
+  "state_at_recording": "PENDING",
+  "reason": "Priority",
+  "reviewed_commit": "df52231cc83c12986510b233abc265dc0e2035aa",
+  "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+  "config": "configs/E5_paper_k16.toml",
+  "config_sha256": "d816a7722f964834b9b256671d20dd0e2f05ff6ef42f03aaf0314e5f45c2d4ef",
+  "seed": 1227,
+  "initial_k": 64,
+  "target_k": 16,
+  "primary_evaluation_k": 16,
+  "weight_decay": 0.0001,
+  "contrastive_coefficient": 1.0,
+  "partition": "gpu_h100",
+  "constraint": "scratch-node",
+  "time_limit": "06:00:00",
+  "output": "/scratch-shared/scur0944/csrv2/sae_training/E5-paper-k16-seed1227-20261118",
+  "automatic_evaluation": "Eight tasks, full-test and protected heldout; matching k=16 is primary, other k values diagnostic"
+}
