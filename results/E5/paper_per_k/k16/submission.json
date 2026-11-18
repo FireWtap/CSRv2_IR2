@@ -1,6 +1,7 @@
 {
-  "submitted_at_utc": "2026-11-18T11:35:08Z",
-  "job_id": "29418533",
+  "submitted_at_utc": "2026-11-18T13:47:49Z",
+  "job_id": "29424195",
+  "supersedes_cancelled_job": "29418533 (cancelled pending with zero runtime to lower the time limit)",
   "state_at_recording": "PENDING",
   "reason": "Priority",
   "reviewed_commit": "df52231cc83c12986510b233abc265dc0e2035aa",
@@ -15,7 +16,7 @@
   "contrastive_coefficient": 1.0,
   "partition": "gpu_h100",
   "constraint": "scratch-node",
-  "time_limit": "06:00:00",
+  "time_limit": "03:06:00",
   "output": "/scratch-shared/scur0944/csrv2/sae_training/E5-paper-k16-seed1227-20261118",
   "automatic_evaluation": "Eight tasks, full-test and protected heldout; matching k=16 is primary, other k values diagnostic"
 }
