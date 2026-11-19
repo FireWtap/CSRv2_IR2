@@ -347,3 +347,15 @@ D-007 data, author loss, row-shuffle, batch256, k64-to-2, 128 epochs/243456 step
 final-epoch selection and both evaluation protocols unchanged. Use 3h06m H100 scratch-node
 allocations (observed maximum train+eval2h35m53s plus30m rounded up), automatic evaluation,
 and treat k2 as primary; all other inference k values are diagnostic. No extra seed or smoke.
+
+## D-029 (2026-11-19, Samu / codex) Extend the best target-k2 recipe across k and seeds
+D-028 identifies weight decay0 and gamma1 as the strongest tested target-k2 recipe, reaching
+17.89 full-test versus the paper's 18.47. User authorizes two follow-ups: train seed1227
+matching heads for target k=4,16,64,2560, and repeat target k=2 at seeds1228 and1229 while
+reusing the completed seed1227 run as the variance baseline. Keep frozen Qwen fp32, D-007
+data, repaired many-to-many labels, author loss, row-shuffle, batch256, 128 epochs/243456
+steps, Adam, final-epoch selection, gamma1 and both evaluation protocols unchanged. Use
+initial k=64,64,256,2560 for targets4,16,64,2560 and k64-to-2 for the seed repeats. Submit
+six independent 3h06m H100 scratch-node allocations with automatic evaluation and no smoke.
+Matching target k is primary for the per-k table; k2 is primary for the three-seed mean and
+sample standard deviation. All nonmatching inference k values remain diagnostic.
