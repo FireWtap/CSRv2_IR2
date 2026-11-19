@@ -336,3 +336,14 @@ subject to the released trainer's required 4k loss fitting h=10240: initial k is
 and 2560 respectively. Evaluate each row primarily with its matching target-k checkpoint.
 The all-k evaluation of any one head is diagnostic only. If the matching k=2 row remains
 unexplained after the per-k table is complete, revisit the code-default ablations explicitly.
+
+## D-028 (2026-11-19, Samu / codex) Run target-k=2 code/paper recipe controls
+After D-027's matching-head experiment failed to recover Table 3, user authorizes the
+three remaining cells of the prespecified 2x2 target-k=2 comparison from D-026. Reuse the
+completed paper cell (weight decay1e-4, gamma1, seed1227); train (wd0,gamma1) to isolate
+weight decay, (wd1e-4,gamma0.1) to isolate contrastive weight, and (wd0,gamma0.1) for the
+released pipeline/README combination and interaction. Keep seed1227, frozen Qwen fp32,
+D-007 data, author loss, row-shuffle, batch256, k64-to-2, 128 epochs/243456 steps, Adam,
+final-epoch selection and both evaluation protocols unchanged. Use 3h06m H100 scratch-node
+allocations (observed maximum train+eval2h35m53s plus30m rounded up), automatic evaluation,
+and treat k2 as primary; all other inference k values are diagnostic. No extra seed or smoke.
