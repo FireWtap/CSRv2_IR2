@@ -1,6 +1,6 @@
 # E5: CSRv2-linear reproduction — two training attempts
 
-**Report date:** 2026-11-18. **Status:** improved results, incomplete reproduction.
+**Report date:** 2026-11-19. **Status:** improved results, incomplete reproduction.
 
 We trained a shared linear sparse head on frozen Qwen3-Embedding-4B embeddings for
 the eight retrieval datasets in CSRv2. The first attempt used a local interpretation
@@ -443,3 +443,55 @@ data also passed. SLURM records confirm successful training and evaluation.
 - [Seed 1229 verification](../../results/E5/seed_variance/seed1229/evaluation/verification.json)
 - [Seed 1228 losses](../../results/E5/seed_variance/seed1228/completion/epochs.csv)
 - [Seed 1229 losses](../../results/E5/seed_variance/seed1229/completion/epochs.csv)
+
+## 11. Paper-recipe heads trained separately for each target k
+
+The released pipeline accepts one target `--topk`, trains one checkpoint, and
+packages that target k for evaluation. The paper also defines the annealing start
+from the current target k. We therefore tested the separate-head interpretation
+of Table 3 while retaining the paper's explicit weight decay 1e-4, contrastive
+coefficient 1, seed 1227, batch 256 and 128 epochs. The existing target-k=2 run
+was reused; fresh heads were trained for k=4,16,64,2560. Each completed 243,456
+steps and automatic dual evaluation within its 3h06m allocation.
+
+Scores are nDCG@10 ×100 macro-averaged over the eight retrieval tasks. “Old k2
+head” is the earlier diagnostic obtained by changing inference k on the target-k=2
+checkpoint. The paper comparison should use full test; protected heldout has a
+different query population.
+
+| Target k | Matching head, full test | Matching head, heldout | Old k2 head, full test | Paper CSRv2-linear |
+|---:|---:|---:|---:|---:|
+| 2 | 12.13 | 11.55 | 12.13 | 18.47 |
+| 4 | 17.22 | 16.35 | 17.38 | 24.82 |
+| 16 | 29.38 | 28.47 | 26.82 | 39.09 |
+| 64 | 29.21 | 27.79 | 31.28 | 53.22 |
+| 2560 | 28.78 | 28.10 | 43.47 | 58.74 |
+
+Separate target heads do not explain the reproduction gap. The k16 head gains
+2.57 points over the old diagnostic, while k4 is effectively unchanged, k64 loses
+2.07 points and k2560 loses 14.69 points. Every matching-head result remains below
+the paper. The k2560 checkpoint is almost flat when evaluated at k16 through k2560
+(28.70, 28.78 and 28.78 full-test), so additional active coordinates add almost no
+retrieval quality in that trained representation.
+
+This is not the severe feature collapse seen in the first attempt. Final fixed
+probes have no zero vectors or warnings, reconstruction MSE is 0.88–0.92 times the
+zero baseline, and mean off-diagonal cosine is about 0.002. Nevertheless, native
+NFCorpus validation remains only 5.35–6.45 across the four matching targets versus
+37.88 for the dense embeddings. Training loss falls smoothly, but that objective
+does not produce the retrieval quality reported in the paper.
+
+All four jobs completed with exit 0 in 2h19m–2h29m. Verification independently
+rescored all 40 rankings per checkpoint, reproduced all 80 task/protocol scores and
+10 macros per checkpoint, checked heldout disjointness, and confirmed checkpoint,
+source, config, split and evaluation-data identity. The released pipeline structure
+still supports one target per invocation, but these results show that separate target
+training is not the missing factor that recovers Table 3. The paper/code conflict in
+weight decay and contrastive coefficient remains the next controlled question.
+
+- [Matching-head summary](../../results/E5/paper_per_k/matched_head_summary.json)
+- [Matching-head metrics](../../results/E5/paper_per_k/matched_head_metrics.csv)
+- [k4 verification](../../results/E5/paper_per_k/k4/evaluation/verification.json)
+- [k16 verification](../../results/E5/paper_per_k/k16/evaluation/verification.json)
+- [k64 verification](../../results/E5/paper_per_k/k64/evaluation/verification.json)
+- [k2560 verification](../../results/E5/paper_per_k/k2560/evaluation/verification.json)
