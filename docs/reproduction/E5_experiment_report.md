@@ -495,3 +495,64 @@ weight decay and contrastive coefficient remains the next controlled question.
 - [k16 verification](../../results/E5/paper_per_k/k16/evaluation/verification.json)
 - [k64 verification](../../results/E5/paper_per_k/k64/evaluation/verification.json)
 - [k2560 verification](../../results/E5/paper_per_k/k2560/evaluation/verification.json)
+
+## 12. Code-versus-paper weight decay and contrastive coefficient controls
+
+The paper reports weight decay 1e-4 and contrastive coefficient gamma=1. The
+released MTEB pipeline does not pass `--wd`, so the trainer uses zero, while the
+pipeline and README default to `cl_coef=0.1`. We completed the remaining three
+cells of a target-k=2 factorial comparison with seed 1227. All data, sampling,
+batch size, k64-to-2 schedule, 128-epoch budget, implementation and checkpoint
+selection were identical. Each job trained and evaluated successfully in
+2h28m–2h31m.
+
+The primary k2 results are:
+
+| Weight decay | Contrastive gamma | Full test | Protected heldout | Interpretation |
+|---:|---:|---:|---:|---|
+| 1e-4 | 1.0 | 12.13 | 11.55 | Printed paper setting |
+| 0 | 1.0 | **17.89** | **15.90** | Isolated removal of weight decay |
+| 1e-4 | 0.1 | 6.00 | 5.93 | Isolated lower contrastive weight |
+| 0 | 0.1 | 15.24 | 14.10 | Released pipeline/README combination |
+
+The paper reports 18.47 on its full-test protocol. Removing weight decay while
+retaining gamma=1 gains 5.76 points and leaves only a 0.58-point gap. On protected
+heldout it gains 4.35 points. Lowering gamma from 1 to 0.1 hurts under both weight
+decays: -6.13 points with weight decay and -2.65 without. The factors interact;
+the full-test difference-of-differences is +3.48, so neither effect should be
+interpreted independently of the other setting.
+
+All-k inference from these target-k=2 checkpoints remains diagnostic, but it
+shows the same strong weight-decay effect:
+
+| Inference k | Paper setting | wd0, gamma1 | wd1e-4, gamma0.1 | wd0, gamma0.1 | Paper CSRv2-linear |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 12.13 | **17.89** | 6.00 | 15.24 | 18.47 |
+| 4 | 17.38 | **25.64** | 10.65 | 23.81 | 24.82 |
+| 16 | 26.82 | 36.25 | 29.05 | **36.82** | 39.09 |
+| 64 | 31.28 | 44.19 | 45.54 | **45.64** | 53.22 |
+| 2560 | 43.47 | 52.92 | 53.60 | **53.99** | 58.74 |
+
+The full-test improvement from wd0 is partly larger than heldout because five
+fallback tasks contain training-query overlap. It is not solely an overlap effect:
+the wd0/gamma1 change gains 9.91 points on official-test SciFact and 1.93 on FiQA,
+while losing 0.91 on NFCorpus. Across fallback tasks, heldout improvements remain
+positive. Therefore zero weight decay is the strongest supported explanation so
+far for the paper/code discrepancy, though exact historical equivalence remains
+unproven because training-data construction differs.
+
+These controls retain our repaired many-to-many labels. They do not test the
+released `label`/`labels` mismatch, which would make every loaded label zero and
+nearly disable the supervised contrastive gradient. The present result instead
+isolates optimizer weight decay and the stated contrastive coefficient with valid
+supervision.
+
+Verification independently rescored all 40 rankings per new checkpoint,
+reproduced all 80 task/protocol scores and 10 macros, and confirmed checkpoint,
+source, configuration, split and evaluation-data identities.
+
+- [Factorial summary](../../results/E5/recipe_controls/factorial_summary.json)
+- [All factorial metrics](../../results/E5/recipe_controls/factorial_metrics.csv)
+- [wd0/gamma1 verification](../../results/E5/recipe_controls/wd0/evaluation/verification.json)
+- [wd1e-4/gamma0.1 verification](../../results/E5/recipe_controls/gamma01/evaluation/verification.json)
+- [wd0/gamma0.1 verification](../../results/E5/recipe_controls/release/evaluation/verification.json)
