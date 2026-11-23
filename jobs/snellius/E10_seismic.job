@@ -1,0 +1,26 @@
+#!/bin/bash
+# CPU search only. Export vectors first, optionally in a short A100 allocation.
+#SBATCH --job-name=E10_seismic
+#SBATCH --partition=rome
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=00:20:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export E10_ROOT="${E10_ROOT:-/scratch-shared/scur0933/csrv2/predictions/E10/artifacts}"
+config="${1:-configs/E10_scifact_seismic.toml}"
+read -r run_name threads < <(uv run --frozen python -c \
+    'import sys,tomllib; c=tomllib.load(open(sys.argv[1], "rb")); print(c["run_name"],c["threads"])' "$config")
+[[ "$threads" -le "$SLURM_CPUS_PER_TASK" ]]
+# Rome's minimum allocation is 16 cores; search still uses the configured count.
+export OMP_NUM_THREADS="$threads"
+export OPENBLAS_NUM_THREADS="$threads"
+export MKL_NUM_THREADS="$threads"
+export RAYON_NUM_THREADS="$threads"
+uv run --frozen --extra seismic python -m csrv2_repro.e10_seismic search --config "$config"
+shared="/scratch-shared/scur0933/csrv2/predictions/E10/$run_name"
+mkdir -p "$shared"
+cp "results/E10/$run_name/summary.json" "$shared/"

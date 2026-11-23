@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "56c469e5b83f6085acd95556b988825f8ab2f952fef44c36a99c5be180da4639",
+  "source": "Lixuan Guo, email attachment received 2026-11-23",
+  "files": {
+    "__init__.py": "279bc07d3509933b74e6658bb3eab5d9ae95fcc7ea4442a3233b2158da0e0735",
+    "_build.py": "90ecb79948fcc6386839cb4b59b15c23176f2f13a20ff6d4cd51cf5f4ec6ab9a",
+    "backend.cu": "ea0cf573834917ea13ccce68023824a629d7955a7f29edb69bf2fff232a68058",
+    "highk.cuh": "e8d970cad7b9965179b77f931390e56d19dca71ef2b37e23f05d857485625c6f"
+  }
+}

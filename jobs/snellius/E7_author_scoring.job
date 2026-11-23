@@ -1,0 +1,36 @@
+#!/bin/bash
+# One allocation; the runner isolates every method/width in a child process.
+#SBATCH --job-name=E7_author_scoring
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=18
+#SBATCH --time=04:00:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+module load CUDA/12.6.0
+export TORCH_CUDA_ARCH_LIST=8.0
+export TORCH_EXTENSIONS_DIR="$SCRATCH_ROOT/torch_extensions/e7_author"
+export MAX_JOBS=2
+export MPLCONFIGDIR="$SCRATCH_ROOT/matplotlib"
+export E7_AUTHOR_DEADLINE=$(( $(date +%s) + 14100 ))
+mkdir -p "$TORCH_EXTENSIONS_DIR" "$MPLCONFIGDIR"
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+
+share_results() {
+    local run=retrieval8_1m_author_scoring
+    local shared=/scratch-shared/scur0933/csrv2/predictions/E7/$run
+    if [[ -d "results/E7/$run" ]]; then
+        mkdir -p "$shared"
+        cp -r "results/E7/$run/." "$shared/"
+    fi
+}
+trap share_results EXIT
+
+# Matplotlib is isolated to this run; project dependencies and pins are unchanged.
+uv run --frozen --with matplotlib==3.10.7 --with pillow==11.3.0 \
+    --with python-dateutil==2.9.0.post0 --with numpy==2.2.6 \
+    python -m csrv2_repro.e7_author_scoring \
+    --config configs/E7_author_scoring_1m.toml

@@ -1,0 +1,31 @@
+#!/bin/bash
+# Submit from the repo root. Arguments: command [--preflight-only] config [config ...].
+#SBATCH --job-name=E7_profiling
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=18
+#SBATCH --time=04:00:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+echo "commit $(git rev-parse --short HEAD) | upstream $(git -C third_party/CSRv2 rev-parse --short HEAD) | node $(hostname)"
+nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+
+command="${1:?expected encode or search}"
+shift
+options=()
+if [[ "$command" == search && "${1:-}" == --preflight-only ]]; then
+    options+=(--preflight-only)
+    shift
+fi
+case "$command" in
+    encode) [[ "$#" -eq 1 ]] || { echo "Usage: $0 encode CONFIG" >&2; exit 2; } ;;
+    search) [[ "$#" -ge 1 ]] || { echo "Usage: $0 search CONFIG [CONFIG ...]" >&2; exit 2; } ;;
+    *) echo "Expected encode or search" >&2; exit 2 ;;
+esac
+
+for config in "$@"; do
+    uv run --frozen python -m csrv2_repro.e7_profiling "$command" --config "$config" "${options[@]}"
+done

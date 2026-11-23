@@ -18,6 +18,7 @@ k grid: {2, 4, 16, 64, 2560} (Table 3); ablation adds {8, 32}. Each experiment i
 | E7  | Retrieval time, 1M-doc DB, relative to CSRv2@k=2                       | Tab.2 time col   | E2, E5/E6  | todo    |
 | E8  | Ablation: CSR, +anneal, +supervise, CSRv2-linear, CSRv2 x k grid      | Tab.4 (ported)   | E4-E6      | optional|
 | E9  | Other 5 task types (classif., clust., STS, pair, rerank): dense, MRL, released CSRv2-<type> ckpts, all k (D-008) | Tab.3 other cols | E1, E6b | in progress |
+| E10 | Efficient sparse retrieval: CSRv2 with Seismic and indexed search, latency–recall and memory trade-offs | Extension (D-030) | E1, E6b, E7 reference helpers | SciFact pilot done; larger study planned |
 
 Order of attack: E0 + E1p first (cheapest end-to-end signal that our eval matches theirs), then E1/E2
 (no training), then E3 -> E4/E5, then E6, then E7/E8. E6b gives an upper bound for E6 if our
@@ -25,3 +26,28 @@ finetune diverges from theirs.
 
 Status lives in `ledger/claims.md` (in progress) and `ledger/log.md` (done); update the
 Status column here only when an experiment is finished and its numbers are in `results/`.
+
+## E10 — Efficient sparse retrieval (extension)
+
+**Question:** How efficiently can CSRv2 retrieve documents with a specialized sparse
+index, and what are the trade-offs between latency, recall and memory?
+
+- Start with [Seismic](https://github.com/tusKANNy/seismic). Keep E10 separate from
+  E7's reproduction of exhaustive GPU scoring; additional efficient sparse methods
+  can be evaluated under E10 once their comparison is defined.
+- Reuse the cached backbone embeddings and released SAE. Begin with the existing
+  unrepeated corpus; no backbone training or re-encoding is required.
+- Compare approximate top-10 with an exact reference on the same vectors and
+  queries, handling tied and zero scores explicitly. Use original task corpora
+  and qrels if reporting nDCG@10.
+- Record mean/p95 search latency, recall@10, index size, peak process memory and
+  index construction time. Time complete retrieval, including result selection;
+  keep vector preparation and index construction separate. Record hardware,
+  thread count, library version, precision and search settings.
+- Use separate E10 code/configs/jobs and `results/E10/<run>/`. Large vectors and
+  indexes go in `$SCRATCH_ROOT/e10/<run>/` (locally `outputs/e10/<run>/`); completed
+  results are copied to `/scratch-shared/scur0933/csrv2/predictions/E10/<run>/`.
+
+Implementation and initial pilot protocol: [E10 guide](e10.md), D-031.
+SciFact k=16 pilot results are in `results/E10/scifact_seismic_k16/summary.json`.
+Larger-corpus and feature-count sweeps remain planned.

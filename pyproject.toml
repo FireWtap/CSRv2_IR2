@@ -27,6 +27,12 @@ dependencies = [
     "torchvision==0.22.0",
 ]
 
+[project.optional-dependencies]
+seismic = [
+    "psutil==7.2.2",
+    "pyseismic-lsr==0.5.4 ; sys_platform == 'linux'",
+]
+
 [dependency-groups]
 dev = [
     "ruff==0.12.3",
