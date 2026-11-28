@@ -556,3 +556,70 @@ source, configuration, split and evaluation-data identities.
 - [wd0/gamma1 verification](../../results/E5/recipe_controls/wd0/evaluation/verification.json)
 - [wd1e-4/gamma0.1 verification](../../results/E5/recipe_controls/gamma01/evaluation/verification.json)
 - [wd0/gamma0.1 verification](../../results/E5/recipe_controls/release/evaluation/verification.json)
+
+## 13. Zero-weight-decay matching heads and k2 seed repeat (D-029)
+
+We extended the strongest target-k=2 control (`weight_decay=0`, `gamma=1`) in
+two directions. First, seed-1227 heads were trained separately for target
+k=4,16,64,2560. Second, the target-k=2 run was repeated with seeds 1228 and
+1229, reusing the completed seed-1227 run as the third point. All six jobs
+completed 128 epochs (243,456 optimizer steps) and automatic dual evaluation
+with exit code 0 in 2h12m–2h20m.
+
+The matching-head results are nDCG@10 ×100 macro-averaged over eight tasks:
+
+| Target k | Matching head, full test | Protected heldout | k2-head diagnostic, full test | Paper CSRv2-linear | Full-test gap |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 17.89 | 15.90 | 17.89 | 18.47 | -0.58 |
+| 4 | 23.97 | 21.90 | 25.64 | 24.82 | -0.85 |
+| 16 | 35.06 | 32.47 | 36.25 | 39.09 | -4.03 |
+| 64 | 30.16 | 27.80 | 44.19 | 53.22 | -23.06 |
+| 2560 | 29.87 | 28.15 | 52.92 | 58.74 | -28.87 |
+
+Zero weight decay brings the matching k2 and k4 heads within 0.58 and 0.85
+points of the paper and improves them by 5.76 and 6.75 points over their
+paper-hyperparameter counterparts. It also improves matching k16 by 5.68
+points, but 4.03 points remain. For matching k64 and k2560 the improvement over
+weight decay 1e-4 is only 0.94 and 1.08 points, leaving very large gaps.
+
+The separately trained large-k heads are substantially worse than changing the
+inference k of the target-k=2 head: -14.03 points at k64 and -23.06 at k2560.
+The same direction appears, more mildly, at k4 and k16. This evidence favors
+the shared target-k=2 checkpoint as our strongest implementation, but does not
+by itself establish which checkpoint interpretation produced the paper table.
+It does show that separate large-k heads under our current objective and fixed
+128-epoch selection are not the missing ingredient.
+
+The three primary k2 full-test results are 17.8917, 17.7925 and 18.1800 for
+seeds 1227, 1228 and 1229. Their mean is **17.9547 ± 0.2013** (sample SD),
+versus 18.47 in the paper; even the best observed seed remains 0.29 points
+below. Protected-heldout performance is 16.2698 ± 0.4264. Observed seed
+variance is therefore small relative to the original discrepancy and does not
+explain it, although three seeds do not characterize the full outcome
+distribution.
+
+Five of the six new loss curves reach their minimum total loss at the final
+epoch. The k16 curve is the exception: it reaches 1.2458 at epoch 71 and ends
+at 1.3169, slightly above its initial 1.3085. We retain the prespecified final
+epoch for every row; selecting epoch 71 after inspecting the test outcome would
+change the protocol, and no separate epoch-71 checkpoint was retained. Final
+fixed probes show no warnings or severe representation collapse: zero vectors
+are 0–1 of 256, reconstruction MSE is 0.74–0.99 of the zero baseline, and mean
+off-diagonal cosine is 0.0011–0.0018.
+
+Verification loaded every final checkpoint, confirmed finite model and optimizer
+state, exact configuration, source, data and split identities, and protected
+query disjointness. It independently rescored all 240 new rankings, all 480
+task/protocol scores and all 60 macro scores.
+
+- [Verified overview](../../results/E5/wd0_recipe/summary.json)
+- [Matching-head summary](../../results/E5/wd0_recipe/matched_head_summary.json)
+- [Matching-head metrics](../../results/E5/wd0_recipe/matched_head_metrics.csv)
+- [Three-seed summary](../../results/E5/wd0_recipe/seed_variance/three_seed_summary.json)
+- [Three-seed task metrics](../../results/E5/wd0_recipe/seed_variance/three_seed_metrics.csv)
+- [k4 verification](../../results/E5/wd0_recipe/per_k/k4/evaluation/verification.json)
+- [k16 verification](../../results/E5/wd0_recipe/per_k/k16/evaluation/verification.json)
+- [k64 verification](../../results/E5/wd0_recipe/per_k/k64/evaluation/verification.json)
+- [k2560 verification](../../results/E5/wd0_recipe/per_k/k2560/evaluation/verification.json)
+- [seed-1228 verification](../../results/E5/wd0_recipe/seed_variance/seed1228/evaluation/verification.json)
+- [seed-1229 verification](../../results/E5/wd0_recipe/seed_variance/seed1229/evaluation/verification.json)
