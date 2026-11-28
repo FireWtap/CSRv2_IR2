@@ -623,3 +623,28 @@ task/protocol scores and all 60 macro scores.
 - [k2560 verification](../../results/E5/wd0_recipe/per_k/k2560/evaluation/verification.json)
 - [seed-1228 verification](../../results/E5/wd0_recipe/seed_variance/seed1228/evaluation/verification.json)
 - [seed-1229 verification](../../results/E5/wd0_recipe/seed_variance/seed1229/evaluation/verification.json)
+
+### Selected reproduction model (D-030)
+
+The primary E5 reproduction is the single seed-1227 target-k=2 checkpoint with
+weight decay 0 and contrastive coefficient 1, evaluated at every inference k.
+This selects the prespecified seed rather than the best of the three repeats.
+The separately trained target-k checkpoints above remain informative ablations
+but are not the reported reproduction rows.
+
+| Inference k | Reproduction, full test | Protected heldout | Paper CSRv2-linear | Full-test difference |
+|---:|---:|---:|---:|---:|
+| 2 | 17.89 | 15.90 | 18.47 | -0.58 |
+| 4 | 25.64 | 23.49 | 24.82 | +0.82 |
+| 16 | 36.25 | 34.94 | 39.09 | -2.84 |
+| 64 | 44.19 | 43.32 | 53.22 | -9.03 |
+| 2560 | 52.92 | 52.48 | 58.74 | -5.82 |
+
+We regard k=2,4,16 as broadly comparable to the paper, not exact replications.
+The reproduction is within 0.58 points at k2, exceeds the paper by 0.82 at k4,
+and is 2.84 points lower at k16. The larger discrepancies at k64 and k2560
+remain unresolved and must be reported rather than absorbed into the low-k
+conclusion. Full test is the direct paper comparison; protected heldout remains
+the corrected secondary evaluation because it is a different query population.
+
+- [Selected reproduction record](../../results/E5/wd0_recipe/selected_reproduction.json)
