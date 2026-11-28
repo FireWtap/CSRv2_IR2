@@ -1,0 +1,29 @@
+{
+  "submitted_date": "2026-11-28",
+  "reviewed_commit": "d6e57062ed0b7dba0e5d269d99cb79cdf36f0324",
+  "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+  "config": "configs/E10_linear_mrl.toml",
+  "config_sha256": "c66a46111a02c15550732a628759581cf3fb0f641c7aaf4b1b5a905a60e842a3",
+  "root": "/scratch-shared/scur0944/csrv2/linear_mrl/E10-search-20261128",
+  "partition": "gpu_h100",
+  "constraint": "scratch-node",
+  "seed": 1227,
+  "training_time_limit": "01:00:00",
+  "trials": [
+    {"trial": 0, "lr": 0.00002, "temperature": 0.05, "job_id": "29782989", "state": "PENDING", "reason": "Priority"},
+    {"trial": 1, "lr": 0.00002, "temperature": 0.2, "job_id": "29782990", "state": "PENDING", "reason": "Priority"},
+    {"trial": 2, "lr": 0.0001, "temperature": 0.05, "job_id": "29782991", "state": "PENDING", "reason": "Priority"},
+    {"trial": 3, "lr": 0.0001, "temperature": 0.2, "job_id": "29782992", "state": "PENDING", "reason": "Priority"},
+    {"trial": 4, "lr": 0.0005, "temperature": 0.05, "job_id": "29782993", "state": "PENDING", "reason": "Priority"},
+    {"trial": 5, "lr": 0.0005, "temperature": 0.2, "job_id": "29782994", "state": "PENDING", "reason": "Priority"}
+  ],
+  "selection_evaluation": {
+    "job_id": "29782995",
+    "dependency": "afterok:29782989:29782990:29782991:29782992:29782993:29782994",
+    "time_limit": "00:35:00",
+    "state": "PENDING",
+    "reason": "Dependency",
+    "selection": "NFCorpus official-validation macro nDCG@10 across all five k; epoch0 then every8 epochs; all trials must finish",
+    "evaluation": "Only the validation-selected winner; eight tasks, five k, full-test and D-007 protected heldout"
+  }
+}
