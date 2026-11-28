@@ -372,3 +372,30 @@ claiming exact replication; the k=64 and2560 gaps remain unresolved. Separately 
 target-k heads are ablations, not reproduction rows, because they were weaker at every
 nonmatching k and dramatically weaker at k64/2560. This is a reporting/model-selection
 decision based on completed runs and requires no new training.
+
+## D-031 (2026-11-28, Samu / codex) Train a linear MRL retrieval adapter and validation search
+User authorizes one new model on frozen Qwen embeddings: a shared bias-free2560x2560
+identity-initialized projection trained with equal-weight contrastive prefix losses at
+k=2,4,16,64,2560. This is E10, a new adapted MRL baseline; native E2 remains the paper
+baseline. Use query-to-document multi-positive InfoNCE (mean positive log probability),
+temperature-scaled cosine, no CSR loss, reconstruction, auxiliary loss, TopK or annealing.
+Deduplicate candidate documents and mark every known positive in the batch using train
+qrels only; unjudged in-batch documents act as negatives. Batches are task-local and
+sample one available positive per query per epoch. Queries without available positives
+cannot contribute. Keep D-007 training queries, seed1227, fp32 and frozen source vectors.
+Use128 query pairs/batch (up to256 embeddings; singleton tails merged) and128 query epochs;
+this is not the same optimizer-step/row-exposure budget as the E5 reconstruction sampler.
+First search is six fixed trials: lr={2e-5,1e-4,5e-4} x temperature={0.05,0.2}, Adam,
+weight_decay0. Select the checkpoint/config by mean native-validation nDCG@10 over all
+five prefixes, evaluate every8 epochs plus epoch0, retain earlier checkpoint/lower trial
+index on ties. Native NFCorpus validation has324 queries and preserves E5 training data.
+FiQA's500-query dev shard is referenced by the audited bundle but missing from both scratch
+trees; it is excluded explicitly from this initial search. This single-domain validation
+limits generalization of tuning; no claim of globally optimal hyperparameters is justified.
+Training/search jobs never read test rankings or the test index. A dependent job requires
+all six trials complete, freezes the validation winner, then evaluates both full-test and
+protected-heldout protocols across eight tasks. Use one-hour H100/scratch-node trials:
+rough upper estimate0.1s per query batch plus staging/validation allowance, then30m tolerance;
+35m for the dependent selection/evaluation. These are estimates, not measured MRL timings.
+No GPU smoke or additional seed jobs. Preserve checkpoint-selection and tuning-budget
+differences from E5 in reporting; no statistical method advantage follows from scores alone.

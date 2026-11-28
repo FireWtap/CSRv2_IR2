@@ -160,6 +160,7 @@ Configs use `configs/<ID>_*.toml`.
 | E6b | Released `CSRv2-retrieval` ckpt, all 8 tasks x all k                  | Tab.3 CSRv2      | E0         | ready (job eval8) |
 | E7  | Retrieval time, 1M-doc DB, relative to CSRv2@k=2                       | Tab.2 time col   | E2, E5/E6  | todo    |
 | E8  | Ablation: CSR, +anneal, +supervise, CSRv2-linear, CSRv2 x k grid      | Tab.4 (ported)   | E4-E6      | optional|
+| E10 | Linear MRL adapter on frozen Qwen; six validation-only lr/temperature trials | New controlled baseline, D-031 | E3, E5 | implemented; initial tuning uses native NFCorpus validation |
 
 ## Stages and completion gates
 
