@@ -453,3 +453,30 @@ use one H100/scratch-node. Limits include30m tolerance: recovery40m (10m encodin
 estimate), baseline33m (3m two evals/validation estimate), orthogonal44m (14m estimate),
 candidates51252m (22m estimate); increased validation/candidate costs are estimates, not
 measured timings. No new seeds or broader sweep. Never use test scores for selection.
+
+## D-034 (2026-11-29, Samu / codex) Train a SPLADE-style latent sparse adapter
+User authorizes training the discussed adapter. E11 uses one shared2560->10240 affine
+projection on the unchanged frozen fp32 Qwen pooled embeddings, followed by log1p(ReLU).
+The10240 coordinates match E5 encoder output width but are learned latent features, not
+vocabulary terms; this is an adapted baseline, not a standard lexical SPLADE reproduction.
+Use raw dot-product multi-positive contrastive loss (mean positive log probability, as E10)
+plus separate query/document FLOPS penalties sum_j(mean_batch abs(s_j))^2. No cosine,
+temperature scaling, reconstruction, MRL prefix loss or training-time TopK. Reuse E10's
+D-007 train queries, task-local128-query batches, sampled/deduplicated positive documents,
+all-known-positive masks, seed1227,128 epochs/14208 updates, Adam lr5e-4/wd0. In-batch
+negatives only; unlike original SPLADE, no additional BM25 hard negatives. Initialize
+weights with torch Linear default and bias zero; all trials share identical initialization.
+Bounded three-trial search lambda_q=lambda_d in{1e-4,1e-3,1e-2}; quadratically warm up
+regularization during first4736 updates (one third of budget), then hold constant. These
+are experimental adaptation choices, not claimed optimal SPLADE hyperparameters.
+Validate on native NFCorpus and recovered FiQA every8 epochs and epoch0. Select by mean
+nDCG@10 across the two tasks and fixed pruning budgets2/4/16/64/2560, earlier epoch/trial
+wins ties. Natural unpruned sparsity/metrics are diagnostic and excluded from selection.
+Inference pruning retains AT MOST k positive coordinates (zero vectors remain zero),
+without normalization. Train all trials to completion before freezing a validation winner;
+then evaluate best and final checkpoints of that selected trial at five budgets plus natural
+sparsity on both full-test and protected-heldout protocols. Test results cannot select a
+trial, epoch or regularization. Log rank/FLOPS/total losses, nnz, zero vectors and validation
+curves. Use H100 scratch-node jobs:55m per trial (25m estimated for4x MRL projection width
+and expanded validation +30m tolerance),40m selection/two-checkpoint eval (10m estimate+30m).
+These are estimates from E10, not measured E11 timings. No additional seed or GPU smoke.
