@@ -1,0 +1,75 @@
+{
+  "decision": "D-033",
+  "dataset_sha256": "9a35f1f0336e1c7f7dbcdf4e426cfa608b8392f8ad4f9cf7578d7d32436ae332",
+  "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+  "evaluation_index_sha256": "07aa7cb560d1d4b6f8e054efef239aa48cebe466559bd9acb1fd20b74f6ddb01",
+  "evaluation_shards_verified": 17,
+  "original_sampling_sha256": "f1520b5083f32f41c8004fed4d70c8fd93b058fe84d09158f97f4ce1405c8025",
+  "augmented_sampling_sha256": "99d89e13f2427b18c9336a42764c3083823aea09368e47d5b203f3580d45c5ee",
+  "optimizer_steps": 14208,
+  "query_appearances": 1760128,
+  "augmented_document_count_range": [
+    512,
+    512
+  ],
+  "controls": [
+    {
+      "config": "configs/E10_targeted_orthogonal.toml",
+      "config_sha256": "b348252eb68633c358feb01ccc0d2c0877678ce7e793792a957950676bbf5811",
+      "initialization": "orthogonal",
+      "initial_orthogonality_max_error": 7.748603820800781e-07,
+      "first_batch_loss": 3.9632911682128906,
+      "first_batch_prefix_losses": [
+        6.337084770202637,
+        4.522920608520508,
+        3.2241017818450928,
+        2.84448504447937,
+        2.887864828109741
+      ],
+      "first_batch_queries": 128,
+      "first_batch_documents": 128,
+      "finite_gradients": true
+    },
+    {
+      "config": "configs/E10_targeted_candidates512.toml",
+      "config_sha256": "ac13e4ebd66fabb76f63d862de814c20f4cf6589a1210a183c168ecdb97f2a13",
+      "initialization": "identity",
+      "initial_orthogonality_max_error": 0.0,
+      "first_batch_loss": 5.541219234466553,
+      "first_batch_prefix_losses": [
+        8.079272270202637,
+        6.223984241485596,
+        4.827450752258301,
+        4.334712982177734,
+        4.240676403045654
+      ],
+      "first_batch_queries": 128,
+      "first_batch_documents": 512,
+      "finite_gradients": true
+    }
+  ],
+  "source_sha256": {
+    "src/csrv2_repro/linear_mrl.py": "ab8fa06e19e1a1fd126214c8a0d6bd36c92983b3f2976ec7c7019d383b9b276b",
+    "src/csrv2_repro/linear_mrl_run.py": "07752bd0383ac3325f7225e9dbad3e4625782d818ce87f7ceb0420f1461047a6",
+    "src/csrv2_repro/linear_mrl_targeted.py": "6e2e9242aaca4b869086d23c98bc362fadd62c9ab35d5f0bc85eb23c35f24226",
+    "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+    "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8",
+    "src/csrv2_repro/e1_dense_backbone.py": "58f9d449d0dc83254a42845465bc2b33019a39302c53d847c2ee557afe7001b9",
+    "src/csrv2_repro/encoders.py": "d469338577c2b2e2e21665badeafc81525257005ce18d616a886cb7c5d261f01",
+    "jobs/snellius/E10_targeted.job": "c9640886bab6ff5d19db927214bd8ccad98efa194caee935889d3839317ac750",
+    "tests/test_linear_mrl.py": "50f4dea85f2855ec7e266722095b917dcf9d396ec3a6cadb81532a26fcf00ade",
+    "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678"
+  },
+  "recovery_prepared_sha256": "10afd3abeac166c6d5c1f9dfc8f25800c0df50e1d8f84f36a9fe708ba7c43b03",
+  "recovery_pending": "500 validation vectors plus16 canaries require GPU job; all downstream jobs must depend afterok on recovery",
+  "tiny_overfit_passed": true,
+  "focused_tests": "15 passed",
+  "preflight_optimizer_updates": 0,
+  "time_limits": {
+    "recovery": "00:40:00",
+    "baseline": "00:33:00",
+    "orthogonal": "00:44:00",
+    "candidates512": "00:52:00"
+  },
+  "slurm_test_only": "H100/scratch-node resource requests accepted; no GPU allocated"
+}

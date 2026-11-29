@@ -15,7 +15,8 @@ from torch.nn import functional as F
 
 from .common import REPO_ROOT, load_config, provenance, write_json
 from .e3_missing_queries import file_sha256
-from .linear_mrl import LinearMRL, batch_vectors, epoch_batches, mrl_loss, training_queries
+from .linear_mrl import (LinearMRL, augment_candidates, batch_vectors, epoch_batches,
+                         initialize_projection, mrl_loss, training_queries)
 from .splits import digest
 from .staged_training_data import StagedRetrievalTrainingDataset
 
@@ -41,6 +42,12 @@ class Validation:
     def __init__(self, dataset, cfg):
         bundle_path = Path(cfg['dataset'])
         bundle = read(bundle_path)
+        overrides = read(cfg['validation_overrides']) if cfg.get('validation_overrides') else None
+        if overrides:
+            if overrides['sha256'] != digest({k:v for k,v in overrides.items() if k != 'sha256'}):
+                raise ValueError('validation override corrupted')
+            if overrides['manifest_sha256'] != bundle['manifest_sha256']:
+                raise ValueError('validation override split mismatch')
         self.tasks = {}
         for task in cfg['validation_tasks']:
             spec = bundle['tasks'][task]
@@ -49,6 +56,15 @@ class Validation:
                 raise ValueError('validation index changed')
             index = read(path)
             part = index['partitions']['validation']
+            if overrides and task in overrides['tasks']:
+                replacement = overrides['tasks'][task]
+                if replacement['original_shard_sha256'] != part['shard']['sha256']:
+                    raise ValueError('validation override source mismatch')
+                shard = replacement['shard']
+                for key in ['shape', 'dtype', 'ids_sha256', 'texts_sha256']:
+                    if shard[key] != part['shard'][key]:
+                        raise ValueError('validation override content identity mismatch')
+                part = {**part, 'shard': shard}
             qids, dids = part['query_ids'], index['corpus']['ids']
             if not qids or set(qids) & set(dataset.query_ids(task)):
                 raise ValueError('empty or overlapping validation')
@@ -102,6 +118,8 @@ def train(cfg, output, stage, *, config_path='configs/E10_linear_mrl.toml', extr
     pool = training_queries(data)
     validation = Validation(data, cfg)
     model = LinearMRL(cfg['embedding_dim']).cuda()
+    if cfg.get('initialization', 'identity') != 'identity':
+        initialize_projection(model, cfg['initialization'])
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg['lr'], weight_decay=cfg['weight_decay'])
     source = provenance(cfg)
     source['reviewed_source_commit'] = os.environ.get('TRAIN_COMMIT')
@@ -109,7 +127,11 @@ def train(cfg, output, stage, *, config_path='configs/E10_linear_mrl.toml', extr
         'src/csrv2_repro/linear_mrl.py', 'src/csrv2_repro/linear_mrl_run.py',
         'src/csrv2_repro/training_data.py', 'src/csrv2_repro/staged_training_data.py',
         str(config_path), 'uv.lock', *extra_sources]}
+    if cfg.get('validation_overrides'):
+        source['validation_overrides_sha256'] = file_sha256(Path(cfg['validation_overrides']))
     identity = dict(dataset_sha256=data.dataset_sha256, manifest_sha256=data.manifest_sha256)
+    save_checkpoint(output / 'initial.pth', dict(state_dict=model.state_dict(), config=cfg,
+        provenance=source, identity=identity, epoch=0, global_step=0))
     history, global_step, best = [], 0, -math.inf
     best_epoch = None
     def validate(epoch):
@@ -125,13 +147,17 @@ def train(cfg, output, stage, *, config_path='configs/E10_linear_mrl.toml', extr
     validate(0)
     for epoch in range(cfg['epochs']):
         batch_plan = epoch_batches(pool, cfg['batch_queries'], cfg['seed'], epoch)
+        if cfg.get('document_candidates'):
+            batch_plan = augment_candidates(batch_plan, pool, cfg['document_candidates'], cfg['seed'], epoch)
         if not batch_plan:
             raise ValueError('no usable training batches')
         loss_sum, query_count = 0.0, 0
+        prefix_sums = np.zeros(len(cfg['dimensions']))
+        candidate_sum = 0
         for task, qids, dids in batch_plan:
             q, d, positives = batch_vectors(data, task, qids, dids, 'cuda')
             optimizer.zero_grad(set_to_none=True)
-            loss = mrl_loss(model(q), model(d), positives, cfg['dimensions'], cfg['temperature'])
+            loss, components = mrl_loss(model(q), model(d), positives, cfg['dimensions'], cfg['temperature'], return_components=True)
             if not torch.isfinite(loss):
                 raise FloatingPointError('nonfinite training loss')
             loss.backward()
@@ -139,10 +165,14 @@ def train(cfg, output, stage, *, config_path='configs/E10_linear_mrl.toml', extr
                 raise FloatingPointError('nonfinite gradient')
             optimizer.step()
             loss_sum += loss.item() * len(qids)
+            prefix_sums += components.detach().cpu().numpy() * len(qids)
+            candidate_sum += len(dids) * len(qids)
             query_count += len(qids)
             global_step += 1
         history.append(dict(epoch=epoch + 1, steps=len(batch_plan), queries=query_count,
-                            loss=loss_sum / query_count))
+                            loss=loss_sum / query_count,
+                            loss_per_k={str(k): float(v/query_count) for k,v in zip(cfg['dimensions'],prefix_sums)},
+                            mean_document_candidates=candidate_sum/query_count))
         print(f'Epoch {epoch + 1}: {history[-1]}', flush=True)
         if (epoch + 1) % cfg['validate_every'] == 0 or epoch + 1 == cfg['epochs']:
             validate(epoch + 1)
@@ -211,9 +241,6 @@ def evaluation_checkpoint(cfg, root, choice='best'):
 
 
 def final_evaluation(cfg, root, output, stage, *, checkpoint_choice='best', dimensions=None):
-    from mteb.evaluation.evaluators.RetrievalEvaluator import DenseRetrievalExactSearch
-    from .e5_evaluate import IndexedHeadEncoder, score_protocols
-
     record, checkpoint, saved = evaluation_checkpoint(cfg, root, checkpoint_choice)
     dimensions = cfg['dimensions'] if dimensions is None else dimensions
     if not dimensions or not set(dimensions) <= set(cfg['dimensions']):
@@ -237,6 +264,13 @@ def final_evaluation(cfg, root, output, stage, *, checkpoint_choice='best', dime
         protocol_notes={'full_test': 'Training-query overlap in five fallback tasks; paper reference only.',
                         'heldout': 'D-007 protected evaluation queries; not used for model selection.'},
         per_task={}, per_k={})
+    evaluate_retrieval(model, cfg, index, output, stage, summary, dimensions)
+
+
+def evaluate_retrieval(model, cfg, index, output, stage, summary, dimensions):
+    from mteb.evaluation.evaluators.RetrievalEvaluator import DenseRetrievalExactSearch
+    from .e5_evaluate import IndexedHeadEncoder, score_protocols
+
     for name, task in index['tasks'].items():
         if set(task['heldout_ids']) & set(task['training_overlap_ids']):
             raise ValueError('test leakage')

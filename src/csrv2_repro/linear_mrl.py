@@ -24,7 +24,17 @@ class LinearMRL(nn.Module):
         return self.projection(features)
 
 
-def mrl_loss(queries, documents, positives, dimensions, temperature):
+def initialize_projection(model, initialization):
+    if initialization == 'identity':
+        with torch.no_grad():
+            model.projection.weight.copy_(torch.eye(model.hidden_dim, device=model.projection.weight.device))
+    elif initialization == 'orthogonal':
+        nn.init.orthogonal_(model.projection.weight)
+    else:
+        raise ValueError('unknown projection initialization')
+
+
+def mrl_loss(queries, documents, positives, dimensions, temperature, *, return_components=False):
     """Uniform average over positive log probabilities, then queries and prefixes.
 
     Reduces exactly to ordinary in-batch cross entropy when each query has one
@@ -46,7 +56,8 @@ def mrl_loss(queries, documents, positives, dimensions, temperature):
         d = F.normalize(documents[:, :k], dim=1)
         logp = F.log_softmax(q @ d.T / temperature, dim=1)
         losses.append(-(logp * positives).sum(1).div(positives.sum(1)).mean())
-    return torch.stack(losses).mean()
+    components = torch.stack(losses)
+    return (components.mean(), components) if return_components else components.mean()
 
 
 def training_queries(dataset):
@@ -90,3 +101,18 @@ def batch_vectors(dataset, task, qids, dids, device):
     positives = torch.from_numpy(dataset.positive_mask(
         [(task, q) for q in qids], [(task, d) for d in dids]))
     return queries.to(device), documents.to(device), positives.to(device)
+
+
+def augment_candidates(batches, pool, target, seed, epoch):
+    """Preserve query batches/primary positives; add distinct train-derived documents."""
+    rng = np.random.default_rng([seed, epoch, 44033])
+    documents = {task: sorted({d for ds in queries.values() for d in ds})
+                 for task, queries in pool.items()}
+    result = []
+    for task, qids, dids in batches:
+        seen = set(dids)
+        available = [d for d in documents[task] if d not in seen]
+        count = min(max(0, target-len(dids)), len(available))
+        extra = rng.choice(available, count, replace=False).tolist() if count else []
+        result.append((task, qids, dids + extra))
+    return result

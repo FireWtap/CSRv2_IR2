@@ -420,3 +420,36 @@ jobs request39m (observed max training7m + two evals <=2m +30m tolerance); the e
 final-checkpoint evaluation requests31m (observed eval57s +30m rounded up). CPU checks must
 verify config parity, all128 sampling plans, finite prefix gradients, final-checkpoint
 selection, and current data/checkpoint identities before submission. No changes to third_party.
+
+## D-033 (2026-11-29, Samu / codex) Bounded MRL diagnostic round and FiQA validation recovery
+User authorizes all four proposed checks: untrained identity baseline, tiny-set overfit,
+orthogonal initialization, and a larger document-candidate pool. Keep the linear projector
+and equal-weight MRL-only objective. The CPU tiny-set diagnostic uses32 distinct SciFact
+training query/document pairs, one positive per query, identity active rows, Adam lr5e-4,
+temperature0.2/wd0, at most5000 updates per k2/k4; pass requires all32 strict top1 matches
+for50 consecutive updates. It is an actual diagnostic, not a GPU smoke. It passed at
+142/60 steps. An independent least-squares feasibility check has rank64 and residual<1e-13.
+Recover the purged pinned Qwen snapshot5cf2132abc99cad020ac570b19d031efec650f2b into a
+separate scratch cache. Re-encode FiQA's500 official validation queries at fp32, max length512,
+left padding, original prompt and batch16. Pinned source27a168819829fe9bcd655c2df245fb19452e8e06
+texts/IDs must match the old descriptor hashes; compare16 re-encoded training-query canaries
+against cached fp32 vectors (min cosine>=0.99999, relative L2 error<=0.001). Save a versioned,
+checksummed validation override; never replace the old shard/index or change training IDs,
+embeddings, corpora or split identities. Fail closed on any canary/identity mismatch.
+Two full joint-MRL configurations only: orthogonal initialization with original128-query
+batches, and identity initialization with up to512 unique document candidates per original
+128-query batch. Additional candidates come only from the task's training-positive document
+pool; mark all known in-batch positives correctly. Preserve the original query/positive sample
+order,128 epochs/14208 steps and seed1227, lr5e-4/temp0.2/wd0. The candidate control increases
+document exposure and can add known positives; it does not change the query/update budget.
+Log loss per prefix every epoch and retain initial/final/validation-best weights. Use both
+NFCorpus and recovered FiQA validation every8 epochs for the new best-checkpoint summaries.
+Primary comparisons use final epoch128 across original joint and new controls; secondary
+best-checkpoint selections have a different validation criterion from the original sweep.
+An evaluation-only job measures identity and original joint-final at all five k under both
+test protocols, and scores surviving original checkpoints on the two validation tasks.
+Submit recovery first; baseline and both training jobs depend afterok on recovery. All jobs
+use one H100/scratch-node. Limits include30m tolerance: recovery40m (10m encoding/staging
+estimate), baseline33m (3m two evals/validation estimate), orthogonal44m (14m estimate),
+candidates51252m (22m estimate); increased validation/candidate costs are estimates, not
+measured timings. No new seeds or broader sweep. Never use test scores for selection.

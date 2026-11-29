@@ -1,0 +1,5 @@
+exp_id = "E10"
+run_name = "fiqa_validation_recovery"
+prepared_path = "outputs/E10/targeted/fiqa_inputs.json"
+prepared_sha256 = "10afd3abeac166c6d5c1f9dfc8f25800c0df50e1d8f84f36a9fe708ba7c43b03"
+seed = 1227
