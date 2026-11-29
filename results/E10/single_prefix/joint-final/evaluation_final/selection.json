@@ -1,0 +1,615 @@
+{
+  "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+  "winner": 5,
+  "trials": [
+    {
+      "config": {
+        "exp_id": "E10",
+        "run_name": "linear_mrl_search_seed1227",
+        "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+        "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+        "seed": 1227,
+        "embedding_dim": 2560,
+        "dimensions": [
+          2,
+          4,
+          16,
+          64,
+          2560
+        ],
+        "learning_rates": [
+          2e-05,
+          0.0001,
+          0.0005
+        ],
+        "temperatures": [
+          0.05,
+          0.2
+        ],
+        "weight_decay": 0.0,
+        "batch_queries": 128,
+        "epochs": 128,
+        "validate_every": 8,
+        "validation_tasks": [
+          "NFCorpus"
+        ],
+        "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+        "trial": 0,
+        "lr": 2e-05,
+        "temperature": 0.05
+      },
+      "best_epoch": 128,
+      "best_validation_score": 19.61969497150131,
+      "checkpoint_sha256": "3b5115df1baee8ccd0a773997b3011c44e929f6999e67aeca16b8a7163728b5d",
+      "provenance": {
+        "timestamp_utc": "2026-11-28T12:11:17+00:00",
+        "git_commit": "43eff53df82282b6cf8ffb7fd615775d41287aee",
+        "git_dirty": true,
+        "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+        "slurm_job_id": "29782989",
+        "host": "gcn86.local.snellius.surf.nl",
+        "gpu": "NVIDIA H100",
+        "python": "3.11.18",
+        "packages": {
+          "torch": "2.7.0",
+          "transformers": "4.55.0",
+          "sentence-transformers": "5.0.0",
+          "mteb": "1.38.39",
+          "peft": "0.15.2"
+        },
+        "config": {
+          "exp_id": "E10",
+          "run_name": "linear_mrl_search_seed1227",
+          "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+          "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+          "seed": 1227,
+          "embedding_dim": 2560,
+          "dimensions": [
+            2,
+            4,
+            16,
+            64,
+            2560
+          ],
+          "learning_rates": [
+            2e-05,
+            0.0001,
+            0.0005
+          ],
+          "temperatures": [
+            0.05,
+            0.2
+          ],
+          "weight_decay": 0.0,
+          "batch_queries": 128,
+          "epochs": 128,
+          "validate_every": 8,
+          "validation_tasks": [
+            "NFCorpus"
+          ],
+          "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+          "trial": 0,
+          "lr": 2e-05,
+          "temperature": 0.05
+        },
+        "reviewed_source_commit": "d6e57062ed0b7dba0e5d269d99cb79cdf36f0324",
+        "source_sha256": {
+          "src/csrv2_repro/linear_mrl.py": "eb76c3b3785ca534a98824576e16612c721f3396e3a820e8d1886f65d7a6f928",
+          "src/csrv2_repro/linear_mrl_run.py": "be8f301410266787a5af5d1590b3a96db6e6095d4d6634981a255e6f0d751e3e",
+          "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+          "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8",
+          "configs/E10_linear_mrl.toml": "c66a46111a02c15550732a628759581cf3fb0f641c7aaf4b1b5a905a60e842a3",
+          "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678"
+        }
+      }
+    },
+    {
+      "config": {
+        "exp_id": "E10",
+        "run_name": "linear_mrl_search_seed1227",
+        "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+        "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+        "seed": 1227,
+        "embedding_dim": 2560,
+        "dimensions": [
+          2,
+          4,
+          16,
+          64,
+          2560
+        ],
+        "learning_rates": [
+          2e-05,
+          0.0001,
+          0.0005
+        ],
+        "temperatures": [
+          0.05,
+          0.2
+        ],
+        "weight_decay": 0.0,
+        "batch_queries": 128,
+        "epochs": 128,
+        "validate_every": 8,
+        "validation_tasks": [
+          "NFCorpus"
+        ],
+        "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+        "trial": 1,
+        "lr": 2e-05,
+        "temperature": 0.2
+      },
+      "best_epoch": 128,
+      "best_validation_score": 19.814409830214554,
+      "checkpoint_sha256": "e782cdb99ac0e963cf29e8ab9e46c2786cf966e3488dcab3f991c03ac51a8abc",
+      "provenance": {
+        "timestamp_utc": "2026-11-28T12:17:26+00:00",
+        "git_commit": "43eff53df82282b6cf8ffb7fd615775d41287aee",
+        "git_dirty": true,
+        "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+        "slurm_job_id": "29782990",
+        "host": "gcn88.local.snellius.surf.nl",
+        "gpu": "NVIDIA H100",
+        "python": "3.11.18",
+        "packages": {
+          "torch": "2.7.0",
+          "transformers": "4.55.0",
+          "sentence-transformers": "5.0.0",
+          "mteb": "1.38.39",
+          "peft": "0.15.2"
+        },
+        "config": {
+          "exp_id": "E10",
+          "run_name": "linear_mrl_search_seed1227",
+          "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+          "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+          "seed": 1227,
+          "embedding_dim": 2560,
+          "dimensions": [
+            2,
+            4,
+            16,
+            64,
+            2560
+          ],
+          "learning_rates": [
+            2e-05,
+            0.0001,
+            0.0005
+          ],
+          "temperatures": [
+            0.05,
+            0.2
+          ],
+          "weight_decay": 0.0,
+          "batch_queries": 128,
+          "epochs": 128,
+          "validate_every": 8,
+          "validation_tasks": [
+            "NFCorpus"
+          ],
+          "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+          "trial": 1,
+          "lr": 2e-05,
+          "temperature": 0.2
+        },
+        "reviewed_source_commit": "d6e57062ed0b7dba0e5d269d99cb79cdf36f0324",
+        "source_sha256": {
+          "src/csrv2_repro/linear_mrl.py": "eb76c3b3785ca534a98824576e16612c721f3396e3a820e8d1886f65d7a6f928",
+          "src/csrv2_repro/linear_mrl_run.py": "be8f301410266787a5af5d1590b3a96db6e6095d4d6634981a255e6f0d751e3e",
+          "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+          "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8",
+          "configs/E10_linear_mrl.toml": "c66a46111a02c15550732a628759581cf3fb0f641c7aaf4b1b5a905a60e842a3",
+          "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678"
+        }
+      }
+    },
+    {
+      "config": {
+        "exp_id": "E10",
+        "run_name": "linear_mrl_search_seed1227",
+        "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+        "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+        "seed": 1227,
+        "embedding_dim": 2560,
+        "dimensions": [
+          2,
+          4,
+          16,
+          64,
+          2560
+        ],
+        "learning_rates": [
+          2e-05,
+          0.0001,
+          0.0005
+        ],
+        "temperatures": [
+          0.05,
+          0.2
+        ],
+        "weight_decay": 0.0,
+        "batch_queries": 128,
+        "epochs": 128,
+        "validate_every": 8,
+        "validation_tasks": [
+          "NFCorpus"
+        ],
+        "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+        "trial": 2,
+        "lr": 0.0001,
+        "temperature": 0.05
+      },
+      "best_epoch": 128,
+      "best_validation_score": 20.199535561548224,
+      "checkpoint_sha256": "23c1bbd82355cc118efe1fe81e214e66702a566ba18fcc587e93ea4a719d8373",
+      "provenance": {
+        "timestamp_utc": "2026-11-28T12:17:29+00:00",
+        "git_commit": "43eff53df82282b6cf8ffb7fd615775d41287aee",
+        "git_dirty": true,
+        "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+        "slurm_job_id": "29782991",
+        "host": "gcn86.local.snellius.surf.nl",
+        "gpu": "NVIDIA H100",
+        "python": "3.11.18",
+        "packages": {
+          "torch": "2.7.0",
+          "transformers": "4.55.0",
+          "sentence-transformers": "5.0.0",
+          "mteb": "1.38.39",
+          "peft": "0.15.2"
+        },
+        "config": {
+          "exp_id": "E10",
+          "run_name": "linear_mrl_search_seed1227",
+          "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+          "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+          "seed": 1227,
+          "embedding_dim": 2560,
+          "dimensions": [
+            2,
+            4,
+            16,
+            64,
+            2560
+          ],
+          "learning_rates": [
+            2e-05,
+            0.0001,
+            0.0005
+          ],
+          "temperatures": [
+            0.05,
+            0.2
+          ],
+          "weight_decay": 0.0,
+          "batch_queries": 128,
+          "epochs": 128,
+          "validate_every": 8,
+          "validation_tasks": [
+            "NFCorpus"
+          ],
+          "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+          "trial": 2,
+          "lr": 0.0001,
+          "temperature": 0.05
+        },
+        "reviewed_source_commit": "d6e57062ed0b7dba0e5d269d99cb79cdf36f0324",
+        "source_sha256": {
+          "src/csrv2_repro/linear_mrl.py": "eb76c3b3785ca534a98824576e16612c721f3396e3a820e8d1886f65d7a6f928",
+          "src/csrv2_repro/linear_mrl_run.py": "be8f301410266787a5af5d1590b3a96db6e6095d4d6634981a255e6f0d751e3e",
+          "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+          "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8",
+          "configs/E10_linear_mrl.toml": "c66a46111a02c15550732a628759581cf3fb0f641c7aaf4b1b5a905a60e842a3",
+          "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678"
+        }
+      }
+    },
+    {
+      "config": {
+        "exp_id": "E10",
+        "run_name": "linear_mrl_search_seed1227",
+        "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+        "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+        "seed": 1227,
+        "embedding_dim": 2560,
+        "dimensions": [
+          2,
+          4,
+          16,
+          64,
+          2560
+        ],
+        "learning_rates": [
+          2e-05,
+          0.0001,
+          0.0005
+        ],
+        "temperatures": [
+          0.05,
+          0.2
+        ],
+        "weight_decay": 0.0,
+        "batch_queries": 128,
+        "epochs": 128,
+        "validate_every": 8,
+        "validation_tasks": [
+          "NFCorpus"
+        ],
+        "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+        "trial": 3,
+        "lr": 0.0001,
+        "temperature": 0.2
+      },
+      "best_epoch": 88,
+      "best_validation_score": 20.221546893021646,
+      "checkpoint_sha256": "373a9043b9a0000400142166bfd0d19839ed4fb280ed5b931e94c31f3077aba8",
+      "provenance": {
+        "timestamp_utc": "2026-11-28T12:20:22+00:00",
+        "git_commit": "43eff53df82282b6cf8ffb7fd615775d41287aee",
+        "git_dirty": true,
+        "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+        "slurm_job_id": "29782992",
+        "host": "gcn74.local.snellius.surf.nl",
+        "gpu": "NVIDIA H100",
+        "python": "3.11.18",
+        "packages": {
+          "torch": "2.7.0",
+          "transformers": "4.55.0",
+          "sentence-transformers": "5.0.0",
+          "mteb": "1.38.39",
+          "peft": "0.15.2"
+        },
+        "config": {
+          "exp_id": "E10",
+          "run_name": "linear_mrl_search_seed1227",
+          "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+          "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+          "seed": 1227,
+          "embedding_dim": 2560,
+          "dimensions": [
+            2,
+            4,
+            16,
+            64,
+            2560
+          ],
+          "learning_rates": [
+            2e-05,
+            0.0001,
+            0.0005
+          ],
+          "temperatures": [
+            0.05,
+            0.2
+          ],
+          "weight_decay": 0.0,
+          "batch_queries": 128,
+          "epochs": 128,
+          "validate_every": 8,
+          "validation_tasks": [
+            "NFCorpus"
+          ],
+          "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+          "trial": 3,
+          "lr": 0.0001,
+          "temperature": 0.2
+        },
+        "reviewed_source_commit": "d6e57062ed0b7dba0e5d269d99cb79cdf36f0324",
+        "source_sha256": {
+          "src/csrv2_repro/linear_mrl.py": "eb76c3b3785ca534a98824576e16612c721f3396e3a820e8d1886f65d7a6f928",
+          "src/csrv2_repro/linear_mrl_run.py": "be8f301410266787a5af5d1590b3a96db6e6095d4d6634981a255e6f0d751e3e",
+          "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+          "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8",
+          "configs/E10_linear_mrl.toml": "c66a46111a02c15550732a628759581cf3fb0f641c7aaf4b1b5a905a60e842a3",
+          "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678"
+        }
+      }
+    },
+    {
+      "config": {
+        "exp_id": "E10",
+        "run_name": "linear_mrl_search_seed1227",
+        "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+        "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+        "seed": 1227,
+        "embedding_dim": 2560,
+        "dimensions": [
+          2,
+          4,
+          16,
+          64,
+          2560
+        ],
+        "learning_rates": [
+          2e-05,
+          0.0001,
+          0.0005
+        ],
+        "temperatures": [
+          0.05,
+          0.2
+        ],
+        "weight_decay": 0.0,
+        "batch_queries": 128,
+        "epochs": 128,
+        "validate_every": 8,
+        "validation_tasks": [
+          "NFCorpus"
+        ],
+        "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+        "trial": 4,
+        "lr": 0.0005,
+        "temperature": 0.05
+      },
+      "best_epoch": 112,
+      "best_validation_score": 19.958782817387423,
+      "checkpoint_sha256": "21cf964494e3470491b4638bc020e4795043c80366727d3984e63eb86f01b6a7",
+      "provenance": {
+        "timestamp_utc": "2026-11-28T12:36:02+00:00",
+        "git_commit": "43eff53df82282b6cf8ffb7fd615775d41287aee",
+        "git_dirty": true,
+        "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+        "slurm_job_id": "29782993",
+        "host": "gcn79.local.snellius.surf.nl",
+        "gpu": "NVIDIA H100",
+        "python": "3.11.18",
+        "packages": {
+          "torch": "2.7.0",
+          "transformers": "4.55.0",
+          "sentence-transformers": "5.0.0",
+          "mteb": "1.38.39",
+          "peft": "0.15.2"
+        },
+        "config": {
+          "exp_id": "E10",
+          "run_name": "linear_mrl_search_seed1227",
+          "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+          "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+          "seed": 1227,
+          "embedding_dim": 2560,
+          "dimensions": [
+            2,
+            4,
+            16,
+            64,
+            2560
+          ],
+          "learning_rates": [
+            2e-05,
+            0.0001,
+            0.0005
+          ],
+          "temperatures": [
+            0.05,
+            0.2
+          ],
+          "weight_decay": 0.0,
+          "batch_queries": 128,
+          "epochs": 128,
+          "validate_every": 8,
+          "validation_tasks": [
+            "NFCorpus"
+          ],
+          "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+          "trial": 4,
+          "lr": 0.0005,
+          "temperature": 0.05
+        },
+        "reviewed_source_commit": "d6e57062ed0b7dba0e5d269d99cb79cdf36f0324",
+        "source_sha256": {
+          "src/csrv2_repro/linear_mrl.py": "eb76c3b3785ca534a98824576e16612c721f3396e3a820e8d1886f65d7a6f928",
+          "src/csrv2_repro/linear_mrl_run.py": "be8f301410266787a5af5d1590b3a96db6e6095d4d6634981a255e6f0d751e3e",
+          "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+          "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8",
+          "configs/E10_linear_mrl.toml": "c66a46111a02c15550732a628759581cf3fb0f641c7aaf4b1b5a905a60e842a3",
+          "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678"
+        }
+      }
+    },
+    {
+      "config": {
+        "exp_id": "E10",
+        "run_name": "linear_mrl_search_seed1227",
+        "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+        "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+        "seed": 1227,
+        "embedding_dim": 2560,
+        "dimensions": [
+          2,
+          4,
+          16,
+          64,
+          2560
+        ],
+        "learning_rates": [
+          2e-05,
+          0.0001,
+          0.0005
+        ],
+        "temperatures": [
+          0.05,
+          0.2
+        ],
+        "weight_decay": 0.0,
+        "batch_queries": 128,
+        "epochs": 128,
+        "validate_every": 8,
+        "validation_tasks": [
+          "NFCorpus"
+        ],
+        "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+        "trial": 5,
+        "lr": 0.0005,
+        "temperature": 0.2
+      },
+      "best_epoch": 40,
+      "best_validation_score": 20.365037466315137,
+      "checkpoint_sha256": "64f0771a7ab1bce4eb3c402ccfd722cdcdfee1a13b219bdf68f4b3fc250cd95b",
+      "provenance": {
+        "timestamp_utc": "2026-11-28T14:53:47+00:00",
+        "git_commit": "43eff53df82282b6cf8ffb7fd615775d41287aee",
+        "git_dirty": true,
+        "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+        "slurm_job_id": "29782994",
+        "host": "gcn88.local.snellius.surf.nl",
+        "gpu": "NVIDIA H100",
+        "python": "3.11.18",
+        "packages": {
+          "torch": "2.7.0",
+          "transformers": "4.55.0",
+          "sentence-transformers": "5.0.0",
+          "mteb": "1.38.39",
+          "peft": "0.15.2"
+        },
+        "config": {
+          "exp_id": "E10",
+          "run_name": "linear_mrl_search_seed1227",
+          "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+          "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+          "seed": 1227,
+          "embedding_dim": 2560,
+          "dimensions": [
+            2,
+            4,
+            16,
+            64,
+            2560
+          ],
+          "learning_rates": [
+            2e-05,
+            0.0001,
+            0.0005
+          ],
+          "temperatures": [
+            0.05,
+            0.2
+          ],
+          "weight_decay": 0.0,
+          "batch_queries": 128,
+          "epochs": 128,
+          "validate_every": 8,
+          "validation_tasks": [
+            "NFCorpus"
+          ],
+          "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+          "trial": 5,
+          "lr": 0.0005,
+          "temperature": 0.2
+        },
+        "reviewed_source_commit": "d6e57062ed0b7dba0e5d269d99cb79cdf36f0324",
+        "source_sha256": {
+          "src/csrv2_repro/linear_mrl.py": "eb76c3b3785ca534a98824576e16612c721f3396e3a820e8d1886f65d7a6f928",
+          "src/csrv2_repro/linear_mrl_run.py": "be8f301410266787a5af5d1590b3a96db6e6095d4d6634981a255e6f0d751e3e",
+          "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+          "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8",
+          "configs/E10_linear_mrl.toml": "c66a46111a02c15550732a628759581cf3fb0f641c7aaf4b1b5a905a60e842a3",
+          "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678"
+        }
+      }
+    }
+  ],
+  "checkpoint_choice": "last",
+  "checkpoint_sha256": "114f7e69c18db357f0205ae4a17aa784dc4b1038ff1ca4f75c72e6befbc77360",
+  "checkpoint_epoch": 128
+}

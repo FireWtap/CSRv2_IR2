@@ -1,0 +1,89 @@
+{
+  "timezone": "Europe/Amsterdam",
+  "records": [
+    {
+      "job_id": "29813706",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:04:28",
+      "end": "2026-11-29T10:52:02"
+    },
+    {
+      "job_id": "29813706.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:04:28",
+      "end": "2026-11-29T10:52:02"
+    },
+    {
+      "job_id": "29813706.extern",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:04:28",
+      "end": "2026-11-29T10:52:02"
+    },
+    {
+      "job_id": "29813706.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:04:18",
+      "end": "2026-11-29T10:51:59"
+    },
+    {
+      "job_id": "29813707",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:04:24",
+      "end": "2026-11-29T11:31:43"
+    },
+    {
+      "job_id": "29813707.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:04:24",
+      "end": "2026-11-29T11:31:43"
+    },
+    {
+      "job_id": "29813707.extern",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:04:24",
+      "end": "2026-11-29T11:31:43"
+    },
+    {
+      "job_id": "29813707.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:04:12",
+      "end": "2026-11-29T11:31:40"
+    },
+    {
+      "job_id": "29813708",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:43",
+      "end": "2026-11-29T10:49:19"
+    },
+    {
+      "job_id": "29813708.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:43",
+      "end": "2026-11-29T10:49:19"
+    },
+    {
+      "job_id": "29813708.extern",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:43",
+      "end": "2026-11-29T10:49:19"
+    },
+    {
+      "job_id": "29813708.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:34",
+      "end": "2026-11-29T10:49:16"
+    }
+  ]
+}

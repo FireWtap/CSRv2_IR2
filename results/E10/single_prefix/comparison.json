@@ -1,0 +1,69 @@
+{
+  "decision": "D-032",
+  "source_submission": "results/E10/single_prefix/submission.json",
+  "metric": "graded nDCG@10 x100; eight-task macro",
+  "primary": "fixed epoch128 matching-k comparison",
+  "rows": [
+    {
+      "k": 2,
+      "epoch": 128,
+      "joint": {
+        "full_test": 0.38174876169743016,
+        "heldout": 0.3224001122139008
+      },
+      "single": {
+        "full_test": 0.45525313374912507,
+        "heldout": 0.42306000600240545
+      },
+      "single_minus_joint": {
+        "full_test": 0.07350437205169491,
+        "heldout": 0.10065989378850465
+      },
+      "secondary_single_best": {
+        "epoch": 80,
+        "full_test": 0.3706503879941655,
+        "heldout": 0.38078198935653285
+      }
+    },
+    {
+      "k": 4,
+      "epoch": 128,
+      "joint": {
+        "full_test": 2.5464069146747716,
+        "heldout": 1.95757914519433
+      },
+      "single": {
+        "full_test": 2.7997805178493724,
+        "heldout": 2.1595217612293705
+      },
+      "single_minus_joint": {
+        "full_test": 0.2533736031746008,
+        "heldout": 0.20194261603504038
+      },
+      "secondary_single_best": {
+        "epoch": 80,
+        "full_test": 2.762175322310278,
+        "heldout": 2.2338179761042403
+      }
+    }
+  ],
+  "training": {
+    "k2": {
+      "first_loss": 4.6839860998563845,
+      "final_loss": 3.791592694275527,
+      "best_epoch": 80,
+      "best_validation_score": 1.9782234179387668,
+      "initial_validation": 1.1309800369862015,
+      "final_validation": 1.2273973958586273
+    },
+    "k4": {
+      "first_loss": 3.98855687734318,
+      "final_loss": 3.0217518187134442,
+      "best_epoch": 80,
+      "best_validation_score": 4.293614166773297,
+      "initial_validation": 1.736720360075664,
+      "final_validation": 3.612590648233991
+    }
+  },
+  "limitation": "One seed and fixed joint-selected hyperparameters; best checkpoints use NFCorpus-only validation."
+}
