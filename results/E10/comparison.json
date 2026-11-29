@@ -1,0 +1,110 @@
+{
+  "trials": [
+    {
+      "trial": 0,
+      "job_id": "29782989",
+      "lr": 2e-05,
+      "temperature": 0.05,
+      "selected_epoch": 128,
+      "validation_score": 19.61969497150131,
+      "first_loss": 4.579817688445179,
+      "final_loss": 1.9502515588731872,
+      "elapsed_seconds": 347.98641432099976
+    },
+    {
+      "trial": 1,
+      "job_id": "29782990",
+      "lr": 2e-05,
+      "temperature": 0.2,
+      "selected_epoch": 128,
+      "validation_score": 19.814409830214554,
+      "first_loss": 3.876606416254943,
+      "final_loss": 2.721855602431892,
+      "elapsed_seconds": 402.4824832830054
+    },
+    {
+      "trial": 2,
+      "job_id": "29782991",
+      "lr": 0.0001,
+      "temperature": 0.05,
+      "selected_epoch": 128,
+      "validation_score": 20.199535561548224,
+      "first_loss": 3.4435279939176557,
+      "final_loss": 1.7347570528820049,
+      "elapsed_seconds": 365.52140091201
+    },
+    {
+      "trial": 3,
+      "job_id": "29782992",
+      "lr": 0.0001,
+      "temperature": 0.2,
+      "selected_epoch": 88,
+      "validation_score": 20.221546893021646,
+      "first_loss": 3.6172294733039023,
+      "final_loss": 2.5737922933524535,
+      "elapsed_seconds": 376.4191855590034
+    },
+    {
+      "trial": 4,
+      "job_id": "29782993",
+      "lr": 0.0005,
+      "temperature": 0.05,
+      "selected_epoch": 112,
+      "validation_score": 19.958782817387423,
+      "first_loss": 2.91573216516177,
+      "final_loss": 1.6978598105396827,
+      "elapsed_seconds": 313.1934019809996
+    },
+    {
+      "trial": 5,
+      "job_id": "29782994",
+      "lr": 0.0005,
+      "temperature": 0.2,
+      "selected_epoch": 40,
+      "validation_score": 20.365037466315137,
+      "first_loss": 3.4223530258181207,
+      "final_loss": 2.5536558401037603,
+      "elapsed_seconds": 291.9020293969952
+    }
+  ],
+  "selection": 5,
+  "selected_epoch": 40,
+  "rows": [
+    {
+      "k": 2,
+      "mrl_full": 0.3799167529315948,
+      "mrl_heldout": 0.35558002775914593,
+      "csr_full": 17.891737232827115,
+      "csr_heldout": 15.90331027728918
+    },
+    {
+      "k": 4,
+      "mrl_full": 2.407104153583422,
+      "mrl_heldout": 1.7973944196766485,
+      "csr_full": 25.636899062432875,
+      "csr_heldout": 23.48661361388166
+    },
+    {
+      "k": 16,
+      "mrl_full": 38.82091384834596,
+      "mrl_heldout": 30.155100204461732,
+      "csr_full": 36.24910790417439,
+      "csr_heldout": 34.93782360596433
+    },
+    {
+      "k": 64,
+      "mrl_full": 59.52251058226527,
+      "mrl_heldout": 48.17701745707788,
+      "csr_full": 44.18962165741929,
+      "csr_heldout": 43.319049310571245
+    },
+    {
+      "k": 2560,
+      "mrl_full": 63.30390637961165,
+      "mrl_heldout": 51.28858149406011,
+      "csr_full": 52.92237294099169,
+      "csr_heldout": 52.48158247604008
+    }
+  ],
+  "limitation": "NFCorpus-only validation; different training, tuning and checkpoint-selection budgets from CSRv2."
+}
