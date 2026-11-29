@@ -1,0 +1,27 @@
+#!/bin/bash
+#SBATCH --job-name=E10-single-prefix
+#SBATCH --partition=gpu_h100
+#SBATCH --constraint=scratch-node
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=00:39:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export TRAIN_COMMIT="${1:?Reviewed commit required}"
+CONFIG="${2:?Config required}"
+RUN_ROOT="${3:?Fresh scratch run root required}"
+JOINT_SOURCE="${4:-}"
+git diff --quiet "$TRAIN_COMMIT" -- src configs jobs third_party pyproject.toml uv.lock
+test -z "$(git status --porcelain -- src configs jobs third_party pyproject.toml uv.lock)"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=8 SLURM_EXPORT_ENV=ALL
+case "${TMPDIR:-}" in /scratch-node/*) ;; *) exit 1 ;; esac
+scratch_fs=$(findmnt -n -T "$TMPDIR" -o FSTYPE)
+[[ -n "$scratch_fs" && "$scratch_fs" != gpfs ]]
+args=()
+if [[ -n "$JOINT_SOURCE" ]]; then args=(--joint-source "$JOINT_SOURCE"); fi
+srun --export=ALL uv run --frozen --no-sync python -m csrv2_repro.linear_mrl_controls \
+  --config "$CONFIG" --root "$RUN_ROOT" --stage "$TMPDIR/linear-mrl" "${args[@]}"

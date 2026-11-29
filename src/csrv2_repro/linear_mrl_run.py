@@ -95,7 +95,7 @@ class Validation:
         return {'selection_score': macro, 'per_task': scores}
 
 
-def train(cfg, output, stage):
+def train(cfg, output, stage, *, config_path='configs/E10_linear_mrl.toml', extra_sources=()):
     output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
     data = StagedRetrievalTrainingDataset(cfg['dataset'], stage)
@@ -108,7 +108,7 @@ def train(cfg, output, stage):
     source['source_sha256'] = {p: file_sha256(REPO_ROOT / p) for p in [
         'src/csrv2_repro/linear_mrl.py', 'src/csrv2_repro/linear_mrl_run.py',
         'src/csrv2_repro/training_data.py', 'src/csrv2_repro/staged_training_data.py',
-        'configs/E10_linear_mrl.toml', 'uv.lock']}
+        str(config_path), 'uv.lock', *extra_sources]}
     identity = dict(dataset_sha256=data.dataset_sha256, manifest_sha256=data.manifest_sha256)
     history, global_step, best = [], 0, -math.inf
     best_epoch = None
@@ -188,17 +188,38 @@ def select(cfg, root):
     return record, root / f'trial-{winner}' / 'best.pth'
 
 
-def final_evaluation(cfg, root, output, stage):
+def evaluation_checkpoint(cfg, root, choice='best'):
+    """Freeze validation-best or prespecified final checkpoint before reading test data."""
+    if choice not in {'best', 'last'}:
+        raise ValueError('unknown checkpoint choice')
+    record, checkpoint = select(cfg, root)
+    winner = record['trials'][record['winner']]
+    if choice == 'last':
+        checkpoint = root / f"trial-{record['winner']}" / 'last.pth'
+    saved = torch.load(checkpoint, weights_only=True, map_location='cpu')
+    expected_epoch = winner['best_epoch'] if choice == 'best' else cfg['epochs']
+    if saved['config'] != winner['config'] or saved['epoch'] != expected_epoch:
+        raise ValueError('selected checkpoint metadata mismatch')
+    summary = read(root / f"trial-{record['winner']}" / 'summary.json')
+    if saved['identity'] != summary['identity'] or saved['provenance'] != summary['provenance']:
+        raise ValueError('checkpoint source/data identity mismatch')
+    if choice == 'last' and saved['global_step'] != summary['global_step']:
+        raise ValueError('final checkpoint budget mismatch')
+    record.update(checkpoint_choice=choice, checkpoint_sha256=file_sha256(checkpoint),
+                  checkpoint_epoch=expected_epoch)
+    return record, checkpoint, saved
+
+
+def final_evaluation(cfg, root, output, stage, *, checkpoint_choice='best', dimensions=None):
     from mteb.evaluation.evaluators.RetrievalEvaluator import DenseRetrievalExactSearch
     from .e5_evaluate import IndexedHeadEncoder, score_protocols
 
-    record, checkpoint = select(cfg, root)
+    record, checkpoint, saved = evaluation_checkpoint(cfg, root, checkpoint_choice)
+    dimensions = cfg['dimensions'] if dimensions is None else dimensions
+    if not dimensions or not set(dimensions) <= set(cfg['dimensions']):
+        raise ValueError('evaluation dimensions must be trained prefixes')
     output.mkdir(parents=True, exist_ok=False)
     write_json(output / 'selection.json', record)  # Freeze the choice before loading test data.
-    saved = torch.load(checkpoint, weights_only=True, map_location='cpu')
-    winner = record['trials'][record['winner']]
-    if saved['config'] != winner['config'] or saved['epoch'] != winner['best_epoch']:
-        raise ValueError('selected checkpoint metadata mismatch')
     index = read(cfg['evaluation_index'])
     if index['sha256'] != digest({k: v for k, v in index.items() if k != 'sha256'}):
         raise ValueError('evaluation index corrupted')
@@ -210,6 +231,7 @@ def final_evaluation(cfg, root, output, stage):
     summary = dict(status='running', provenance=provenance(cfg),
         training_provenance=saved['provenance'], checkpoint_sha256=file_sha256(checkpoint),
         selected_trial=record['winner'], selected_epoch=saved['epoch'],
+        checkpoint_choice=checkpoint_choice, evaluation_dimensions=dimensions,
         metric='graded nDCG@10 x100; eight-task macro',
         index_sha256=index['sha256'], manifest_sha256=index['manifest_sha256'],
         protocol_notes={'full_test': 'Training-query overlap in five fallback tasks; paper reference only.',
@@ -220,7 +242,7 @@ def final_evaluation(cfg, root, output, stage):
             raise ValueError('test leakage')
         encoder = IndexedHeadEncoder(task, model, stage, 2048)
         summary['per_task'][name] = dict(per_k={})
-        for k in cfg['dimensions']:
+        for k in dimensions:
             encoder.k = k
             search = DenseRetrievalExactSearch(encoder, encode_kwargs={},
                 corpus_chunk_size=index['config']['corpus_chunk_size'])
@@ -232,7 +254,7 @@ def final_evaluation(cfg, root, output, stage):
             write_json(output / 'per_query' / f'{name}-k{k}.json', per_query)
             print(f'{name} k{k}: {scores}', flush=True)
         del encoder
-    for k in cfg['dimensions']:
+    for k in dimensions:
         summary['per_k'][str(k)] = {p: float(np.mean([
             t['per_k'][str(k)][p]['ndcg_at_10_x100'] for t in summary['per_task'].values()]))
             for p in ['full_test', 'heldout']}
@@ -264,7 +286,8 @@ def main():
         count = len(cfg['learning_rates']) * len(cfg['temperatures'])
         if args.trial < 0 or args.trial >= count:
             parser.error('trial out of range')
-        train(trial_config(cfg, args.trial), args.root / f'trial-{args.trial}', args.stage)
+        train(trial_config(cfg, args.trial), args.root / f'trial-{args.trial}', args.stage,
+              config_path=args.config)
 
 
 if __name__ == '__main__':

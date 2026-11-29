@@ -110,3 +110,43 @@ def test_cached_evaluator_projects_prefix_and_scores_identity(tmp_path):
     scores, _ = score_protocols(task, ranking)
     assert scores['full_test']['ndcg_at_10_x100'] == 100
     assert scores['heldout']['ndcg_at_10_x100'] == 100
+
+
+@pytest.mark.parametrize('k', [2, 4])
+def test_single_prefix_adam_changes_only_active_projection_rows(k):
+    torch.manual_seed(1227)
+    model = LinearMRL(8)
+    before = model.projection.weight.detach().clone()
+    q, d = torch.randn(5, 8), torch.randn(5, 8)
+    optimizer = torch.optim.Adam(model.parameters(), lr=5e-4, weight_decay=0.)
+    loss = mrl_loss(model(q), model(d), torch.eye(5, dtype=torch.bool), [k], .2)
+    expected = F.cross_entropy(F.normalize(model(q)[:, :k], dim=1) @
+        F.normalize(model(d)[:, :k], dim=1).T / .2, torch.arange(5))
+    torch.testing.assert_close(loss, expected)
+    loss.backward()
+    assert torch.isfinite(model.projection.weight.grad).all()
+    optimizer.step()
+    assert not torch.equal(model.projection.weight[:k], before[:k])
+    assert torch.equal(model.projection.weight[k:], before[k:])
+
+
+def test_fixed_final_checkpoint_cannot_silently_be_validation_best(tmp_path):
+    from csrv2_repro.common import write_json
+    from csrv2_repro.e3_missing_queries import file_sha256
+    from csrv2_repro.linear_mrl_run import evaluation_checkpoint, trial_config
+    cfg = dict(learning_rates=[5e-4], temperatures=[.2], epochs=128, selection='validation')
+    root = tmp_path / 'trial-0'
+    root.mkdir()
+    provenance = {'source_sha256': {'source': 'fixed'}}
+    common = dict(config=trial_config(cfg, 0), identity={'dataset': 'same'}, provenance=provenance)
+    torch.save(dict(**common, epoch=40, global_step=4440), root / 'best.pth')
+    torch.save(dict(**common, epoch=128, global_step=14208), root / 'last.pth')
+    write_json(root / 'summary.json', dict(**common, status='completed', completed_epochs=128,
+        global_step=14208, best_epoch=40, best_validation_score=2.,
+        checkpoint_sha256=file_sha256(root / 'best.pth')))
+    best, _, _ = evaluation_checkpoint(cfg, tmp_path)
+    final, _, _ = evaluation_checkpoint(cfg, tmp_path, 'last')
+    assert best['checkpoint_epoch'] == 40 and final['checkpoint_epoch'] == 128
+    torch.save(dict(**common, epoch=40, global_step=4440), root / 'last.pth')
+    with pytest.raises(ValueError, match='metadata mismatch'):
+        evaluation_checkpoint(cfg, tmp_path, 'last')

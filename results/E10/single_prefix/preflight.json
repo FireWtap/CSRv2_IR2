@@ -1,0 +1,76 @@
+{
+  "decision": "D-032",
+  "dataset_sha256": "9a35f1f0336e1c7f7dbcdf4e426cfa608b8392f8ad4f9cf7578d7d32436ae332",
+  "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+  "evaluation_index_sha256": "07aa7cb560d1d4b6f8e054efef239aa48cebe466559bd9acb1fd20b74f6ddb01",
+  "evaluation_shards_verified": 17,
+  "train_queries": {
+    "ArguAna": 1119,
+    "NFCorpus": 2590,
+    "CQADupstackGamingRetrieval": 1276,
+    "CQADupstackUnixRetrieval": 857,
+    "ClimateFEVERHardNegatives": 800,
+    "FiQA2018": 5500,
+    "SCIDOCS": 800,
+    "SciFact": 809
+  },
+  "validation_queries": {
+    "NFCorpus": 324
+  },
+  "source_sha256": {
+    "src/csrv2_repro/linear_mrl.py": "eb76c3b3785ca534a98824576e16612c721f3396e3a820e8d1886f65d7a6f928",
+    "src/csrv2_repro/linear_mrl_run.py": "349746c43d922ea7aa8706a66cc115f74fd7280761d1c1df330c596db44ca0a1",
+    "src/csrv2_repro/linear_mrl_controls.py": "7f3da7c30439e192061a1d238721478954694f24c5141c645610d96975c042f0",
+    "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+    "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8",
+    "jobs/snellius/E10_single_prefix.job": "08e33c214893a013c8ab6a73d9ec84857e41dfff0a1ec67e02740984613f9e0c",
+    "tests/test_linear_mrl.py": "d879142a7bbeb5f4bd97afd3354f6f6d1a5041043ed02c89c01b049c2396f03f",
+    "scripts/preflight_e10_controls.py": "f7a4754ece120fa51daeddfa02da53d07f924c68e60bf6bdd936a7fb92d344a4",
+    "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678"
+  },
+  "controls": [
+    {
+      "config": "configs/E10_single_k2.toml",
+      "config_sha256": "0e78951d3e375c843519658f76a90eb53a2ffccdabfa2f00633a14d6c472e7c4",
+      "config_matches_selected_joint_except_prefix_and_run_metadata": true,
+      "schedule": {
+        "sha256": "f1520b5083f32f41c8004fed4d70c8fd93b058fe84d09158f97f4ce1405c8025",
+        "steps": 14208,
+        "query_appearances": 1760128
+      },
+      "first_batch_task": "FiQA2018",
+      "first_batch_loss": 6.661410331726074,
+      "finite_active_prefix_gradient": true,
+      "zero_inactive_prefix_gradient": true
+    },
+    {
+      "config": "configs/E10_single_k4.toml",
+      "config_sha256": "6701aabf5b26755b2c7d4ee8cc20f3d7efc0e300ede45e95d637a4da19943501",
+      "config_matches_selected_joint_except_prefix_and_run_metadata": true,
+      "schedule": {
+        "sha256": "f1520b5083f32f41c8004fed4d70c8fd93b058fe84d09158f97f4ce1405c8025",
+        "steps": 14208,
+        "query_appearances": 1760128
+      },
+      "first_batch_task": "FiQA2018",
+      "first_batch_loss": 4.829781532287598,
+      "finite_active_prefix_gradient": true,
+      "zero_inactive_prefix_gradient": true
+    }
+  ],
+  "joint_final_checkpoint": "/scratch-shared/scur0944/csrv2/linear_mrl/E10-search-20261128/trial-5/last.pth",
+  "joint_final_checkpoint_sha256": "114f7e69c18db357f0205ae4a17aa784dc4b1038ff1ca4f75c72e6befbc77360",
+  "joint_final_epoch": 128,
+  "joint_final_global_step": 14208,
+  "optimizer_updates": 0,
+  "primary": "fixed final128 matching k for joint and controls",
+  "secondary": "single-prefix native-validation best; separate from joint all-prefix selection",
+  "time_limits": {
+    "train_and_two_evaluations": "00:39:00",
+    "joint_final_evaluation": "00:31:00"
+  },
+  "focused_tests": "10 passed",
+  "training_body_unchanged_except_provenance": true,
+  "loss_and_data_loaders_identical_to_original_E10_commit": "d6e5706",
+  "slurm_test_only": "Accepted H100/scratch-node requests at39m and31m; no allocation started"
+}

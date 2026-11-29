@@ -399,3 +399,24 @@ rough upper estimate0.1s per query batch plus staging/validation allowance, then
 35m for the dependent selection/evaluation. These are estimates, not measured MRL timings.
 No GPU smoke or additional seed jobs. Preserve checkpoint-selection and tuning-budget
 differences from E5 in reporting; no statistical method advantage follows from scores alone.
+
+## D-032 (2026-11-29, Samu / codex) Diagnose joint MRL with single-prefix controls
+User authorizes k2-only and k4-only controls, retaining joint E10 as the intended model.
+Reuse the E10 projector, identity initialization, frozen fp32 embeddings, training split,
+query-positive sampling, task-local batches128, seed1227, Adam lr5e-4/temperature0.2/wd0,
+128 query epochs and validation every8 epochs. Only the objective prefix set changes to
+[2] or [4]; use the ordinary single-prefix loss without an extra1/5 multiplier. This removes
+other prefix objectives and their gradients; any improvement is evidence about the joint
+objective under these hyperparameters, not proof of gradient conflict specifically.
+Primary comparison is fixed final epoch128 for controls AND existing joint trial5, at
+matching inference k, avoiding a checkpoint-selection confound. Reuse the saved joint
+last.pth and evaluate k2/4 without retraining. Also evaluate each control's native-NFCorpus
+validation-best checkpoint separately; those secondary selections use their own k and are
+not equivalent to joint all-five-k selection. Record each single-prefix training loss
+every epoch and native-validation retrieval every8 epochs; retain existing joint histories.
+Use both full-test and protected-heldout protocols, unchanged eight tasks/corpora/metrics.
+No new hyperparameter sweep or GPU smoke. Two H100 scratch-node train+dual-checkpoint-eval
+jobs request39m (observed max training7m + two evals <=2m +30m tolerance); the existing-joint
+final-checkpoint evaluation requests31m (observed eval57s +30m rounded up). CPU checks must
+verify config parity, all128 sampling plans, finite prefix gradients, final-checkpoint
+selection, and current data/checkpoint identities before submission. No changes to third_party.
