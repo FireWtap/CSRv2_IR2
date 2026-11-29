@@ -1,0 +1,117 @@
+{
+  "timezone": "Europe/Amsterdam",
+  "records": [
+    {
+      "job_id": "29816108",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:59",
+      "end": "2026-11-29T14:10:14"
+    },
+    {
+      "job_id": "29816108.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:59",
+      "end": "2026-11-29T14:10:14"
+    },
+    {
+      "job_id": "29816108.extern",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:59",
+      "end": "2026-11-29T14:10:14"
+    },
+    {
+      "job_id": "29816108.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:48",
+      "end": "2026-11-29T14:10:11"
+    },
+    {
+      "job_id": "29816109",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:16",
+      "end": "2026-11-29T14:13:07"
+    },
+    {
+      "job_id": "29816109.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:16",
+      "end": "2026-11-29T14:13:07"
+    },
+    {
+      "job_id": "29816109.extern",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:16",
+      "end": "2026-11-29T14:13:07"
+    },
+    {
+      "job_id": "29816109.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:06",
+      "end": "2026-11-29T14:13:04"
+    },
+    {
+      "job_id": "29816110",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:40",
+      "end": "2026-11-29T14:17:31"
+    },
+    {
+      "job_id": "29816110.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:40",
+      "end": "2026-11-29T14:17:31"
+    },
+    {
+      "job_id": "29816110.extern",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:40",
+      "end": "2026-11-29T14:17:31"
+    },
+    {
+      "job_id": "29816110.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:05:29",
+      "end": "2026-11-29T14:17:27"
+    },
+    {
+      "job_id": "29816113",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:08:07",
+      "end": "2026-11-29T14:28:43"
+    },
+    {
+      "job_id": "29816113.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:08:07",
+      "end": "2026-11-29T14:28:43"
+    },
+    {
+      "job_id": "29816113.extern",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:08:07",
+      "end": "2026-11-29T14:28:43"
+    },
+    {
+      "job_id": "29816113.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:07:56",
+      "end": "2026-11-29T14:28:40"
+    }
+  ]
+}

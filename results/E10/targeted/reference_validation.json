@@ -1,0 +1,113 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-11-29T13:13:02+00:00",
+    "git_commit": "bcfd8dbea29e294724a67de789c7f2207083e707",
+    "git_dirty": true,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": "29816109",
+    "host": "gcn92.local.snellius.surf.nl",
+    "gpu": "NVIDIA H100",
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E10",
+      "run_name": "linear_mrl_baseline_seed1227",
+      "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+      "seed": 1227,
+      "embedding_dim": 2560,
+      "dimensions": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "learning_rates": [
+        0.0005
+      ],
+      "temperatures": [
+        0.2
+      ],
+      "weight_decay": 0.0,
+      "batch_queries": 128,
+      "epochs": 128,
+      "validate_every": 8,
+      "validation_tasks": [
+        "NFCorpus",
+        "FiQA2018"
+      ],
+      "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+      "validation_overrides": "/scratch-shared/scur0944/csrv2/linear_mrl/E10-targeted-20261129/validation/overrides.json",
+      "initialization": "identity",
+      "document_candidates": 0
+    }
+  },
+  "override_sha256": "a8abf9d9d9f18bcdab9f0441db9a146261acc5634e672f16429ee1f57d2dbd13",
+  "scores": {
+    "identity": {
+      "selection_score": 17.39182893180425,
+      "per_task": {
+        "NFCorpus": {
+          "2": 1.1309800369862015,
+          "4": 1.736720360075664,
+          "16": 7.356175203236799,
+          "64": 23.02087432957594,
+          "2560": 37.88257001699131
+        },
+        "FiQA2018": {
+          "2": 0.021398626473452757,
+          "4": 0.019092086617893467,
+          "16": 9.535663803267417,
+          "64": 40.029565220549514,
+          "2560": 53.185249634268274
+        }
+      }
+    },
+    "joint_epoch40": {
+      "selection_score": 21.54351130964927,
+      "per_task": {
+        "NFCorpus": {
+          "2": 1.5515132378295406,
+          "4": 3.834839563066855,
+          "16": 23.22573787110992,
+          "64": 34.97975921421335,
+          "2560": 38.23333744535602
+        },
+        "FiQA2018": {
+          "2": 0.0,
+          "4": 1.0246290035654455,
+          "16": 27.037616249945685,
+          "64": 40.904822110628416,
+          "2560": 44.64285840077742
+        }
+      }
+    },
+    "joint_epoch128": {
+      "selection_score": 21.139038265234134,
+      "per_task": {
+        "NFCorpus": {
+          "2": 1.3858054057661464,
+          "4": 3.401363083766233,
+          "16": 21.676879121434023,
+          "64": 35.077707391354885,
+          "2560": 38.09385238866841
+        },
+        "FiQA2018": {
+          "2": 0.09684585338574395,
+          "4": 1.757285931978696,
+          "16": 25.52300126017581,
+          "64": 40.91961713488289,
+          "2560": 43.4580250809285
+        }
+      }
+    }
+  },
+  "note": "Diagnostics on the surviving original checkpoints only; not a retrospective full checkpoint search."
+}

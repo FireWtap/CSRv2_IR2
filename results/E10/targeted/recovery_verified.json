@@ -1,0 +1,52 @@
+{
+  "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+  "dataset_sha256": "9a35f1f0336e1c7f7dbcdf4e426cfa608b8392f8ad4f9cf7578d7d32436ae332",
+  "prepared_sha256": "10afd3abeac166c6d5c1f9dfc8f25800c0df50e1d8f84f36a9fe708ba7c43b03",
+  "provenance": {
+    "timestamp_utc": "2026-11-29T13:10:10+00:00",
+    "git_commit": "bcfd8dbea29e294724a67de789c7f2207083e707",
+    "git_dirty": true,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": "29816108",
+    "host": "gcn82.local.snellius.surf.nl",
+    "gpu": "NVIDIA H100",
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E10",
+      "run_name": "fiqa_validation_recovery",
+      "prepared_path": "outputs/E10/targeted/fiqa_inputs.json",
+      "prepared_sha256": "10afd3abeac166c6d5c1f9dfc8f25800c0df50e1d8f84f36a9fe708ba7c43b03",
+      "seed": 1227
+    }
+  },
+  "source_sha256": "6e2e9242aaca4b869086d23c98bc362fadd62c9ab35d5f0bc85eb23c35f24226",
+  "canary": {
+    "queries": 16,
+    "min_cosine": 0.9999997615814209,
+    "relative_l2_error": 3.958034540119115e-06
+  },
+  "tasks": {
+    "FiQA2018": {
+      "original_shard_sha256": "00432fa77b7deaad2241a47fbc56e4526ee97515e3ea4621d4a8057c002cedbf",
+      "shard": {
+        "path": "/scratch-shared/scur0944/csrv2/linear_mrl/E10-targeted-20261129/validation/fiqa-validation.npy",
+        "shape": [
+          500,
+          2560
+        ],
+        "dtype": "float32",
+        "sha256": "08b9bae8c7284204d4115928f55387d83c81fda5b2514c7f569ca5f04f0ba936",
+        "ids_sha256": "136d25ce5bef0dab833986b636ff1a12eee9598a729ea13a09894a9a90ac7b73",
+        "texts_sha256": "08fd276ec93529783e0102d4fab9fc484584677c379290ac9d923cdc74912e40"
+      }
+    }
+  },
+  "sha256": "7d863647ed061e73c6e85b40e1b30266ea8abb2687fe94f841e7127fbfc16a0f"
+}
