@@ -78,3 +78,13 @@ numbers (other corpus, CPU); compared as Pareto curves. Config: configs/E11_msma
 Addendum (2026-12-01, francesco): E11 adds `numba_taat_exact`, a compiled exact term-at-a-time search over the
 CSRv2 posting lists (src/csrv2_repro/sparse_kernels.py), so exact sparse latency is not Python overhead; its
 rankings must equal the scipy ground truth id for id. New dep numba 0.68.1. Config: configs/E11_msmarco1m_taat.toml.
+
+## D-011 (2026-12-01, francesco) E11.2: two-stage CSRv2 search, kept separate from E11
+Follow-up to E11 (D-010), tracked as its own experiment so E11 stays the plain index comparison. Idea: TopK codes
+nest, so a passage's top-d dims are a prefix of its k=64 code. Stage 1 scores passages with the query's top q dims
+against an index of passages' top d dims; stage 2 rescores the top C candidates with the full k=64 codes.
+Step 1 (no timing): grid d in {2,4}, q in {2,4,8,16,32}, C in {100,300,1000,3000,all}; report stage-1 work
+(passages touched), candidate coverage of relevant passages, agreement with k=64 exact top 10, MRR@10/nDCG@10.
+Same data and codes as E11 (MS MARCO 1M, released CSRv2-retrieval). Step 2, only if step 1 finds a setting near
+k=64 quality with little work: a compiled implementation timed like E11, compared against MRL + HNSW.
+Config: configs/E11.2_cascade_check.toml. Status: active.

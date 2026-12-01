@@ -1,0 +1,20 @@
+#!/bin/bash
+# E11.2 step 1: two-stage CSRv2 feasibility check on MS MARCO 1M (no timing), half a genoa node.
+#   sbatch jobs/snellius/E11.2_cascade_check.job
+#   sbatch --cpus-per-task=16 --time=00:30:00 --export=ALL,CONFIG=configs/E11.2_cascade_smoke.toml jobs/snellius/E11.2_cascade_check.job
+#SBATCH --job-name=e11.2_cascade
+#SBATCH --partition=genoa
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=96
+#SBATCH --time=04:00:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+CONFIG="${CONFIG:-configs/E11.2_cascade_check.toml}"
+echo "commit $(git rev-parse --short HEAD) | upstream $(git -C third_party/CSRv2 rev-parse --short HEAD) | node $(hostname) | $CONFIG"
+export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK" MKL_NUM_THREADS="$SLURM_CPUS_PER_TASK"
+uv run --frozen python -m csrv2_repro.e11_2_cascade_check --config "$CONFIG"
+echo "=== done ($(date +%T))"

@@ -1,0 +1,17 @@
+# E11.2 two-stage feasibility check (no timing): stage 1 = query top q_dims vs passage-prefix index of d_dims,
+# stage 2 = rescore top C candidates with full k=64 codes (C = 0 means every touched passage).
+exp_id = "E11.2"
+run_name = "cascade_smoke"
+threads = 4
+top_n = 10
+full_k = 64
+sae_path = "/scratch-shared/scur0933/csrv2/hf/hub/models--Y-Research-Group--CSRv2-retrieval/snapshots/af16198ddd83dec2d747756a1fb592378c15c4ac/3_SparseAutoEncoder"
+d_dims = [2, 4]
+q_dims = [2, 4, 8, 16, 32]
+candidates = [100, 300, 1000, 3000, 0]
+
+[data]
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+max_docs = 20000
+max_queries = 300
