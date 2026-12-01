@@ -1,0 +1,36 @@
+# E11 smoke test (login node / CPU dev): judged passages + first 20k of the MS MARCO 1M subset, 300 queries.
+# Numbers are NOT meaningful (tiny corpus); this only checks that every method runs end to end.
+exp_id = "E11"
+run_name = "smoke"
+threads = 4
+top_n = 10
+seed = 42
+latency_queries = 100
+latency_queries_flat = 50
+warmup_queries = 10
+representations = ["dense", "mrl", "csrv2"]
+sae_path = "/scratch-shared/scur0933/csrv2/hf/hub/models--Y-Research-Group--CSRv2-retrieval/snapshots/af16198ddd83dec2d747756a1fb592378c15c4ac/3_SparseAutoEncoder"
+ks = [2, 16, 64]
+mrl_dims = [16, 64]
+mrl_hnsw_min_dim = 64
+
+[data]
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+max_docs = 20000
+max_queries = 300
+
+[hnsw]
+M = 16
+ef_construction = 100
+ef_search = [16, 64]
+
+[seismic]
+bruteforce = true
+n_postings = [500, 3500]
+centroid_fraction = 0.1
+min_cluster_size = 2
+summary_energy = 0.4
+max_fraction = 1.5
+doc_cut = 15
+heap_factor = [0.7, 1.0]
