@@ -43,3 +43,4 @@ Read with `tail -n 30 ledger/log.md`, search with `grep -n "E4" ledger/log.md`.
 2026-11-11 | francesco/claude | E6b,E9 | NOTE | results kept out of git: results/E9/ and results/E6b/released_ckpt_query_fp32/ moved to shared scratch (copied, inherits ACLs) | /scratch-shared/scur0933/csrv2/predictions/{E9,E6b}
 2026-11-11 | francesco/claude | infra | DONE | results untracked + gitignored (D-009); all 207 tracked result files copied to shared scratch first, verified identical | /scratch-shared/scur0933/csrv2/predictions/
 2026-11-11 | francesco/claude | E6b | DONE | query-only check finished (results on shared scratch predictions/E6b/released_ckpt_query_fp32); claim released; old merged branches deleted | PR #1
+2026-12-01 | francesco/claude | E11 | NOTE | CPU benchmark (Seismic vs FAISS, MS MARCO 1M, D-010) submitted on genoa: smoke=29936213, full=29936215 (afterok) | configs/E11_msmarco1m_cpu.toml
