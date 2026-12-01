@@ -9,6 +9,7 @@ latency_queries = 100
 latency_queries_flat = 50
 warmup_queries = 10
 representations = ["dense", "mrl", "csrv2"]
+sparse_methods = ["python_taat", "numba_taat", "seismic_bruteforce", "seismic"]
 sae_path = "/scratch-shared/scur0933/csrv2/hf/hub/models--Y-Research-Group--CSRv2-retrieval/snapshots/af16198ddd83dec2d747756a1fb592378c15c4ac/3_SparseAutoEncoder"
 ks = [2, 16, 64]
 mrl_dims = [16, 64]

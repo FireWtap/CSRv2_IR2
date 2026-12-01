@@ -316,27 +316,36 @@ class Bench:
         true = self.sparse_scores(Qs, Ds, ids)
         kth = true[:, -1].copy()
 
-        # exact, single query: term-at-a-time over the inverted index (posting lists = CSC columns)
+        methods = self.cfg.get("sparse_methods", ["python_taat", "seismic_bruteforce", "seismic"])
         Dc = Ds.tocsc()
+        Dc.sort_indices()
         ind, ptr, dat = Dc.indices, Dc.indptr, Dc.data
-
-        def taat(i):
-            q = Qs.getrow(i)
-            parts = [(ind[ptr[j] : ptr[j + 1]], dat[ptr[j] : ptr[j + 1]] * v) for j, v in zip(q.indices, q.data)]
-            if not parts:
-                return
-            docs = np.concatenate([p[0] for p in parts])
-            w = np.concatenate([p[1] for p in parts])
-            if len(parts) > 1:
-                docs, inv = np.unique(docs, return_inverse=True)
-                w = np.bincount(inv, weights=w)
-            return docs[np.argpartition(-w, n - 1)[:n]] if len(w) > n else docs
-
-        lat = time_single(taat, self.lat_q, self.warmup)
         inv_bytes = int(ind.nbytes + ptr.nbytes + dat.nbytes)
-        self.record({**base, "name": f"csrv2_k{k}_exact_inverted", "method": "numpy_inverted_exact",
-                     "exact": True, "param": "", "build_s": 0.0, "index_bytes": inv_bytes,
-                     "qps_batch": qps, **lat, "threads_batch": 1}, ids, None, None)
+
+        if "python_taat" in methods:
+            # exact, single query: term-at-a-time over the inverted index (posting lists = CSC columns)
+            def taat(i):
+                q = Qs.getrow(i)
+                parts = [(ind[ptr[j] : ptr[j + 1]], dat[ptr[j] : ptr[j + 1]] * v) for j, v in zip(q.indices, q.data)]
+                if not parts:
+                    return
+                docs = np.concatenate([p[0] for p in parts])
+                w = np.concatenate([p[1] for p in parts])
+                if len(parts) > 1:
+                    docs, inv = np.unique(docs, return_inverse=True)
+                    w = np.bincount(inv, weights=w)
+                return docs[np.argpartition(-w, n - 1)[:n]] if len(w) > n else docs
+
+            lat = time_single(taat, self.lat_q, self.warmup)
+            self.record({**base, "name": f"csrv2_k{k}_exact_inverted", "method": "numpy_inverted_exact",
+                         "exact": True, "param": "", "build_s": 0.0, "index_bytes": inv_bytes,
+                         "qps_batch": qps, **lat, "threads_batch": 1}, ids, None, None)
+
+        if "numba_taat" in methods:
+            self.run_numba_taat(k, Qs, Ds, ind, ptr, dat, ids, kth, inv_bytes, base)
+
+        if not {"seismic_bruteforce", "seismic"} & set(methods):
+            return None
 
         # Seismic dataset: components are integer ids, addressed as strings at query time
         t0 = time.perf_counter()
@@ -359,7 +368,7 @@ class Bench:
                     out[qi, : len(r)] = [int(d) for _, _, d in r]
             return out
 
-        if scfg.get("bruteforce", True):
+        if "seismic_bruteforce" in methods and scfg.get("bruteforce", True):
             t0 = time.perf_counter()
             res = ds.batch_search(qid[live], [qc[i] for i in live], [qv[i] for i in live], n,
                                   num_threads=self.threads)
@@ -370,7 +379,7 @@ class Bench:
                          "exact": True, "param": "", "build_s": ds_build, "index_bytes": inv_bytes,
                          "qps_batch": qps, **lat}, bids, self.sparse_scores(Qs, Ds, bids), kth)
 
-        for npost in scfg["n_postings"]:
+        for npost in scfg["n_postings"] if "seismic" in methods else []:
             t0 = time.perf_counter()
             index = seismic.SeismicIndex.build_from_dataset(
                 ds, n_postings=npost, centroid_fraction=scfg["centroid_fraction"],
@@ -396,6 +405,45 @@ class Bench:
             index = None
             gc.collect()
         return added
+
+    def run_numba_taat(self, k, Qs, Ds, ind, ptr, dat, ids, kth, inv_bytes, base):
+        """Compiled exact term-at-a-time (sparse_kernels): same ranking as the scipy ground truth, id for id."""
+        import numba as nb
+
+        from csrv2_repro import sparse_kernels as sk
+
+        n, n_docs = self.n, Ds.shape[0]
+        ind64, ptr64 = ind.astype(np.int64), ptr.astype(np.int64)
+        dat32 = dat.astype(np.float32)
+        qptr, qind, qval = Qs.indptr.astype(np.int64), Qs.indices.astype(np.int64), Qs.data.astype(np.float32)
+        qi = [qind[qptr[i] : qptr[i + 1]] for i in range(Qs.shape[0])]
+        qv = [qval[qptr[i] : qptr[i + 1]] for i in range(Qs.shape[0])]
+        st = sk.TaatState.new(n_docs, n)
+        args = (ptr64, ind64, dat32, st.acc, st.stamp, st.epoch, st.touched, n, st.out_i, st.out_s)
+
+        t0 = time.perf_counter()  # compile (or load the on-disk cache) outside every timing
+        sk.taat_topn(qi[0], qv[0], *args)
+        sk.noop(qi[0], qv[0], *args)
+        threads = min(self.threads, nb.config.NUMBA_NUM_THREADS)
+        nb.set_num_threads(threads)
+        sk.taat_batch(qptr[:2], qind, qval, ptr64, ind64, dat32, n_docs, n, 1)
+        compile_s = time.perf_counter() - t0
+
+        t0 = time.perf_counter()
+        bids, _ = sk.taat_batch(qptr, qind, qval, ptr64, ind64, dat32, n_docs, n, threads)
+        qps = Qs.shape[0] / (time.perf_counter() - t0)
+        mismatch = int((bids != ids).any(axis=1).sum())
+        if mismatch:
+            logger.warning("numba_taat k=%d: %d/%d queries differ from the scipy ground truth", k, mismatch, len(ids))
+
+        lat = time_single(lambda i: sk.taat_topn(qi[i], qv[i], *args), self.lat_q, self.warmup)
+        ovh = time_single(lambda i: sk.noop(qi[i], qv[i], *args), self.lat_q, self.warmup)
+        merged = np.array([sk.taat_topn(qi[i], qv[i], *args) for i in self.lat_q])
+        self.record({**base, "name": f"csrv2_k{k}_exact_numba", "method": "numba_taat_exact", "exact": True,
+                     "param": "", "build_s": 0.0, "index_bytes": inv_bytes, "qps_batch": qps, **lat,
+                     "threads_batch": threads, "id_mismatch_queries": mismatch,
+                     "call_overhead_ms": ovh["lat_mean_ms"], "docs_scored_mean": float(merged.mean()),
+                     "compile_s": compile_s}, bids, self.sparse_scores(Qs, Ds, bids), kth)
 
     @staticmethod
     def sparse_scores(Qs: sp.csr_matrix, Ds: sp.csr_matrix, ids: np.ndarray) -> np.ndarray:

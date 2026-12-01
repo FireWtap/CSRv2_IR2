@@ -3,6 +3,7 @@
 # Latency is measured single-threaded; the other cores serve the batch passes and index builds.
 #   sbatch jobs/snellius/E11_cpu_ann.job                       # full config
 #   sbatch --export=ALL,CONFIG=configs/E11_smoke.toml jobs/snellius/E11_cpu_ann.job
+#   sbatch --time=02:00:00 --export=ALL,CONFIG=configs/E11_msmarco1m_taat.toml jobs/snellius/E11_cpu_ann.job   # item A
 #SBATCH --job-name=e11_cpu_ann
 #SBATCH --partition=genoa
 #SBATCH --nodes=1
@@ -17,6 +18,6 @@ source jobs/snellius/env.sh
 CONFIG="${CONFIG:-configs/E11_msmarco1m_cpu.toml}"
 echo "commit $(git rev-parse --short HEAD) | upstream $(git -C third_party/CSRv2 rev-parse --short HEAD) | node $(hostname) | $CONFIG"
 lscpu | grep -E "Model name|^CPU\(s\)|NUMA node\(s\)"
-export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK" MKL_NUM_THREADS="$SLURM_CPUS_PER_TASK"
+export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK" MKL_NUM_THREADS="$SLURM_CPUS_PER_TASK" NUMBA_NUM_THREADS="$SLURM_CPUS_PER_TASK"
 uv run --frozen python -m csrv2_repro.e11_cpu_ann --config "$CONFIG" ${EXTRA_ARGS:-}
 echo "=== done ($(date +%T))"
