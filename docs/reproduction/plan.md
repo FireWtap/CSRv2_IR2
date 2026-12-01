@@ -19,7 +19,7 @@ k grid: {2, 4, 16, 64, 2560} (Table 3); ablation adds {8, 32}. Each experiment i
 | E8  | Ablation: CSR, +anneal, +supervise, CSRv2-linear, CSRv2 x k grid      | Tab.4 (ported)   | E4-E6      | optional|
 | E9  | Other 5 task types (classif., clust., STS, pair, rerank): dense, MRL, released CSRv2-<type> ckpts, all k (D-008) | Tab.3 other cols | E1, E6b | in progress |
 | E11 | CPU retrieval benchmark, MS MARCO 1M: CSRv2 codes + Seismic vs dense/MRL + FAISS (D-010) | extension (Tab.2 on CPU) | E7 artifacts, E6b | in progress |
-| E11.2 | Two-stage CSRv2 search: prefix index (top d dims) for candidates, rescore with k=64 codes; feasibility, then timing (D-011) | extension | E11 | in progress |
+| E11.2 | Two-stage CSRv2 search: prefix index (top d dims) for candidates, rescore with k=64 codes; feasibility, then timing (D-011) | extension | E11 | parked (step 1 only) |
 
 Order of attack: E0 + E1p first (cheapest end-to-end signal that our eval matches theirs), then E1/E2
 (no training), then E3 -> E4/E5, then E6, then E7/E8. E6b gives an upper bound for E6 if our
