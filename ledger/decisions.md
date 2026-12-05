@@ -480,3 +480,25 @@ trial, epoch or regularization. Log rank/FLOPS/total losses, nnz, zero vectors a
 curves. Use H100 scratch-node jobs:55m per trial (25m estimated for4x MRL projection width
 and expanded validation +30m tolerance),40m selection/two-checkpoint eval (10m estimate+30m).
 These are estimates from E10, not measured E11 timings. No additional seed or GPU smoke.
+
+## D-035 (2026-12-05, Samu / codex) Extend inference budgets and freeze three-model handoff
+User requests the supervisor's powers-of-two evaluation for all three trained adapters,
+and the correct checkpoints for a collaborator. Evaluate k=2,4,8,16,32,64,128,256,512,
+1024,2048,2560 (doubling from the existing minimum2, plus the full2560 endpoint).
+This extends the paper's five-budget grid; no training, tuning, checkpoint reselection,
+new seed or backbone encoding. Freeze E5 D-030 seed1227/wd0/gamma1 final128; E10 original
+six-trial winner trial5 validation-best epoch40; E11 trial2/lambda0.01 best epoch128
+(verified identical weights to final128). Preserve original checkpoint hashes and recipes.
+Use both existing full-test and D-007 protected-heldout protocols, identical eight tasks,
+fp32 source caches, exact search and graded nDCG@10. Repeat the original five budgets as
+regression anchors alongside seven added budgets. MRL's added prefixes were not explicit
+loss targets; report them as inference generalization, not newly trained prefixes.
+Keep CSRv2-linear TopK-before-ReLU and cosine, MRL prefix truncation and cosine, and
+SPLADE-style log1p-ReLU/positive TopK with raw dot product. The latter is a latent adapter,
+not lexical SPLADE. Use a separate evaluation entry point so historical selection and
+training configs remain immutable. One H100/scratch-node evaluation-only job has a40m
+limit (approximately10m staging/evaluation allowance plus30m tolerance); no GPU smoke.
+Package original selected checkpoints, inference-only tensor exports, a standalone loader,
+checksums, exact preprocessing/scoring instructions and real-vector all-budget parity
+checks. Keep large files on scratch and small provenance under results/model_handoff/;
+no external message is sent without a resolved recipient/channel.

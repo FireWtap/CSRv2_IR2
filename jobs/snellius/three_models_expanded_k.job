@@ -1,0 +1,26 @@
+#!/bin/bash
+#SBATCH --job-name=three-models-expanded-k
+#SBATCH --partition=gpu_h100
+#SBATCH --constraint=scratch-node
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=00:40:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export EVAL_COMMIT="${1:?Reviewed commit required}"
+RUN_ROOT="${2:?Fresh evaluation directory required}"
+CONFIG="configs/three_models_expanded_k.toml"
+git diff --quiet "$EVAL_COMMIT" -- src scripts configs jobs third_party pyproject.toml uv.lock
+test -z "$(git status --porcelain -- src scripts configs jobs third_party pyproject.toml uv.lock)"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=8 SLURM_EXPORT_ENV=ALL
+case "${TMPDIR:-}" in /scratch-node/*) ;; *) exit 1 ;; esac
+scratch_fs=$(findmnt -n -T "$TMPDIR" -o FSTYPE)
+[[ -n "$scratch_fs" && "$scratch_fs" != gpfs ]]
+srun --export=ALL uv run --frozen --no-sync python -m csrv2_repro.expanded_k_evaluate \
+    --config "$CONFIG" --root "$RUN_ROOT" --stage "$TMPDIR/expanded-k"
+srun --export=ALL uv run --frozen --no-sync python scripts/collect_expanded_k_results.py \
+    --config "$CONFIG" --root "$RUN_ROOT"
