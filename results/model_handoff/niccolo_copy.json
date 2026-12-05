@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "copied_at_utc": "2026-12-05T09:50:22.473330+00:00",
+  "destination": "/scratch-shared/scur0933/csrv2/predictions/Niccolo handoff",
+  "files": [
+    {
+      "source": "/gpfs/scratch1/shared/scur0944/csrv2/handoffs/selected-three-models-20261205.tar",
+      "destination": "/scratch-shared/scur0933/csrv2/predictions/Niccolo handoff/selected-three-models-20261205.tar",
+      "bytes": 682311680,
+      "sha256": "6964b97df1ae04883601cfb2ac3cda757f158dc75007724d80e36ca88c3eb5be"
+    },
+    {
+      "source": "/gpfs/home3/scur0944/CSRv2_IR2/docs/reproduction/model_handoff.md",
+      "destination": "/scratch-shared/scur0933/csrv2/predictions/Niccolo handoff/model_handoff.md",
+      "bytes": 5187,
+      "sha256": "f38fda1d52a05a6f77f98cd96bd95081c78c46e7f2d6929e80ac51d8e48ebf20"
+    }
+  ],
+  "acl_verified_read_access": [
+    "scur0933",
+    "scur0911"
+  ]
+}
