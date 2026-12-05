@@ -1,0 +1,36 @@
+{
+  "job_id": "30209415",
+  "submitted_at_utc": "2026-12-05T09:44:24.256264+00:00",
+  "reviewed_commit": "dea1b6cb95cdeb853fdcef3b7a2b0caa2b8f106e",
+  "config": "configs/three_models_expanded_k.toml",
+  "config_sha256": "d46d287c03539310f27fcef1eca05e2ee5c3c436d8829c8c21e70ddf594baaf4",
+  "root": "/scratch-shared/scur0944/csrv2/evaluation/three-models-expanded-k-20261205",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--export=ALL",
+    "jobs/snellius/three_models_expanded_k.job",
+    "dea1b6cb95cdeb853fdcef3b7a2b0caa2b8f106e",
+    "/scratch-shared/scur0944/csrv2/evaluation/three-models-expanded-k-20261205"
+  ],
+  "time_limit": "00:40:00",
+  "partition": "gpu_h100",
+  "constraint": "scratch-node",
+  "decision": "D-035",
+  "retraining": false,
+  "ks": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    2560
+  ],
+  "automatic_collection": true
+}
