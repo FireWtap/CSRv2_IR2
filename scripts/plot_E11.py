@@ -35,7 +35,6 @@ FAMILIES = {  # (rep, method) -> (label, uses an index)
     ("csrv2", "numba_taat_exact"): ("CSRv2, exact (compiled)", False),
 }
 MARKER = {"seismic": "s"}  # everything else: circle
-LABEL_OFFSET = {"dense": (9, -4, "left"), "mrl": (-6, 8, "right")}  # dense and MRL tops sit close together
 # (file, methods taken from it; None = all in FAMILIES). The kANNolo run's flat/MRL rows duplicate msmarco1m_cpu.
 SOURCES = [("results/E11/msmarco1m_cpu/points.csv", None), ("results/E11/msmarco1m_taat/points.csv", None),
            ("results/E11/msmarco1m_kannolo/points.csv", {"kannolo_hnsw"})]
@@ -79,7 +78,7 @@ def fmt_unit(unit: str):
     return FuncFormatter(f)
 
 
-def panel(ax, rows, xk, title, unit, yk, labels=False):
+def panel(ax, rows, xk, title, unit, yk):
     pts = [r for r in rows if r[xk] > 0]
     if xk == "build_s":  # flat indexes only copy the vectors: no build to compare
         pts = [r for r in pts if FAMILIES[(r["rep"], r["method"])][1]]
@@ -114,11 +113,6 @@ def panel(ax, rows, xk, title, unit, yk, labels=False):
             ax.scatter([p[xk] for p in sel], [p[yk] for p in sel], s=46 if on else 26, marker=MARKER.get(method, "o"),
                        facecolor=c if indexed else BG, edgecolor=c if not indexed else BG,
                        linewidth=1.4 if not indexed else 0.8, alpha=1 if on else 0.3, zorder=5 if on else 3)
-        if labels and indexed:  # name each index family at its best-quality point
-            top = max(ff, key=lambda p: p[yk])
-            dx, dy, ha = LABEL_OFFSET.get(rep, (0, 9, "center"))
-            ax.annotate(label, (top[xk], top[yk]), xytext=(dx, dy), textcoords="offset points", ha=ha,
-                        fontsize=9.5, fontweight="semibold", color=c, zorder=7)
     for p in gf:
         ax.scatter([p[xk]], [p[yk]], s=130, marker=MARKER.get(p["method"], "o"), facecolor="none", edgecolor=INK,
                    linewidth=1.1, zorder=6)
@@ -146,32 +140,30 @@ def main() -> None:
     plt.rcParams.update({"font.family": "DejaVu Sans", "figure.facecolor": BG, "axes.facecolor": BG})
 
     fig, axes = plt.subplots(1, 3, figsize=(16, 5.6), sharey=True)
-    for i, (ax, (xk, title, unit)) in enumerate(zip(axes, PANELS)):
-        panel(ax, rows, xk, title, unit, args.metric, labels=i == 0)
+    for ax, (xk, title, unit) in zip(axes, PANELS):
+        panel(ax, rows, xk, title, unit, args.metric)
     ymax = max(r[args.metric] for r in rows)
     axes[0].set_ylim(0, (int(ymax * 1.08) // 10 + 1) * 10)
     axes[0].set_ylabel(METRIC_NAME[args.metric], color=MUTED, fontsize=11)
 
-    fig.text(0.012, 0.975, "On CPU, MRL + HNSW owns the latency frontier; CSRv2 + Seismic builds in seconds",
+    fig.text(0.012, 0.975, "On CPU, MRL + HNSW owns the latency frontier, even against CSRv2 on the same HNSW index",
              fontsize=16, fontweight="bold", color=INK, va="top")
     fig.text(0.012, 0.915, "MS MARCO passages, 1M-passage subset, 6,980 dev queries. Each dot is one setting "
              "(k or dims, efSearch, n_postings, heap_factor).\nColour is the representation, marker the index: circle = HNSW graph (FAISS for dense/MRL, kANNolo for CSRv2), square = Seismic inverted index, hollow = exact.\nRinged dots form the Pareto frontier across all methods; "
              "the shaded area is beaten by it.", fontsize=10.5, color=MUTED, va="top", linespacing=1.5)
 
-    handles = [
-        Line2D([], [], marker="o", ls="", ms=8, mfc=COL["dense"], mec=BG, label="Dense 2560"),
-        Line2D([], [], marker="o", ls="", ms=8, mfc=COL["mrl"], mec=BG, label="MRL (first d dims)"),
-        Line2D([], [], marker="o", ls="", ms=8, mfc=COL["csrv2"], mec=BG, label="CSRv2 (k nonzeros)"),
-        Line2D([], [], marker="o", ls="", ms=8, mfc=MUTED, mec=BG, label="HNSW graph"),
-        Line2D([], [], marker="s", ls="", ms=7.5, mfc=MUTED, mec=BG, label="Seismic inverted index"),
-        Line2D([], [], marker="o", ls="", ms=8, mfc=BG, mec=MUTED, mew=1.4, label="exact search (hollow)"),
-        Patch(facecolor=INK, alpha=0.12, edgecolor=INK, lw=1.2, label="beaten by the Pareto frontier"),
-    ]
-    fig.legend(handles=handles, loc="lower center", ncol=7, frameon=False, fontsize=10.5,
-               bbox_to_anchor=(0.5, 0.035), handletextpad=0.4, columnspacing=1.8)
+    present = {(r["rep"], r["method"]) for r in rows}
+    handles = []
+    for (rep, method), (label, indexed) in FAMILIES.items():
+        if (rep, method) in present:
+            handles.append(Line2D([], [], marker=MARKER.get(method, "o"), ls="", ms=8, mfc=COL[rep] if indexed else BG,
+                                  mec=BG if indexed else COL[rep], mew=1.4, label=label))
+    handles.append(Patch(facecolor=INK, alpha=0.12, edgecolor=INK, lw=1.2, label="beaten by the Pareto frontier"))
+    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=10.5,
+               bbox_to_anchor=(0.5, 0.025), handletextpad=0.4, columnspacing=1.8)
     fig.text(0.988, 0.008, "E11 · Snellius genoa, AMD EPYC 9654 · FAISS 1.16, Seismic 0.5.4, kANNolo 0.19", ha="right",
              fontsize=8.5, color="#9a9a9a")
-    fig.subplots_adjust(left=0.05, right=0.99, top=0.74, bottom=0.20, wspace=0.08)
+    fig.subplots_adjust(left=0.05, right=0.99, top=0.74, bottom=0.24, wspace=0.08)
 
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)
