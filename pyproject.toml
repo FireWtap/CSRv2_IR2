@@ -28,6 +28,7 @@ dependencies = [
     "faiss-cpu==1.16.0",
     "pyseismic-lsr==0.5.4 ; sys_platform == 'linux'",
     "numba==0.68.1",
+    "kannolo==0.19.0",
 ]
 
 [dependency-groups]
@@ -35,6 +36,7 @@ dev = [
     "ruff==0.12.3",
     "pytest>=8",
     "ipykernel",
+    "matplotlib==3.10.3",
 ]
 
 [tool.uv]

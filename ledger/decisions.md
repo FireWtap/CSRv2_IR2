@@ -78,3 +78,7 @@ numbers (other corpus, CPU); compared as Pareto curves. Config: configs/E11_msma
 Addendum (2026-12-01, francesco): E11 adds `numba_taat_exact`, a compiled exact term-at-a-time search over the
 CSRv2 posting lists (src/csrv2_repro/sparse_kernels.py), so exact sparse latency is not Python overhead; its
 rankings must equal the scipy ground truth id for id. New dep numba 0.68.1. Config: configs/E11_msmarco1m_taat.toml.
+Addendum (2026-12-06, francesco): E11 adds `kannolo_hnsw`, kANNolo HNSW over the CSRv2 codes (k=2..64), so CSRv2
+and MRL are also compared under the same index family (graph), not only Seismic vs FAISS HNSW. Same grid as FAISS
+(M=32, efC=200, efS 16..512), graph="permuted"; latency 1 thread. Library control: kANNolo HNSW on MRL d=64/128 vs
+the FAISS HNSW rows. New dep kannolo 0.19.0 (PyPI wheels, Linux + macOS). Config: configs/E11_msmarco1m_kannolo.toml.

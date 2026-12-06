@@ -1,7 +1,8 @@
 """E11 figure: quality vs latency, index size and build time on MS MARCO 1M (CPU), one PNG with three panels.
 
 Reads results/E11/msmarco1m_cpu/points.csv and, if present, results/E11/msmarco1m_taat/points.csv (compiled exact
-CSRv2). matplotlib is not a project dependency, so run it with a throwaway one:
+CSRv2) and the kannolo_hnsw rows of results/E11/msmarco1m_kannolo/points.csv (CSRv2 + HNSW). Colour = representation,
+marker = index: circle = HNSW graph, square = Seismic inverted index, hollow = exact search. matplotlib is not a project dependency, so run it with a throwaway one:
 
     uv run --with matplotlib==3.10.3 python scripts/plot_E11.py [--metric mrr@10] [--out results/E11/figures/e11_pareto.png]
 """
@@ -28,24 +29,30 @@ FAMILIES = {  # (rep, method) -> (label, uses an index)
     ("dense", "faiss_hnsw"): ("Dense 2560 + HNSW", True),
     ("mrl", "faiss_hnsw"): ("MRL + HNSW", True),
     ("csrv2", "seismic"): ("CSRv2 + Seismic", True),
+    ("csrv2", "kannolo_hnsw"): ("CSRv2 + HNSW", True),
     ("dense", "faiss_flat"): ("Dense 2560, exact", False),
     ("mrl", "faiss_flat"): ("MRL, exact", False),
     ("csrv2", "numba_taat_exact"): ("CSRv2, exact (compiled)", False),
 }
+MARKER = {"seismic": "s"}  # everything else: circle
+LABEL_OFFSET = {"dense": (9, -4, "left"), "mrl": (-6, 8, "right")}  # dense and MRL tops sit close together
+# (file, methods taken from it; None = all in FAMILIES). The kANNolo run's flat/MRL rows duplicate msmarco1m_cpu.
+SOURCES = [("results/E11/msmarco1m_cpu/points.csv", None), ("results/E11/msmarco1m_taat/points.csv", None),
+           ("results/E11/msmarco1m_kannolo/points.csv", {"kannolo_hnsw"})]
 PANELS = [("lat_mean_ms", "Latency per query, 1 thread", "ms"),
           ("index_mb", "Index size", "MB"),
           ("build_s", "Build time, 96 threads (indexes only)", "s")]
 METRIC_NAME = {"mrr@10": "MRR@10", "ndcg@10": "nDCG@10", "recall@10": "Recall@10"}
 
 
-def load() -> list[dict]:
+def load(sources) -> list[dict]:
     rows = []
-    for f in ["results/E11/msmarco1m_cpu/points.csv", "results/E11/msmarco1m_taat/points.csv"]:
+    for f, only in sources:
         p = ROOT / f
         if not p.exists():
             continue
         for r in csv.DictReader(open(p)):
-            if (r["rep"], r["method"]) not in FAMILIES:
+            if (r["rep"], r["method"]) not in FAMILIES or (only and r["method"] not in only):
                 continue
             r = dict(r)
             for k in ["dim_or_k", "mrr@10", "ndcg@10", "recall@10", "lat_mean_ms", "build_s"]:
@@ -72,7 +79,7 @@ def fmt_unit(unit: str):
     return FuncFormatter(f)
 
 
-def panel(ax, rows, xk, title, unit, yk):
+def panel(ax, rows, xk, title, unit, yk, labels=False):
     pts = [r for r in rows if r[xk] > 0]
     if xk == "build_s":  # flat indexes only copy the vectors: no build to compare
         pts = [r for r in pts if FAMILIES[(r["rep"], r["method"])][1]]
@@ -104,11 +111,17 @@ def panel(ax, rows, xk, title, unit, yk):
             sel = [p for p in fp if (p["name"] in gset) == on]
             if not sel:
                 continue
-            ax.scatter([p[xk] for p in sel], [p[yk] for p in sel], s=46 if on else 26,
+            ax.scatter([p[xk] for p in sel], [p[yk] for p in sel], s=46 if on else 26, marker=MARKER.get(method, "o"),
                        facecolor=c if indexed else BG, edgecolor=c if not indexed else BG,
                        linewidth=1.4 if not indexed else 0.8, alpha=1 if on else 0.3, zorder=5 if on else 3)
-    ax.scatter([p[xk] for p in gf], [p[yk] for p in gf], s=130, facecolor="none", edgecolor=INK,
-               linewidth=1.1, zorder=6)
+        if labels and indexed:  # name each index family at its best-quality point
+            top = max(ff, key=lambda p: p[yk])
+            dx, dy, ha = LABEL_OFFSET.get(rep, (0, 9, "center"))
+            ax.annotate(label, (top[xk], top[yk]), xytext=(dx, dy), textcoords="offset points", ha=ha,
+                        fontsize=9.5, fontweight="semibold", color=c, zorder=7)
+    for p in gf:
+        ax.scatter([p[xk]], [p[yk]], s=130, marker=MARKER.get(p["method"], "o"), facecolor="none", edgecolor=INK,
+                   linewidth=1.1, zorder=6)
 
     ax.set_title(title, loc="left", fontsize=12.5, fontweight="semibold", color=INK, pad=10)
     ax.xaxis.set_major_locator(LogLocator(base=10))
@@ -127,13 +140,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--metric", default="mrr@10", choices=list(METRIC_NAME))
     ap.add_argument("--out", default="results/E11/figures/e11_pareto.png")
+    ap.add_argument("--kannolo", default=SOURCES[2][0], help="points.csv of the kANNolo run")
     args = ap.parse_args()
-    rows = load()
+    rows = load(SOURCES[:2] + [(args.kannolo, SOURCES[2][1])])
     plt.rcParams.update({"font.family": "DejaVu Sans", "figure.facecolor": BG, "axes.facecolor": BG})
 
     fig, axes = plt.subplots(1, 3, figsize=(16, 5.6), sharey=True)
-    for ax, (xk, title, unit) in zip(axes, PANELS):
-        panel(ax, rows, xk, title, unit, args.metric)
+    for i, (ax, (xk, title, unit)) in enumerate(zip(axes, PANELS)):
+        panel(ax, rows, xk, title, unit, args.metric, labels=i == 0)
     ymax = max(r[args.metric] for r in rows)
     axes[0].set_ylim(0, (int(ymax * 1.08) // 10 + 1) * 10)
     axes[0].set_ylabel(METRIC_NAME[args.metric], color=MUTED, fontsize=11)
@@ -141,21 +155,23 @@ def main() -> None:
     fig.text(0.012, 0.975, "On CPU, MRL + HNSW owns the latency frontier; CSRv2 + Seismic builds in seconds",
              fontsize=16, fontweight="bold", color=INK, va="top")
     fig.text(0.012, 0.915, "MS MARCO passages, 1M-passage subset, 6,980 dev queries. Each dot is one setting "
-             "(k or dims, efSearch, n_postings, heap_factor).\nRinged dots form the Pareto frontier across all methods; "
+             "(k or dims, efSearch, n_postings, heap_factor).\nColour is the representation, marker the index: circle = HNSW graph (FAISS for dense/MRL, kANNolo for CSRv2), square = Seismic inverted index, hollow = exact.\nRinged dots form the Pareto frontier across all methods; "
              "the shaded area is beaten by it.", fontsize=10.5, color=MUTED, va="top", linespacing=1.5)
 
     handles = [
         Line2D([], [], marker="o", ls="", ms=8, mfc=COL["dense"], mec=BG, label="Dense 2560"),
         Line2D([], [], marker="o", ls="", ms=8, mfc=COL["mrl"], mec=BG, label="MRL (first d dims)"),
         Line2D([], [], marker="o", ls="", ms=8, mfc=COL["csrv2"], mec=BG, label="CSRv2 (k nonzeros)"),
+        Line2D([], [], marker="o", ls="", ms=8, mfc=MUTED, mec=BG, label="HNSW graph"),
+        Line2D([], [], marker="s", ls="", ms=7.5, mfc=MUTED, mec=BG, label="Seismic inverted index"),
         Line2D([], [], marker="o", ls="", ms=8, mfc=BG, mec=MUTED, mew=1.4, label="exact search (hollow)"),
         Patch(facecolor=INK, alpha=0.12, edgecolor=INK, lw=1.2, label="beaten by the Pareto frontier"),
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=10.5,
+    fig.legend(handles=handles, loc="lower center", ncol=7, frameon=False, fontsize=10.5,
                bbox_to_anchor=(0.5, 0.035), handletextpad=0.4, columnspacing=1.8)
-    fig.text(0.988, 0.008, "E11 · Snellius genoa, AMD EPYC 9654 · FAISS 1.16, Seismic 0.5.4", ha="right",
+    fig.text(0.988, 0.008, "E11 · Snellius genoa, AMD EPYC 9654 · FAISS 1.16, Seismic 0.5.4, kANNolo 0.19", ha="right",
              fontsize=8.5, color="#9a9a9a")
-    fig.subplots_adjust(left=0.05, right=0.99, top=0.77, bottom=0.20, wspace=0.08)
+    fig.subplots_adjust(left=0.05, right=0.99, top=0.74, bottom=0.20, wspace=0.08)
 
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -9,7 +9,10 @@ Representations, each with an exact search (ground truth for ANN fidelity) and a
   dense   d=2560        FAISS IndexFlatIP (exact), IndexHNSWFlat (efSearch sweep)
   mrl     d=k           first k dims, renormalized (E2 protocol); flat + optional HNSW
   csrv2   k nonzeros    exact inverted index (numpy, term-at-a-time), Seismic brute-force forward scan
-                        (Rust, exact), Seismic index (n_postings x heap_factor sweep)
+                        (Rust, exact), Seismic index (n_postings x heap_factor sweep),
+                        kANNolo HNSW over the sparse codes (efSearch sweep, same graph params as FAISS)
+  kANNolo HNSW is also run on chosen MRL dims (`kannolo_mrl_dims`) as a library control: if it matches FAISS
+  HNSW there, the CSRv2-vs-MRL HNSW gap is the representation, not the library.
 Codes are L2-normalized, so the inner product every index computes equals the cosine of E6b (mteb).
 
 Per (method, setting) one row in points.csv: MRR@10, nDCG@10, Recall@10 against MS MARCO qrels, score-recall
@@ -264,7 +267,10 @@ class Bench:
         flat = None  # free before the HNSW build
         gc.collect()
 
-        if not hnsw:
+        if rep == "mrl" and dim in self.cfg.get("kannolo_mrl_dims", []):
+            self.run_kannolo(base, f"{rep}{dim}", D, Q, lambda i: Q[i], kth, true_scores=lambda ids: np.where(
+                ids >= 0, np.einsum("qd,qnd->qn", Q, D[np.where(ids >= 0, ids, 0)]), -np.inf))
+        if not hnsw or "faiss_hnsw" not in self.cfg.get("dense_methods", ["faiss_hnsw"]):
             return
         cache = self.cfg.get("index_cache_dir")
         tag = f"{rep}{dim}_hnsw_M{hnsw['M']}_efc{hnsw['ef_construction']}_n{len(D)}.faiss"
@@ -344,6 +350,12 @@ class Bench:
         if "numba_taat" in methods:
             self.run_numba_taat(k, Qs, Ds, ind, ptr, dat, ids, kth, inv_bytes, base)
 
+        if "kannolo_hnsw" in methods:
+            qptr = Qs.indptr
+            qone = [(Qs.indices[qptr[i] : qptr[i + 1]], Qs.data[qptr[i] : qptr[i + 1]]) for i in range(Qs.shape[0])]
+            self.run_kannolo(base, f"csrv2_k{k}", Ds, Qs, lambda i: qone[i], kth,
+                             true_scores=lambda b: self.sparse_scores(Qs, Ds, b))
+
         if not {"seismic_bruteforce", "seismic"} & set(methods):
             return None
 
@@ -405,6 +417,38 @@ class Bench:
             index = None
             gc.collect()
         return added
+
+    def run_kannolo(self, base: dict, tag: str, D, Q, one_query, kth: np.ndarray, true_scores):
+        """kANNolo HNSW (inner product), same M / efConstruction / efSearch grid as the FAISS HNSW.
+
+        D, Q: dense float32 arrays or scipy CSR (sparse, u16 component ids since h < 65536). one_query(i) is the
+        single-query input (1-D array, or (components, values)); latency is 1 thread, batch QPS all threads.
+        The graph is stored "permuted" (reordered for locality; same results as "standard", per kANNolo).
+        """
+        import kannolo
+
+        kc = {**self.cfg["hnsw"], **self.cfg.get("kannolo", {})}
+        sparse = sp.issparse(D)
+        t0 = time.perf_counter()
+        index = kannolo.build(D, metric="ip",
+                              representation=kannolo.Sparse() if sparse else kannolo.Dense(),
+                              index=kannolo.HNSW(kc["M"], kc["ef_construction"], graph=kc.get("graph", "permuted")))
+        build = time.perf_counter() - t0
+        nbytes = int(index.nbytes)
+        for ef in kc["ef_search"]:
+            ef = max(ef, self.n)
+            t0 = time.perf_counter()
+            _, ids = index.search(Q, self.n, ef_search=ef, num_threads=self.threads)
+            qps = Q.shape[0] / (time.perf_counter() - t0)
+            ids = np.asarray(ids, dtype=np.int64)
+            lat = time_single(lambda i: index.search(one_query(i), self.n, ef_search=ef, num_threads=1),
+                              self.lat_q, self.warmup)
+            self.record({**base, "name": f"{tag}_kannolo_hnsw_ef{ef}", "method": "kannolo_hnsw", "exact": False,
+                         "param": f"M={kc['M']},efC={kc['ef_construction']},efS={ef},graph={kc.get('graph', 'permuted')}",
+                         "build_s": build, "index_bytes": nbytes, "qps_batch": qps, **lat},
+                        ids, true_scores(ids), kth)
+        index = None
+        gc.collect()
 
     def run_numba_taat(self, k, Qs, Ds, ind, ptr, dat, ids, kth, inv_bytes, base):
         """Compiled exact term-at-a-time (sparse_kernels): same ranking as the scipy ground truth, id for id."""
@@ -483,6 +527,8 @@ def main() -> None:
     from importlib.metadata import version
 
     summary["provenance"]["packages"]["pyseismic-lsr"] = version("pyseismic-lsr")
+    if "kannolo_hnsw" in cfg.get("sparse_methods", []) or cfg.get("kannolo_mrl_dims"):
+        summary["provenance"]["packages"]["kannolo"] = version("kannolo")
     write_json(out_dir / "summary.json", summary)
 
     art = inp["art"]
