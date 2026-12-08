@@ -502,3 +502,30 @@ Package original selected checkpoints, inference-only tensor exports, a standalo
 checksums, exact preprocessing/scoring instructions and real-vector all-budget parity
 checks. Keep large files on scratch and small provenance under results/model_handoff/;
 no external message is sent without a resolved recipient/channel.
+
+## D-036 (2026-12-08, Samu / antigravity) E12 Phase 1 sparse mechanisms and interpretability
+Discard E4 (unsupervised CSR) and exclude linear_mrl (dense signed projection without
+non-negative sparse activation) from sparse-neuron analyses. Run inference-only Phase 1
+analyses on the existing audited fp32 eight-task retrieval caches (240,884 docs, 7,344
+test queries; no retraining or backbone encoding):
+- Primary models (all modules A/B/C): released Y-Research-Group/CSRv2-retrieval (LoRA
+  backbone cache released_ckpt_fp32 + SAE loaded in fp32), E5 selected csrv2_linear
+  (D-030 wd0/gamma1 seed1227), and E11 selected linear_splade (D-034 lambda=0.01).
+- Diagnostic E5 controls (modules A/B DF-skew only): paper-recipe wd=1e-4 target-k=2
+  (seed1228; seed1227 checkpoint purged on scratch), wd=0 target-k=64, and first-attempt
+  collapsed E5 head.
+- Module A (Dead neurons): document/query dead-neuron ratio, rare-neuron ratios, nnz and
+  zero-vector counts across k in {2,4,8,16,32,64,2560} (+ natural unpruned for SPLADE),
+  plus per-task dead-neuron counts and saved checkpoint stats_last_nonzero buffers.
+- Module B (Most active / hub neurons): DF distribution, Gini, top-1/10/100 posting share,
+  expected FLOPS collision cost, 8-task normalized entropy, and causal top-m DF neuron
+  masking ablation (m in {1,5,10,20,50,100}, both post-TopK and pre-TopK replacement, plus
+  3-seed random-alive controls at m in {10,50}) scored with exact nDCG@10 on both full-test
+  and D-007 held-out protocols at k in {2,16,64}.
+- Module C (In-domain SAE interpretability): forward quantitative task purity, within-task
+  dense coherence lift vs same-task random baseline, positive-pair query-doc co-activation
+  lift, and deterministic c-TF-IDF distinctive terms + top-5 doc snippets for stratified
+  neurons at k in {2,64}; inverse centroid-to-direction mapping on (1) the 8 MTEB task
+  centroids and (2) human-judged qrels micro-clusters (queries with >=5 judged positives).
+One H100 scratch-node job (45m limit, ~10m expected + 35m tolerance); verify all 17
+released_ckpt_fp32 cache shards and unmasked baseline nDCG@10 anchors.
