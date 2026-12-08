@@ -1,0 +1,19 @@
+{
+  "job_id": "30357600",
+  "decision": "D-036",
+  "reviewed_commit": "8f2e304a38543d61b128c7d2b393af2eaec2f2d6",
+  "config": "configs/E12_sparse_analysis.toml",
+  "root": "/scratch-shared/scur0944/csrv2/evaluation/E12-sparse-analysis-20261208",
+  "released_index": "/scratch-shared/scur0944/csrv2/evaluation/E12-preflight-20261208/released_index.json",
+  "partition": "gpu_h100",
+  "constraint": "scratch-node",
+  "time_limit": "00:45:00",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--export=ALL",
+    "jobs/snellius/E12_sparse_analysis.job",
+    "8f2e304a38543d61b128c7d2b393af2eaec2f2d6",
+    "/scratch-shared/scur0944/csrv2/evaluation/E12-sparse-analysis-20261208"
+  ]
+}
