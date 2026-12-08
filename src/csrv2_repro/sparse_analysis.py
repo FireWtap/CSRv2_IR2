@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import json
 import logging
 import math
@@ -1407,6 +1408,7 @@ def run_all(
     stage: Path,
     results_dir: Path,
     released_index_path: Path | None = None,
+    task_texts_path: Path | None = None,
 ) -> None:
     if not torch.cuda.is_available():
         raise RuntimeError("E12 sparse analysis requires the allocated GPU")
@@ -1426,13 +1428,23 @@ def run_all(
         expected_sha = digest({k: v for k, v in released_index.items() if k != "sha256"})
         if released_index.get("sha256") != expected_sha:
             raise ValueError("Pre-audited released_index checksum mismatch")
-        task_texts = {}
-        for name, task in frozen_index["tasks"].items():
-            logger.info("Loading offline texts for %s", name)
-            task_texts[name] = {
-                "queries": text_map(next(iter(load_source(task["source"], "queries").values()))),
-                "corpus": text_map(next(iter(load_source(task["source"], "corpus").values())), True),
-            }
+        if task_texts_path is not None:
+            logger.info("Loading pre-bundled offline task texts from %s", task_texts_path)
+            with gzip.open(task_texts_path, "rt", encoding="utf-8") as gz:
+                task_texts = json.load(gz)
+            for name, task in frozen_index["tasks"].items():
+                if not set(task["corpus_ids"]) <= set(task_texts[name]["corpus"]):
+                    raise ValueError(f"Bundled corpus texts incomplete for {name}")
+                if not set(task["query_ids"]) <= set(task_texts[name]["queries"]):
+                    raise ValueError(f"Bundled query texts incomplete for {name}")
+        else:
+            task_texts = {}
+            for name, task in frozen_index["tasks"].items():
+                logger.info("Loading offline texts for %s", name)
+                task_texts[name] = {
+                    "queries": text_map(next(iter(load_source(task["source"], "queries").values()))),
+                    "corpus": text_map(next(iter(load_source(task["source"], "corpus").values())), True),
+                }
     else:
         released_index, task_texts = audit_released_cache_index(cfg, frozen_index)
 
@@ -1645,9 +1657,17 @@ def main() -> None:
     parser.add_argument("--stage", type=Path, required=True)
     parser.add_argument("--results-dir", type=Path, default=Path("results/E12"))
     parser.add_argument("--released-index", type=Path, default=None)
+    parser.add_argument("--task-texts", type=Path, default=None)
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    run_all(load_config(args.config), args.root, args.stage, args.results_dir, args.released_index)
+    run_all(
+        load_config(args.config),
+        args.root,
+        args.stage,
+        args.results_dir,
+        args.released_index,
+        args.task_texts,
+    )
 
 
 if __name__ == "__main__":

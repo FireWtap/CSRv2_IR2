@@ -2,8 +2,8 @@
   "status": "passed",
   "decision": "D-036",
   "provenance": {
-    "timestamp_utc": "2026-12-08T08:52:47+00:00",
-    "git_commit": "44f8c0c4c1e2158bea3d94c03ccb722e5ff77591",
+    "timestamp_utc": "2026-12-08T09:17:29+00:00",
+    "git_commit": "3eb3cca3d8b3e7d279e936e8d6ab3655bf207f90",
     "git_dirty": true,
     "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
     "slurm_job_id": null,
@@ -67,6 +67,7 @@
           "kind": "sae_released",
           "cache": "released_lora",
           "sae_dir": "/scratch-shared/scur0944/csrv2/hf/hub/models--Y-Research-Group--CSRv2-retrieval/snapshots/af16198ddd83dec2d747756a1fb592378c15c4ac/3_SparseAutoEncoder",
+          "safetensors_sha256": "1ec819a8cb6ddf4083fcb2daa6ccc1c8b328ac4268a317a61310e9626958d080",
           "selection": "Released Y-Research-Group/CSRv2-retrieval (LoRA-Qwen3-4B + SAE, loaded fp32)",
           "batch_size": 4096
         },
@@ -128,6 +129,8 @@
   "frozen_index_sha256": "07aa7cb560d1d4b6f8e054efef239aa48cebe466559bd9acb1fd20b74f6ddb01",
   "released_index_path": "/scratch-shared/scur0944/csrv2/evaluation/E12-preflight-20261208/released_index.json",
   "released_index_sha256": "ddcceeea39bea2a5cc77f487e8c6de5626f36ea53c192a591418d0c51cc03b87",
+  "task_texts_path": "/scratch-shared/scur0944/csrv2/evaluation/E12-preflight-20261208/task_texts.json.gz",
+  "task_texts_sha256": "c24f196a199fa14def34a53a2775fb136a6c1246fdc021275ec25de15e56cfdb",
   "released_cache_root": "/scratch-shared/scur0944/csrv2/emb_cache/released_ckpt_fp32",
   "released_shards_verified": 17,
   "models_verified": [
