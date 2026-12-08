@@ -1,0 +1,5801 @@
+{
+  "model": "csrv2_linear_collapsed",
+  "kind": "csrv2_linear",
+  "similarity": "cosine",
+  "saved_stats_last_nonzero": {
+    "count": 10240,
+    "min": 1,
+    "max": 174464,
+    "median": 174387.0,
+    "gt_30_count": 10218,
+    "gt_30_ratio": 0.9978515625,
+    "gt_0_count": 10240,
+    "gt_0_ratio": 1.0
+  },
+  "per_k": {
+    "2": {
+      "total_docs": 240884,
+      "total_queries": 7344,
+      "hidden_dim": 10240,
+      "doc_dead_count": 10218,
+      "doc_dead_ratio": 0.9978515625,
+      "doc_alive_count": 22,
+      "query_dead_count": 10218,
+      "query_dead_ratio": 0.9978515625,
+      "combined_dead_count": 10218,
+      "combined_dead_ratio": 0.9978515625,
+      "doc_ultra_rare_lt_1e4_ratio": 0.9978515625,
+      "doc_rare_lt_1e3_ratio": 0.9982421875,
+      "doc_mean_nnz": 2.0,
+      "query_mean_nnz": 2.0,
+      "doc_zero_vectors": 0,
+      "query_zero_vectors": 0,
+      "max_doc_df_count": 240884,
+      "max_doc_df_fraction": 1.0,
+      "top1_posting_share": 0.5,
+      "top10_posting_share": 0.992421663539297,
+      "top100_posting_share": 1.0,
+      "gini_all_10240": 0.9996635792376984,
+      "gini_alive": 0.8434114270014539,
+      "doc_flops_collision": 1.2682111739485933,
+      "qd_flops_collision": 1.2626728506473561,
+      "expected_postings_scanned_per_query": 304157.6869553377,
+      "mean_posting_len_alive": 21898.545454545456,
+      "alive_task_purity_raw_mean": 0.7445474186606167,
+      "alive_task_purity_balanced_mean": 0.8007982954733276,
+      "alive_task_entropy_balanced_mean": 0.25832299008585363,
+      "alive_task_entropy_balanced_median": 0.22207725743291287,
+      "per_task_dead": {
+        "ArguAna": {
+          "dead_count": 10229,
+          "dead_ratio": 0.99892578125,
+          "docs": 8674
+        },
+        "NFCorpus": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 3633
+        },
+        "CQADupstackGamingRetrieval": {
+          "dead_count": 10233,
+          "dead_ratio": 0.99931640625,
+          "docs": 45301
+        },
+        "CQADupstackUnixRetrieval": {
+          "dead_count": 10236,
+          "dead_ratio": 0.999609375,
+          "docs": 47382
+        },
+        "ClimateFEVERHardNegatives": {
+          "dead_count": 10220,
+          "dead_ratio": 0.998046875,
+          "docs": 47416
+        },
+        "FiQA2018": {
+          "dead_count": 10224,
+          "dead_ratio": 0.9984375,
+          "docs": 57638
+        },
+        "SCIDOCS": {
+          "dead_count": 10219,
+          "dead_ratio": 0.99794921875,
+          "docs": 25657
+        },
+        "SciFact": {
+          "dead_count": 10220,
+          "dead_ratio": 0.998046875,
+          "docs": 5183
+        }
+      },
+      "df_rank_curve": [
+        {
+          "rank": 1,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 2,
+          "doc_df": 101962,
+          "doc_df_fraction": 0.4232825758456352
+        },
+        {
+          "rank": 3,
+          "doc_df": 61086,
+          "doc_df_fraction": 0.2535909400375284
+        },
+        {
+          "rank": 4,
+          "doc_df": 27465,
+          "doc_df_fraction": 0.11401753541123529
+        },
+        {
+          "rank": 5,
+          "doc_df": 20105,
+          "doc_df_fraction": 0.0834634097739991
+        },
+        {
+          "rank": 6,
+          "doc_df": 14656,
+          "doc_df_fraction": 0.060842563225452916
+        },
+        {
+          "rank": 7,
+          "doc_df": 6810,
+          "doc_df_fraction": 0.028270868965975325
+        },
+        {
+          "rank": 8,
+          "doc_df": 3579,
+          "doc_df_fraction": 0.014857773866259279
+        },
+        {
+          "rank": 9,
+          "doc_df": 789,
+          "doc_df_fraction": 0.003275435479317846
+        },
+        {
+          "rank": 10,
+          "doc_df": 781,
+          "doc_df_fraction": 0.0032422244731904154
+        },
+        {
+          "rank": 11,
+          "doc_df": 642,
+          "doc_df_fraction": 0.002665183241726308
+        },
+        {
+          "rank": 12,
+          "doc_df": 497,
+          "doc_df_fraction": 0.002063233755666628
+        },
+        {
+          "rank": 13,
+          "doc_df": 442,
+          "doc_df_fraction": 0.0018349080885405424
+        },
+        {
+          "rank": 14,
+          "doc_df": 399,
+          "doc_df_fraction": 0.0016563989306056027
+        },
+        {
+          "rank": 15,
+          "doc_df": 387,
+          "doc_df_fraction": 0.0016065824214144568
+        },
+        {
+          "rank": 16,
+          "doc_df": 372,
+          "doc_df_fraction": 0.0015443117849255244
+        },
+        {
+          "rank": 17,
+          "doc_df": 271,
+          "doc_df_fraction": 0.0011250228325667127
+        },
+        {
+          "rank": 18,
+          "doc_df": 245,
+          "doc_df_fraction": 0.0010170870626525631
+        },
+        {
+          "rank": 19,
+          "doc_df": 140,
+          "doc_df_fraction": 0.000581192607230036
+        },
+        {
+          "rank": 20,
+          "doc_df": 117,
+          "doc_df_fraction": 0.000485710964613673
+        },
+        {
+          "rank": 25,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 30,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 40,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 50,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 75,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 100,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 150,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 200,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 300,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 750,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 2000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 3000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 5000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 7500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 10240,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        }
+      ],
+      "top50_hub_neurons": [
+        {
+          "rank": 1,
+          "neuron": 183,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 11.581812850144786,
+          "energy_share": 0.9594255158329766,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 2,
+          "neuron": 6990,
+          "doc_df": 101962,
+          "doc_df_fraction": 0.4232825758456352,
+          "query_df": 2745,
+          "query_df_fraction": 0.3737745098039216,
+          "mean_active_value": 2.462315714235821,
+          "energy_share": 0.018421657644353596,
+          "modal_task_raw": "CQADupstackUnixRetrieval",
+          "modal_task_raw_share": 0.46454561503305153,
+          "modal_task_balanced": "CQADupstackUnixRetrieval",
+          "modal_task_balanced_share": 0.4532796335393914,
+          "task_entropy_raw": 0.48318440860869577,
+          "task_entropy_balanced": 0.5067179958085589,
+          "per_task_df_fraction": {
+            "ArguAna": 0.017754207977864884,
+            "NFCorpus": 0.004128819157720892,
+            "CQADupstackGamingRetrieval": 0.9978146177788569,
+            "CQADupstackUnixRetrieval": 0.999662319024102,
+            "ClimateFEVERHardNegatives": 0.05204994094820314,
+            "FiQA2018": 0.11502827995419689,
+            "SCIDOCS": 0.001403125852593834,
+            "SciFact": 0.0175573991896585
+          }
+        },
+        {
+          "rank": 3,
+          "neuron": 4600,
+          "doc_df": 61086,
+          "doc_df_fraction": 0.2535909400375284,
+          "query_df": 2382,
+          "query_df_fraction": 0.3243464052287582,
+          "mean_active_value": 2.241066460770552,
+          "energy_share": 0.009145305750401803,
+          "modal_task_raw": "ClimateFEVERHardNegatives",
+          "modal_task_raw_share": 0.697262875290574,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.45739171528675054,
+          "task_entropy_raw": 0.4123397677653867,
+          "task_entropy_balanced": 0.5092772941360993,
+          "per_task_df_fraction": {
+            "ArguAna": 0.9664514641457228,
+            "NFCorpus": 0.0033030553261767133,
+            "CQADupstackGamingRetrieval": 0.0004635659256970045,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.8982832799055172,
+            "FiQA2018": 0.1672681217252507,
+            "SCIDOCS": 0.0017539073157422926,
+            "SciFact": 0.07543893497974147
+          }
+        },
+        {
+          "rank": 4,
+          "neuron": 3615,
+          "doc_df": 27465,
+          "doc_df_fraction": 0.11401753541123529,
+          "query_df": 1029,
+          "query_df_fraction": 0.14011437908496732,
+          "mean_active_value": 2.475929451053876,
+          "energy_share": 0.005043073023160262,
+          "modal_task_raw": "SCIDOCS",
+          "modal_task_raw_share": 0.9073730202075369,
+          "modal_task_balanced": "SCIDOCS",
+          "modal_task_balanced_share": 0.8701346111817332,
+          "task_entropy_raw": 0.18908762100352539,
+          "task_entropy_balanced": 0.23973736841183846,
+          "per_task_df_fraction": {
+            "ArguAna": 0.002536315425409269,
+            "NFCorpus": 0.002202036884117809,
+            "CQADupstackGamingRetrieval": 6.622370367100064e-05,
+            "CQADupstackUnixRetrieval": 0.0003165759149043941,
+            "ClimateFEVERHardNegatives": 0.03644339463472246,
+            "FiQA2018": 0.004424164613622957,
+            "SCIDOCS": 0.9713138714580816,
+            "SciFact": 0.09897742620104187
+          }
+        },
+        {
+          "rank": 5,
+          "neuron": 2880,
+          "doc_df": 20105,
+          "doc_df_fraction": 0.0834634097739991,
+          "query_df": 223,
+          "query_df_fraction": 0.030364923747276687,
+          "mean_active_value": 2.3297881473269935,
+          "energy_share": 0.0032590967084175112,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.9914946530713753,
+          "modal_task_balanced": "FiQA2018",
+          "modal_task_balanced_share": 0.9747849634237459,
+          "task_entropy_raw": 0.02857241547819668,
+          "task_entropy_balanced": 0.07119842969574097,
+          "per_task_df_fraction": {
+            "ArguAna": 0.005303204980401199,
+            "NFCorpus": 0.0002752546105147261,
+            "CQADupstackGamingRetrieval": 0.0010595792587360102,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0014973848489961195,
+            "FiQA2018": 0.345848225129255,
+            "SCIDOCS": 3.89757181276065e-05,
+            "SciFact": 0.0007717538105344395
+          }
+        },
+        {
+          "rank": 6,
+          "neuron": 2993,
+          "doc_df": 14656,
+          "doc_df_fraction": 0.060842563225452916,
+          "query_df": 322,
+          "query_df_fraction": 0.04384531590413943,
+          "mean_active_value": 2.36267214823986,
+          "energy_share": 0.002443364658008723,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.9848526200873362,
+          "modal_task_balanced": "FiQA2018",
+          "modal_task_balanced_share": 0.9762851713476717,
+          "task_entropy_raw": 0.04350108058116376,
+          "task_entropy_balanced": 0.06762983195695062,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0009222965183306433,
+            "NFCorpus": 0.0002752546105147261,
+            "CQADupstackGamingRetrieval": 0.00039734222202600383,
+            "CQADupstackUnixRetrieval": 2.1105060993626272e-05,
+            "ClimateFEVERHardNegatives": 0.0036485574489623757,
+            "FiQA2018": 0.25042506679621085,
+            "SCIDOCS": 0.0008184900806797365,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 7,
+          "neuron": 3652,
+          "doc_df": 6810,
+          "doc_df_fraction": 0.028270868965975325,
+          "query_df": 142,
+          "query_df_fraction": 0.019335511982570806,
+          "mean_active_value": 2.420513736326439,
+          "energy_share": 0.0011916859971703607,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.9765051395007343,
+          "modal_task_balanced": "FiQA2018",
+          "modal_task_balanced_share": 0.9349402661119595,
+          "task_entropy_raw": 0.06354162668651596,
+          "task_entropy_balanced": 0.15305816544504788,
+          "per_task_df_fraction": {
+            "ArguAna": 0.003919760202905234,
+            "NFCorpus": 0.0013762730525736307,
+            "CQADupstackGamingRetrieval": 0.00019867111101300191,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0023409819470221025,
+            "FiQA2018": 0.11537527325722613,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.00019293845263360988
+          }
+        },
+        {
+          "rank": 8,
+          "neuron": 7071,
+          "doc_df": 3579,
+          "doc_df_fraction": 0.014857773866259279,
+          "query_df": 201,
+          "query_df_fraction": 0.027369281045751634,
+          "mean_active_value": 2.0965479947428824,
+          "energy_share": 0.0004683169001977812,
+          "modal_task_raw": "SciFact",
+          "modal_task_raw_share": 0.8932662754959486,
+          "modal_task_balanced": "SciFact",
+          "modal_task_balanced_share": 0.9538329984307724,
+          "task_entropy_raw": 0.21808706306762093,
+          "task_entropy_balanced": 0.10804730110556657,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.020919350399119185,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0035009279568078287,
+            "FiQA2018": 1.7349665151462578e-05,
+            "SCIDOCS": 0.0054176248197373034,
+            "SciFact": 0.6168242330696507
+          }
+        },
+        {
+          "rank": 9,
+          "neuron": 6361,
+          "doc_df": 789,
+          "doc_df_fraction": 0.003275435479317846,
+          "query_df": 37,
+          "query_df_fraction": 0.0050381263616557734,
+          "mean_active_value": 1.9612819204161225,
+          "energy_share": 9.051844235203726e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.6134347275031685,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.7486817406888476,
+          "task_entropy_raw": 0.46550891470506567,
+          "task_entropy_balanced": 0.3105484529892391,
+          "per_task_df_fraction": {
+            "ArguAna": 0.00034586119437399123,
+            "NFCorpus": 0.13322323148912743,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.000147629492154547,
+            "FiQA2018": 5.204899545438773e-05,
+            "SCIDOCS": 0.0030790817320809137,
+            "SciFact": 0.0410958904109589
+          }
+        },
+        {
+          "rank": 10,
+          "neuron": 5568,
+          "doc_df": 781,
+          "doc_df_fraction": 0.0032422244731904154,
+          "query_df": 35,
+          "query_df_fraction": 0.004765795206971677,
+          "mean_active_value": 1.9686406513487635,
+          "energy_share": 9.023756809031552e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.5979513444302177,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.7417219526798379,
+          "task_entropy_raw": 0.5068454385855443,
+          "task_entropy_balanced": 0.32754684071019263,
+          "per_task_df_fraction": {
+            "ArguAna": 0.001383444777495965,
+            "NFCorpus": 0.1285439031103771,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 8.435970980259827e-05,
+            "FiQA2018": 0.00027759464242340125,
+            "SCIDOCS": 0.002884203141442881,
+            "SciFact": 0.040131198147790856
+          }
+        },
+        {
+          "rank": 11,
+          "neuron": 8688,
+          "doc_df": 642,
+          "doc_df_fraction": 0.002665183241726308,
+          "query_df": 44,
+          "query_df_fraction": 0.005991285403050109,
+          "mean_active_value": 2.006658619995058,
+          "energy_share": 7.735633877770861e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.7383177570093458,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.8907864115310196,
+          "task_entropy_raw": 0.4315094083484386,
+          "task_entropy_balanced": 0.2044171464539873,
+          "per_task_df_fraction": {
+            "ArguAna": 0.00034586119437399123,
+            "NFCorpus": 0.13047068538398018,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0005694280411675384,
+            "FiQA2018": 0.00012144765606023804,
+            "SCIDOCS": 0.0026113731145496356,
+            "SciFact": 0.012348060968551032
+          }
+        },
+        {
+          "rank": 12,
+          "neuron": 4672,
+          "doc_df": 497,
+          "doc_df_fraction": 0.002063233755666628,
+          "query_df": 16,
+          "query_df_fraction": 0.002178649237472767,
+          "mean_active_value": 2.0739646905384794,
+          "energy_share": 6.41102055870837e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.4869215291750503,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.7229711465900069,
+          "task_entropy_raw": 0.6787947427617885,
+          "task_entropy_balanced": 0.37738893936662804,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0010375835831219738,
+            "NFCorpus": 0.06661161574456372,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0008435970980259828,
+            "FiQA2018": 0.0009368819181789791,
+            "SCIDOCS": 0.0016759558794870795,
+            "SciFact": 0.021030291337063477
+          }
+        },
+        {
+          "rank": 13,
+          "neuron": 7368,
+          "doc_df": 442,
+          "doc_df_fraction": 0.0018349080885405424,
+          "query_df": 25,
+          "query_df_fraction": 0.0034041394335511985,
+          "mean_active_value": 1.9252688741791841,
+          "energy_share": 4.886701816281618e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.7171945701357466,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.8014387047066088,
+          "task_entropy_raw": 0.3450033170341849,
+          "task_entropy_balanced": 0.2522715747793122,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.08725571153316818,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 4.2179854901299136e-05,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.000545660053786491,
+            "SciFact": 0.021030291337063477
+          }
+        },
+        {
+          "rank": 14,
+          "neuron": 4349,
+          "doc_df": 399,
+          "doc_df_fraction": 0.0016563989306056027,
+          "query_df": 18,
+          "query_df_fraction": 0.0024509803921568627,
+          "mean_active_value": 2.0167161725218734,
+          "energy_share": 4.8386063692344734e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.49373433583959897,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.6887516431743812,
+          "task_entropy_raw": 0.5395767962766026,
+          "task_entropy_balanced": 0.36379684159233283,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.05422515827140104,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.00012653956470389742,
+            "FiQA2018": 3.4699330302925156e-05,
+            "SCIDOCS": 0.0033129360408465525,
+            "SciFact": 0.021030291337063477
+          }
+        },
+        {
+          "rank": 15,
+          "neuron": 9348,
+          "doc_df": 387,
+          "doc_df_fraction": 0.0016065824214144568,
+          "query_df": 12,
+          "query_df_fraction": 0.0016339869281045752,
+          "mean_active_value": 1.9488801053636142,
+          "energy_share": 4.38736571627202e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.6304909560723514,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.8332995953706751,
+          "task_entropy_raw": 0.46911141768419734,
+          "task_entropy_balanced": 0.2658250104401991,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.06716212496559318,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 4.2179854901299136e-05,
+            "FiQA2018": 8.674832575731288e-05,
+            "SCIDOCS": 0.003273960322718946,
+            "SciFact": 0.010032799536947714
+          }
+        },
+        {
+          "rank": 16,
+          "neuron": 427,
+          "doc_df": 372,
+          "doc_df_fraction": 0.0015443117849255244,
+          "query_df": 27,
+          "query_df_fraction": 0.003676470588235294,
+          "mean_active_value": 1.8706279656579416,
+          "energy_share": 3.874795928794387e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.9139784946236559,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.9649167242528157,
+          "task_entropy_raw": 0.16936607572634502,
+          "task_entropy_balanced": 0.08167705916125037,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.09358656757500688,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.000701562926296917,
+            "SciFact": 0.0027011383368705385
+          }
+        },
+        {
+          "rank": 17,
+          "neuron": 105,
+          "doc_df": 271,
+          "doc_df_fraction": 0.0011250228325667127,
+          "query_df": 18,
+          "query_df_fraction": 0.0024509803921568627,
+          "mean_active_value": 1.9164965227521213,
+          "energy_share": 2.972119540321007e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.8376383763837638,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.903404441015411,
+          "task_entropy_raw": 0.2774430961606344,
+          "task_entropy_balanced": 0.16345695472108163,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.06248279658684283,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 8.435970980259827e-05,
+            "FiQA2018": 3.4699330302925156e-05,
+            "SCIDOCS": 0.00019487859063803251,
+            "SciFact": 0.0063669689369091256
+          }
+        },
+        {
+          "rank": 18,
+          "neuron": 5787,
+          "doc_df": 245,
+          "doc_df_fraction": 0.0010170870626525631,
+          "query_df": 11,
+          "query_df_fraction": 0.0014978213507625272,
+          "mean_active_value": 1.9007744633421606,
+          "energy_share": 2.6418563693139506e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.8204081632653061,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.9036258398595175,
+          "task_entropy_raw": 0.30452810590975266,
+          "task_entropy_balanced": 0.16826306234787564,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.05532617671345995,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.000147629492154547,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0003507814631484585,
+            "SciFact": 0.005402276673741077
+          }
+        },
+        {
+          "rank": 19,
+          "neuron": 9233,
+          "doc_df": 140,
+          "doc_df_fraction": 0.000581192607230036,
+          "query_df": 16,
+          "query_df_fraction": 0.002178649237472767,
+          "mean_active_value": 1.9507491784436362,
+          "energy_share": 1.593139093476487e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.6642857142857143,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.781694181157346,
+          "task_entropy_raw": 0.4248403508242252,
+          "task_entropy_balanced": 0.2778498516958552,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.02559867877786953,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 8.435970980259827e-05,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.000311805745020852,
+            "SciFact": 0.0067528458421763455
+          }
+        },
+        {
+          "rank": 20,
+          "neuron": 1664,
+          "doc_df": 117,
+          "doc_df_fraction": 0.000485710964613673,
+          "query_df": 12,
+          "query_df_fraction": 0.0016339869281045752,
+          "mean_active_value": 1.9424342365346403,
+          "energy_share": 1.3172585222036947e-05,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.8632478632478633,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.9331571151164455,
+          "task_entropy_raw": 0.24875843993167898,
+          "task_entropy_balanced": 0.13148325537522706,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.027800715661987337,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 2.1089927450649568e-05,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.000233854308765639,
+            "SciFact": 0.001736446073702489
+          }
+        },
+        {
+          "rank": 21,
+          "neuron": 4260,
+          "doc_df": 73,
+          "doc_df_fraction": 0.0003030504309128045,
+          "query_df": 15,
+          "query_df_fraction": 0.002042483660130719,
+          "mean_active_value": 1.8534359882955682,
+          "energy_share": 7.4849512336348655e-06,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.863013698630137,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.959637352480797,
+          "task_entropy_raw": 0.276409452582571,
+          "task_entropy_balanced": 0.09546094200804545,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.017341040462427744,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 4.2179854901299136e-05,
+            "FiQA2018": 6.939866060585031e-05,
+            "SCIDOCS": 3.89757181276065e-05,
+            "SciFact": 0.0005788153579008296
+          }
+        },
+        {
+          "rank": 22,
+          "neuron": 6519,
+          "doc_df": 66,
+          "doc_df_fraction": 0.0002739908005513027,
+          "query_df": 14,
+          "query_df_fraction": 0.001906318082788671,
+          "mean_active_value": 1.905592101992983,
+          "energy_share": 7.157545713604148e-06,
+          "modal_task_raw": "NFCorpus",
+          "modal_task_raw_share": 0.9848484848484849,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.9978262924674722,
+          "task_entropy_raw": 0.0377581011656989,
+          "task_entropy_balanced": 0.007453463687750176,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.017891549683457197,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 3.89757181276065e-05,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 23,
+          "neuron": 0,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 24,
+          "neuron": 1,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 25,
+          "neuron": 2,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 26,
+          "neuron": 3,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 27,
+          "neuron": 4,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 28,
+          "neuron": 5,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 29,
+          "neuron": 6,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 30,
+          "neuron": 7,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 31,
+          "neuron": 8,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 32,
+          "neuron": 9,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 33,
+          "neuron": 10,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 34,
+          "neuron": 11,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 35,
+          "neuron": 12,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 36,
+          "neuron": 13,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 37,
+          "neuron": 14,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 38,
+          "neuron": 15,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 39,
+          "neuron": 16,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 40,
+          "neuron": 17,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 41,
+          "neuron": 18,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 42,
+          "neuron": 19,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 43,
+          "neuron": 20,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 44,
+          "neuron": 21,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 45,
+          "neuron": 22,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 46,
+          "neuron": 23,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 47,
+          "neuron": 24,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 48,
+          "neuron": 25,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 49,
+          "neuron": 26,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 50,
+          "neuron": 27,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        }
+      ]
+    },
+    "4": {
+      "total_docs": 240884,
+      "total_queries": 7344,
+      "hidden_dim": 10240,
+      "doc_dead_count": 10218,
+      "doc_dead_ratio": 0.9978515625,
+      "doc_alive_count": 22,
+      "query_dead_count": 10218,
+      "query_dead_ratio": 0.9978515625,
+      "combined_dead_count": 10218,
+      "combined_dead_ratio": 0.9978515625,
+      "doc_ultra_rare_lt_1e4_ratio": 0.9978515625,
+      "doc_rare_lt_1e3_ratio": 0.9978515625,
+      "doc_mean_nnz": 4.0,
+      "query_mean_nnz": 4.0,
+      "doc_zero_vectors": 0,
+      "query_zero_vectors": 0,
+      "max_doc_df_count": 240884,
+      "max_doc_df_fraction": 1.0,
+      "top1_posting_share": 0.25,
+      "top10_posting_share": 0.9824905348632537,
+      "top100_posting_share": 1.0,
+      "gini_all_10240": 0.9994601962848302,
+      "gini_alive": 0.7487459071208926,
+      "doc_flops_collision": 2.7417634299982665,
+      "qd_flops_collision": 2.738892019039783,
+      "expected_postings_scanned_per_query": 659755.265114379,
+      "mean_posting_len_alive": 43797.09090909091,
+      "alive_task_purity_raw_mean": 0.48677114197368265,
+      "alive_task_purity_balanced_mean": 0.593562440443696,
+      "alive_task_entropy_balanced_mean": 0.5185768866958189,
+      "alive_task_entropy_balanced_median": 0.5072745331213153,
+      "per_task_dead": {
+        "ArguAna": {
+          "dead_count": 10219,
+          "dead_ratio": 0.99794921875,
+          "docs": 8674
+        },
+        "NFCorpus": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 3633
+        },
+        "CQADupstackGamingRetrieval": {
+          "dead_count": 10219,
+          "dead_ratio": 0.99794921875,
+          "docs": 45301
+        },
+        "CQADupstackUnixRetrieval": {
+          "dead_count": 10220,
+          "dead_ratio": 0.998046875,
+          "docs": 47382
+        },
+        "ClimateFEVERHardNegatives": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 47416
+        },
+        "FiQA2018": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 57638
+        },
+        "SCIDOCS": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 25657
+        },
+        "SciFact": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 5183
+        }
+      },
+      "df_rank_curve": [
+        {
+          "rank": 1,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 2,
+          "doc_df": 224042,
+          "doc_df_fraction": 0.9300825293502266
+        },
+        {
+          "rank": 3,
+          "doc_df": 136360,
+          "doc_df_fraction": 0.566081599442055
+        },
+        {
+          "rank": 4,
+          "doc_df": 130777,
+          "doc_df_fraction": 0.5429044685408745
+        },
+        {
+          "rank": 5,
+          "doc_df": 105974,
+          "doc_df_fraction": 0.4399378954185417
+        },
+        {
+          "rank": 6,
+          "doc_df": 47994,
+          "doc_df_fraction": 0.1992411285099882
+        },
+        {
+          "rank": 7,
+          "doc_df": 36364,
+          "doc_df_fraction": 0.15096062835223592
+        },
+        {
+          "rank": 8,
+          "doc_df": 15793,
+          "doc_df_fraction": 0.06556267747131399
+        },
+        {
+          "rank": 9,
+          "doc_df": 4884,
+          "doc_df_fraction": 0.0202753192407964
+        },
+        {
+          "rank": 10,
+          "doc_df": 3593,
+          "doc_df_fraction": 0.014915893126982282
+        },
+        {
+          "rank": 11,
+          "doc_df": 3017,
+          "doc_df_fraction": 0.012524700685807277
+        },
+        {
+          "rank": 12,
+          "doc_df": 2775,
+          "doc_df_fraction": 0.0115200677504525
+        },
+        {
+          "rank": 13,
+          "doc_df": 1765,
+          "doc_df_fraction": 0.0073271782268643825
+        },
+        {
+          "rank": 14,
+          "doc_df": 1753,
+          "doc_df_fraction": 0.007277361717673237
+        },
+        {
+          "rank": 15,
+          "doc_df": 1703,
+          "doc_df_fraction": 0.007069792929376795
+        },
+        {
+          "rank": 16,
+          "doc_df": 1424,
+          "doc_df_fraction": 0.005911559090682653
+        },
+        {
+          "rank": 17,
+          "doc_df": 1345,
+          "doc_df_fraction": 0.0055836004051742745
+        },
+        {
+          "rank": 18,
+          "doc_df": 1161,
+          "doc_df_fraction": 0.00481974726424337
+        },
+        {
+          "rank": 19,
+          "doc_df": 629,
+          "doc_df_fraction": 0.002611215356769233
+        },
+        {
+          "rank": 20,
+          "doc_df": 577,
+          "doc_df_fraction": 0.002395343816940934
+        },
+        {
+          "rank": 25,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 30,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 40,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 50,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 75,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 100,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 150,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 200,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 300,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 750,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 2000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 3000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 5000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 7500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 10240,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        }
+      ]
+    },
+    "8": {
+      "total_docs": 240884,
+      "total_queries": 7344,
+      "hidden_dim": 10240,
+      "doc_dead_count": 10218,
+      "doc_dead_ratio": 0.9978515625,
+      "doc_alive_count": 22,
+      "query_dead_count": 10218,
+      "query_dead_ratio": 0.9978515625,
+      "combined_dead_count": 10218,
+      "combined_dead_ratio": 0.9978515625,
+      "doc_ultra_rare_lt_1e4_ratio": 0.9978515625,
+      "doc_rare_lt_1e3_ratio": 0.9978515625,
+      "doc_mean_nnz": 8.0,
+      "query_mean_nnz": 8.0,
+      "doc_zero_vectors": 0,
+      "query_zero_vectors": 0,
+      "max_doc_df_count": 240884,
+      "max_doc_df_fraction": 1.0,
+      "top1_posting_share": 0.125,
+      "top10_posting_share": 0.8902749871307352,
+      "top100_posting_share": 1.0,
+      "gini_all_10240": 0.9990205501857223,
+      "gini_alive": 0.5441106318997753,
+      "doc_flops_collision": 5.975364143997508,
+      "qd_flops_collision": 5.7807468073568815,
+      "expected_postings_scanned_per_query": 1392489.4139433552,
+      "mean_posting_len_alive": 87594.18181818182,
+      "alive_task_purity_raw_mean": 0.3063205657062135,
+      "alive_task_purity_balanced_mean": 0.32835447746442536,
+      "alive_task_entropy_balanced_mean": 0.8383306366337887,
+      "alive_task_entropy_balanced_median": 0.9054573465558633,
+      "per_task_dead": {
+        "ArguAna": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 8674
+        },
+        "NFCorpus": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 3633
+        },
+        "CQADupstackGamingRetrieval": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 45301
+        },
+        "CQADupstackUnixRetrieval": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 47382
+        },
+        "ClimateFEVERHardNegatives": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 47416
+        },
+        "FiQA2018": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 57638
+        },
+        "SCIDOCS": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 25657
+        },
+        "SciFact": {
+          "dead_count": 10218,
+          "dead_ratio": 0.9978515625,
+          "docs": 5183
+        }
+      },
+      "df_rank_curve": [
+        {
+          "rank": 1,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 2,
+          "doc_df": 237054,
+          "doc_df_fraction": 0.9841002308164926
+        },
+        {
+          "rank": 3,
+          "doc_df": 230413,
+          "doc_df_fraction": 0.9565309443549592
+        },
+        {
+          "rank": 4,
+          "doc_df": 227730,
+          "doc_df_fraction": 0.9453928031749722
+        },
+        {
+          "rank": 5,
+          "doc_df": 201437,
+          "doc_df_fraction": 0.8362406801614055
+        },
+        {
+          "rank": 6,
+          "doc_df": 176396,
+          "doc_df_fraction": 0.7322860796067817
+        },
+        {
+          "rank": 7,
+          "doc_df": 163900,
+          "doc_df_fraction": 0.680410488035735
+        },
+        {
+          "rank": 8,
+          "doc_df": 135642,
+          "doc_df_fraction": 0.5631009116421182
+        },
+        {
+          "rank": 9,
+          "doc_df": 55068,
+          "doc_df_fraction": 0.22860796067816874
+        },
+        {
+          "rank": 10,
+          "doc_df": 47100,
+          "doc_df_fraction": 0.19552979857524783
+        },
+        {
+          "rank": 11,
+          "doc_df": 45488,
+          "doc_df_fraction": 0.18883778084057057
+        },
+        {
+          "rank": 12,
+          "doc_df": 34267,
+          "doc_df_fraction": 0.14225519337108317
+        },
+        {
+          "rank": 13,
+          "doc_df": 24787,
+          "doc_df_fraction": 0.10290015111007789
+        },
+        {
+          "rank": 14,
+          "doc_df": 18790,
+          "doc_df_fraction": 0.0780043506418027
+        },
+        {
+          "rank": 15,
+          "doc_df": 16784,
+          "doc_df_fraction": 0.06967669085534946
+        },
+        {
+          "rank": 16,
+          "doc_df": 16008,
+          "doc_df_fraction": 0.0664552232609887
+        },
+        {
+          "rank": 17,
+          "doc_df": 13491,
+          "doc_df_fraction": 0.05600621045814583
+        },
+        {
+          "rank": 18,
+          "doc_df": 13080,
+          "doc_df_fraction": 0.05429999501834908
+        },
+        {
+          "rank": 19,
+          "doc_df": 10701,
+          "doc_df_fraction": 0.0444238720712044
+        },
+        {
+          "rank": 20,
+          "doc_df": 9183,
+          "doc_df_fraction": 0.03812208365852444
+        },
+        {
+          "rank": 25,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 30,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 40,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 50,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 75,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 100,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 150,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 200,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 300,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 750,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 2000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 3000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 5000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 7500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 10240,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        }
+      ]
+    },
+    "16": {
+      "total_docs": 240884,
+      "total_queries": 7344,
+      "hidden_dim": 10240,
+      "doc_dead_count": 10217,
+      "doc_dead_ratio": 0.99775390625,
+      "doc_alive_count": 23,
+      "query_dead_count": 10217,
+      "query_dead_ratio": 0.99775390625,
+      "combined_dead_count": 10217,
+      "combined_dead_ratio": 0.99775390625,
+      "doc_ultra_rare_lt_1e4_ratio": 0.99775390625,
+      "doc_rare_lt_1e3_ratio": 0.99775390625,
+      "doc_mean_nnz": 16.0,
+      "query_mean_nnz": 16.0,
+      "doc_zero_vectors": 0,
+      "query_zero_vectors": 0,
+      "max_doc_df_count": 240884,
+      "max_doc_df_fraction": 1.0,
+      "top1_posting_share": 0.0625,
+      "top10_posting_share": 0.5877714999750917,
+      "top100_posting_share": 1.0,
+      "gini_all_10240": 0.9982264782015313,
+      "gini_alive": 0.21039725146435262,
+      "doc_flops_collision": 12.748753075200483,
+      "qd_flops_collision": 12.70677057890329,
+      "expected_postings_scanned_per_query": 3060857.7241285406,
+      "mean_posting_len_alive": 167571.47826086957,
+      "alive_task_purity_raw_mean": 0.274672302840387,
+      "alive_task_purity_balanced_mean": 0.17723490814025702,
+      "alive_task_entropy_balanced_mean": 0.9670747908319491,
+      "alive_task_entropy_balanced_median": 0.9921801355544936,
+      "per_task_dead": {
+        "ArguAna": {
+          "dead_count": 10217,
+          "dead_ratio": 0.99775390625,
+          "docs": 8674
+        },
+        "NFCorpus": {
+          "dead_count": 10217,
+          "dead_ratio": 0.99775390625,
+          "docs": 3633
+        },
+        "CQADupstackGamingRetrieval": {
+          "dead_count": 10217,
+          "dead_ratio": 0.99775390625,
+          "docs": 45301
+        },
+        "CQADupstackUnixRetrieval": {
+          "dead_count": 10217,
+          "dead_ratio": 0.99775390625,
+          "docs": 47382
+        },
+        "ClimateFEVERHardNegatives": {
+          "dead_count": 10217,
+          "dead_ratio": 0.99775390625,
+          "docs": 47416
+        },
+        "FiQA2018": {
+          "dead_count": 10217,
+          "dead_ratio": 0.99775390625,
+          "docs": 57638
+        },
+        "SCIDOCS": {
+          "dead_count": 10217,
+          "dead_ratio": 0.99775390625,
+          "docs": 25657
+        },
+        "SciFact": {
+          "dead_count": 10217,
+          "dead_ratio": 0.99775390625,
+          "docs": 5183
+        }
+      },
+      "df_rank_curve": [
+        {
+          "rank": 1,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 2,
+          "doc_df": 239614,
+          "doc_df_fraction": 0.9947277527772704
+        },
+        {
+          "rank": 3,
+          "doc_df": 238829,
+          "doc_df_fraction": 0.9914689228010163
+        },
+        {
+          "rank": 4,
+          "doc_df": 238301,
+          "doc_df_fraction": 0.9892769963966058
+        },
+        {
+          "rank": 5,
+          "doc_df": 234337,
+          "doc_df_fraction": 0.9728209428604639
+        },
+        {
+          "rank": 6,
+          "doc_df": 233702,
+          "doc_df_fraction": 0.9701848192490992
+        },
+        {
+          "rank": 7,
+          "doc_df": 226896,
+          "doc_df_fraction": 0.9419305557861876
+        },
+        {
+          "rank": 8,
+          "doc_df": 223478,
+          "doc_df_fraction": 0.9277411534182428
+        },
+        {
+          "rank": 9,
+          "doc_df": 207035,
+          "doc_df_fraction": 0.8594800816990751
+        },
+        {
+          "rank": 10,
+          "doc_df": 182280,
+          "doc_df_fraction": 0.7567127746135069
+        },
+        {
+          "rank": 11,
+          "doc_df": 176990,
+          "doc_df_fraction": 0.7347519968117434
+        },
+        {
+          "rank": 12,
+          "doc_df": 160116,
+          "doc_df_fraction": 0.6647016821374604
+        },
+        {
+          "rank": 13,
+          "doc_df": 157468,
+          "doc_df_fraction": 0.6537088391092808
+        },
+        {
+          "rank": 14,
+          "doc_df": 155520,
+          "doc_df_fraction": 0.6456219591172515
+        },
+        {
+          "rank": 15,
+          "doc_df": 155426,
+          "doc_df_fraction": 0.6452317297952541
+        },
+        {
+          "rank": 16,
+          "doc_df": 154256,
+          "doc_df_fraction": 0.6403746201491174
+        },
+        {
+          "rank": 17,
+          "doc_df": 146040,
+          "doc_df_fraction": 0.6062669168562461
+        },
+        {
+          "rank": 18,
+          "doc_df": 123231,
+          "doc_df_fraction": 0.5115781870111755
+        },
+        {
+          "rank": 19,
+          "doc_df": 120892,
+          "doc_df_fraction": 0.501868119094668
+        },
+        {
+          "rank": 20,
+          "doc_df": 84608,
+          "doc_df_fraction": 0.35123960080370636
+        },
+        {
+          "rank": 25,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 30,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 40,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 50,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 75,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 100,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 150,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 200,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 300,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 750,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 2000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 3000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 5000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 7500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 10240,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        }
+      ],
+      "top50_hub_neurons": [
+        {
+          "rank": 1,
+          "neuron": 183,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 11.581812850144786,
+          "energy_share": 0.729451001400992,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 2,
+          "neuron": 6990,
+          "doc_df": 239614,
+          "doc_df_fraction": 0.9947277527772704,
+          "query_df": 7297,
+          "query_df_fraction": 0.9936002178649237,
+          "mean_active_value": 2.209965246428212,
+          "energy_share": 0.026766624957645608,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.24054521021309272,
+          "modal_task_balanced": "CQADupstackGamingRetrieval",
+          "modal_task_balanced_share": 0.13049530203191095,
+          "task_entropy_raw": 0.859419171594158,
+          "task_entropy_balanced": 0.9965928030448562,
+          "per_task_df_fraction": {
+            "ArguAna": 0.9997694258704174,
+            "NFCorpus": 0.6705202312138728,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 0.9999367302176481,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 0.9984799469930233,
+            "SciFact": 0.9944047848736253
+          }
+        },
+        {
+          "rank": 3,
+          "neuron": 3615,
+          "doc_df": 238829,
+          "doc_df_fraction": 0.9914689228010163,
+          "query_df": 7183,
+          "query_df_fraction": 0.9780773420479303,
+          "mean_active_value": 1.9718277167569938,
+          "energy_share": 0.021228083485280255,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23931767080212202,
+          "modal_task_balanced": "SCIDOCS",
+          "modal_task_balanced_share": 0.13186152868932624,
+          "task_entropy_raw": 0.8582910080081773,
+          "task_entropy_balanced": 0.994873780926852,
+          "per_task_df_fraction": {
+            "ArguAna": 0.9929674890477288,
+            "NFCorpus": 0.6033581062482797,
+            "CQADupstackGamingRetrieval": 0.999933776296329,
+            "CQADupstackUnixRetrieval": 0.9999155797560255,
+            "ClimateFEVERHardNegatives": 0.9989876834823688,
+            "FiQA2018": 0.991637461396995,
+            "SCIDOCS": 1.0,
+            "SciFact": 0.9969129847578623
+          }
+        },
+        {
+          "rank": 4,
+          "neuron": 4600,
+          "doc_df": 238301,
+          "doc_df_fraction": 0.9892769963966058,
+          "query_df": 7248,
+          "query_df_fraction": 0.9869281045751634,
+          "mean_active_value": 1.989361209857699,
+          "energy_share": 0.021484617074547043,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.2417992370992988,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.13545238048119088,
+          "task_entropy_raw": 0.8533498269268066,
+          "task_entropy_balanced": 0.9862958958737994,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 0.3985686760253234,
+            "CQADupstackGamingRetrieval": 0.9999779254321096,
+            "CQADupstackUnixRetrieval": 0.9958423029842556,
+            "ClimateFEVERHardNegatives": 0.9999789100725494,
+            "FiQA2018": 0.9997050556924252,
+            "SCIDOCS": 0.9939977394083486,
+            "SciFact": 0.994597723326259
+          }
+        },
+        {
+          "rank": 5,
+          "neuron": 7071,
+          "doc_df": 234337,
+          "doc_df_fraction": 0.9728209428604639,
+          "query_df": 7080,
+          "query_df_fraction": 0.9640522875816994,
+          "mean_active_value": 1.7725624817082486,
+          "energy_share": 0.01666013903385562,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.2394201513205341,
+          "modal_task_balanced": "ClimateFEVERHardNegatives",
+          "modal_task_balanced_share": 0.1288849707976184,
+          "task_entropy_raw": 0.8652643073407268,
+          "task_entropy_balanced": 0.9998207543243631,
+          "per_task_df_fraction": {
+            "ArguAna": 0.9794789024671432,
+            "NFCorpus": 0.9182493806771264,
+            "CQADupstackGamingRetrieval": 0.9815456612436811,
+            "CQADupstackUnixRetrieval": 0.9398716812291588,
+            "ClimateFEVERHardNegatives": 0.9999578201450987,
+            "FiQA2018": 0.9734029633228078,
+            "SCIDOCS": 0.9669875667459173,
+            "SciFact": 0.9990353077368319
+          }
+        },
+        {
+          "rank": 6,
+          "neuron": 2880,
+          "doc_df": 233702,
+          "doc_df_fraction": 0.9701848192490992,
+          "query_df": 7139,
+          "query_df_fraction": 0.9720860566448801,
+          "mean_active_value": 1.9285906170322706,
+          "energy_share": 0.019807342039316916,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.24657469769193247,
+          "modal_task_balanced": "CQADupstackGamingRetrieval",
+          "modal_task_balanced_share": 0.1391470755641053,
+          "task_entropy_raw": 0.8496596170352785,
+          "task_entropy_balanced": 0.9925427302453668,
+          "per_task_df_fraction": {
+            "ArguAna": 0.9982706940281301,
+            "NFCorpus": 0.5488576933663639,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 0.9993246380482039,
+            "ClimateFEVERHardNegatives": 0.9665091952083685,
+            "FiQA2018": 0.999774454353031,
+            "SCIDOCS": 0.8923100908134233,
+            "SciFact": 0.7815936716187536
+          }
+        },
+        {
+          "rank": 7,
+          "neuron": 3652,
+          "doc_df": 226896,
+          "doc_df_fraction": 0.9419305557861876,
+          "query_df": 6528,
+          "query_df_fraction": 0.8888888888888888,
+          "mean_active_value": 1.833264452493474,
+          "energy_share": 0.01733236118428136,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.25287356321839083,
+          "modal_task_balanced": "CQADupstackUnixRetrieval",
+          "modal_task_balanced_share": 0.1417713676801103,
+          "task_entropy_raw": 0.8451398718721016,
+          "task_entropy_balanced": 0.9954026469262116,
+          "per_task_df_fraction": {
+            "ArguAna": 0.9145722849896242,
+            "NFCorpus": 0.7855766584090283,
+            "CQADupstackGamingRetrieval": 0.9894925056842012,
+            "CQADupstackUnixRetrieval": 0.9961377738381664,
+            "ClimateFEVERHardNegatives": 0.9330605702716382,
+            "FiQA2018": 0.9954543877303168,
+            "SCIDOCS": 0.7398760572163542,
+            "SciFact": 0.6721975689754968
+          }
+        },
+        {
+          "rank": 8,
+          "neuron": 2993,
+          "doc_df": 223478,
+          "doc_df_fraction": 0.9277411534182428,
+          "query_df": 6721,
+          "query_df_fraction": 0.9151688453159041,
+          "mean_active_value": 1.8672754217020324,
+          "energy_share": 0.017742991280088168,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.25782851108386506,
+          "modal_task_balanced": "FiQA2018",
+          "modal_task_balanced_share": 0.1475950887180095,
+          "task_entropy_raw": 0.8393561111417861,
+          "task_entropy_balanced": 0.9904972206362486,
+          "per_task_df_fraction": {
+            "ArguAna": 0.9439704865114135,
+            "NFCorpus": 0.550784475639967,
+            "CQADupstackGamingRetrieval": 0.9973952009889406,
+            "CQADupstackUnixRetrieval": 0.9991769026212486,
+            "ClimateFEVERHardNegatives": 0.8902480175468196,
+            "FiQA2018": 0.9996703563621222,
+            "SCIDOCS": 0.6700315703316834,
+            "SciFact": 0.7217827513023346
+          }
+        },
+        {
+          "rank": 9,
+          "neuron": 5568,
+          "doc_df": 207035,
+          "doc_df_fraction": 0.8594800816990751,
+          "query_df": 6464,
+          "query_df_fraction": 0.8801742919389978,
+          "mean_active_value": 1.7222492935380718,
+          "energy_share": 0.013880136901524709,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.25259497186466057,
+          "modal_task_balanced": "SCIDOCS",
+          "modal_task_balanced_share": 0.1386473109632946,
+          "task_entropy_raw": 0.8673877529755074,
+          "task_entropy_balanced": 0.9990336743823965,
+          "per_task_df_fraction": {
+            "ArguAna": 0.9164168780262855,
+            "NFCorpus": 0.8565923479218277,
+            "CQADupstackGamingRetrieval": 0.8227632944085119,
+            "CQADupstackUnixRetrieval": 0.7917985732978768,
+            "ClimateFEVERHardNegatives": 0.8469925763455374,
+            "FiQA2018": 0.9073180887608869,
+            "SCIDOCS": 0.9571656857777604,
+            "SciFact": 0.8045533474821532
+          }
+        },
+        {
+          "rank": 10,
+          "neuron": 5787,
+          "doc_df": 182280,
+          "doc_df_fraction": 0.7567127746135069,
+          "query_df": 5928,
+          "query_df_fraction": 0.8071895424836601,
+          "mean_active_value": 1.692257733571443,
+          "energy_share": 0.011791832539049914,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23318520956769806,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.14353965431013951,
+          "task_entropy_raw": 0.8766134062788885,
+          "task_entropy_balanced": 0.9982944342848608,
+          "per_task_df_fraction": {
+            "ArguAna": 0.8664975789716394,
+            "NFCorpus": 0.9075144508670521,
+            "CQADupstackGamingRetrieval": 0.7774883556654378,
+            "CQADupstackUnixRetrieval": 0.7484276729559748,
+            "ClimateFEVERHardNegatives": 0.6965792137675046,
+            "FiQA2018": 0.7374475172629168,
+            "SCIDOCS": 0.8311571890712086,
+            "SciFact": 0.7572834265869187
+          }
+        },
+        {
+          "rank": 11,
+          "neuron": 4672,
+          "doc_df": 176990,
+          "doc_df_fraction": 0.7347519968117434,
+          "query_df": 5282,
+          "query_df_fraction": 0.7192265795206971,
+          "mean_active_value": 1.7205476031255449,
+          "energy_share": 0.011843104676035693,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.2288377874456184,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.1480878119917961,
+          "task_entropy_raw": 0.8531034137074827,
+          "task_entropy_balanced": 0.9907887477438057,
+          "per_task_df_fraction": {
+            "ArguAna": 0.8739912381830759,
+            "NFCorpus": 0.7068538398018167,
+            "CQADupstackGamingRetrieval": 0.8202247191011236,
+            "CQADupstackUnixRetrieval": 0.8470727280401841,
+            "ClimateFEVERHardNegatives": 0.7201999325122321,
+            "FiQA2018": 0.7026961379645373,
+            "SCIDOCS": 0.4160268152940718,
+            "SciFact": 0.8147790854717345
+          }
+        },
+        {
+          "rank": 12,
+          "neuron": 6361,
+          "doc_df": 160116,
+          "doc_df_fraction": 0.6647016821374604,
+          "query_df": 5079,
+          "query_df_fraction": 0.6915849673202614,
+          "mean_active_value": 1.712891088717257,
+          "energy_share": 0.010618371671908445,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.26089210322516176,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.1575397601589445,
+          "task_entropy_raw": 0.8755021429773877,
+          "task_entropy_balanced": 0.9953282821442896,
+          "per_task_df_fraction": {
+            "ArguAna": 0.8896702789946968,
+            "NFCorpus": 0.7709881640517479,
+            "CQADupstackGamingRetrieval": 0.524425509370654,
+            "CQADupstackUnixRetrieval": 0.6773036174074543,
+            "ClimateFEVERHardNegatives": 0.6410283448624937,
+            "FiQA2018": 0.7247475623720462,
+            "SCIDOCS": 0.6948201270608411,
+            "SciFact": 0.7242909511865715
+          }
+        },
+        {
+          "rank": 13,
+          "neuron": 9348,
+          "doc_df": 157468,
+          "doc_df_fraction": 0.6537088391092808,
+          "query_df": 4791,
+          "query_df_fraction": 0.6523692810457516,
+          "mean_active_value": 1.6968818735671491,
+          "energy_share": 0.010244383460864608,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.2038128381639444,
+          "modal_task_balanced": "SCIDOCS",
+          "modal_task_balanced_share": 0.1529030997781791,
+          "task_entropy_raw": 0.8841640314003889,
+          "task_entropy_balanced": 0.995822463185469,
+          "per_task_df_fraction": {
+            "ArguAna": 0.7355314733686881,
+            "NFCorpus": 0.671345995045417,
+            "CQADupstackGamingRetrieval": 0.6435840268426746,
+            "CQADupstackUnixRetrieval": 0.675404161918028,
+            "ClimateFEVERHardNegatives": 0.6193057195883246,
+            "FiQA2018": 0.55682015337104,
+            "SCIDOCS": 0.8507619752893947,
+            "SciFact": 0.8113061933243295
+          }
+        },
+        {
+          "rank": 14,
+          "neuron": 105,
+          "doc_df": 155520,
+          "doc_df_fraction": 0.6456219591172515,
+          "query_df": 4126,
+          "query_df_fraction": 0.5618191721132898,
+          "mean_active_value": 1.7050723708913098,
+          "energy_share": 0.010216090427355847,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.2588927469135803,
+          "modal_task_balanced": "CQADupstackUnixRetrieval",
+          "modal_task_balanced_share": 0.14526382622849512,
+          "task_entropy_raw": 0.8516664993643078,
+          "task_entropy_balanced": 0.9921801355544936,
+          "per_task_df_fraction": {
+            "ArguAna": 0.3916301590961494,
+            "NFCorpus": 0.7137352050646848,
+            "CQADupstackGamingRetrieval": 0.6460784530142822,
+            "CQADupstackUnixRetrieval": 0.7345405428221687,
+            "ClimateFEVERHardNegatives": 0.5273747258309431,
+            "FiQA2018": 0.6985495679933378,
+            "SCIDOCS": 0.6456717465019293,
+            "SciFact": 0.6990160138915686
+          }
+        },
+        {
+          "rank": 15,
+          "neuron": 6519,
+          "doc_df": 155426,
+          "doc_df_fraction": 0.6452317297952541,
+          "query_df": 4514,
+          "query_df_fraction": 0.6146514161220044,
+          "mean_active_value": 1.6868392441350752,
+          "energy_share": 0.009989028137613943,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.2518947923770798,
+          "modal_task_balanced": "CQADupstackGamingRetrieval",
+          "modal_task_balanced_share": 0.16742371670159298,
+          "task_entropy_raw": 0.8462577743751439,
+          "task_entropy_balanced": 0.9918968847984738,
+          "per_task_df_fraction": {
+            "ArguAna": 0.5607562831450311,
+            "NFCorpus": 0.7043765483071841,
+            "CQADupstackGamingRetrieval": 0.8224101013222667,
+            "CQADupstackUnixRetrieval": 0.5707441644506352,
+            "ClimateFEVERHardNegatives": 0.5850134975535685,
+            "FiQA2018": 0.6792567403449113,
+            "SCIDOCS": 0.570721440542542,
+            "SciFact": 0.41886938066756707
+          }
+        },
+        {
+          "rank": 16,
+          "neuron": 8688,
+          "doc_df": 154256,
+          "doc_df_fraction": 0.6403746201491174,
+          "query_df": 4770,
+          "query_df_fraction": 0.6495098039215687,
+          "mean_active_value": 1.7285719817132763,
+          "energy_share": 0.010422988075763834,
+          "modal_task_raw": "ClimateFEVERHardNegatives",
+          "modal_task_raw_share": 0.2434913390727103,
+          "modal_task_balanced": "ClimateFEVERHardNegatives",
+          "modal_task_balanced_share": 0.14722195544546943,
+          "task_entropy_raw": 0.8719855612783947,
+          "task_entropy_balanced": 0.9938172507282689,
+          "per_task_df_fraction": {
+            "ArguAna": 0.6814618399815541,
+            "NFCorpus": 0.7404349022846133,
+            "CQADupstackGamingRetrieval": 0.6502505463455552,
+            "CQADupstackUnixRetrieval": 0.44447258452576927,
+            "ClimateFEVERHardNegatives": 0.7921376750463979,
+            "FiQA2018": 0.5960130469481939,
+            "SCIDOCS": 0.7607670421327513,
+            "SciFact": 0.7150299054601582
+          }
+        },
+        {
+          "rank": 17,
+          "neuron": 4349,
+          "doc_df": 146040,
+          "doc_df_fraction": 0.6062669168562461,
+          "query_df": 4636,
+          "query_df_fraction": 0.6312636165577342,
+          "mean_active_value": 1.6908582193872368,
+          "energy_share": 0.009434258281106809,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.2986442070665571,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.16086829645570158,
+          "task_entropy_raw": 0.8712293583363012,
+          "task_entropy_balanced": 0.9910696486269155,
+          "per_task_df_fraction": {
+            "ArguAna": 0.6551763892091307,
+            "NFCorpus": 0.8433801266171208,
+            "CQADupstackGamingRetrieval": 0.5487296086179113,
+            "CQADupstackUnixRetrieval": 0.4706428601578659,
+            "ClimateFEVERHardNegatives": 0.5054412012822675,
+            "FiQA2018": 0.7566882959158888,
+            "SCIDOCS": 0.731379350664536,
+            "SciFact": 0.7312367354813815
+          }
+        },
+        {
+          "rank": 18,
+          "neuron": 427,
+          "doc_df": 123231,
+          "doc_df_fraction": 0.5115781870111755,
+          "query_df": 4002,
+          "query_df_fraction": 0.5449346405228758,
+          "mean_active_value": 1.6913702272629576,
+          "energy_share": 0.007964136246779925,
+          "modal_task_raw": "ClimateFEVERHardNegatives",
+          "modal_task_raw_share": 0.23970429518546468,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.18489893439223815,
+          "task_entropy_raw": 0.8658713748773422,
+          "task_entropy_balanced": 0.9737386103798363,
+          "per_task_df_fraction": {
+            "ArguAna": 0.30608715702098227,
+            "NFCorpus": 0.815028901734104,
+            "CQADupstackGamingRetrieval": 0.5010264674069005,
+            "CQADupstackUnixRetrieval": 0.5963657084968975,
+            "ClimateFEVERHardNegatives": 0.6229753669647377,
+            "FiQA2018": 0.2712446649779659,
+            "SCIDOCS": 0.7216354211326343,
+            "SciFact": 0.5736060196797221
+          }
+        },
+        {
+          "rank": 19,
+          "neuron": 7368,
+          "doc_df": 120892,
+          "doc_df_fraction": 0.501868119094668,
+          "query_df": 3863,
+          "query_df_fraction": 0.5260076252723311,
+          "mean_active_value": 1.697614150796842,
+          "energy_share": 0.00787240506903225,
+          "modal_task_raw": "CQADupstackUnixRetrieval",
+          "modal_task_raw_share": 0.276610528405519,
+          "modal_task_balanced": "CQADupstackUnixRetrieval",
+          "modal_task_balanced_share": 0.16194237500895858,
+          "task_entropy_raw": 0.8715910823694828,
+          "task_entropy_balanced": 0.9887438127580096,
+          "per_task_df_fraction": {
+            "ArguAna": 0.5048420567212358,
+            "NFCorpus": 0.6845582163501238,
+            "CQADupstackGamingRetrieval": 0.4348027637358999,
+            "CQADupstackUnixRetrieval": 0.7057532396268625,
+            "ClimateFEVERHardNegatives": 0.46944069512400877,
+            "FiQA2018": 0.3992851937957597,
+            "SCIDOCS": 0.4692286705382547,
+            "SciFact": 0.6901408450704225
+          }
+        },
+        {
+          "rank": 20,
+          "neuron": 9233,
+          "doc_df": 84608,
+          "doc_df_fraction": 0.35123960080370636,
+          "query_df": 2384,
+          "query_df_fraction": 0.32461873638344224,
+          "mean_active_value": 1.6824307885364758,
+          "energy_share": 0.005410444111271109,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.2913908850226929,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.21947710163472173,
+          "task_entropy_raw": 0.8695812694563209,
+          "task_entropy_balanced": 0.9639480792178898,
+          "per_task_df_fraction": {
+            "ArguAna": 0.21051418030896935,
+            "NFCorpus": 0.7065785851913019,
+            "CQADupstackGamingRetrieval": 0.2196419505088188,
+            "CQADupstackUnixRetrieval": 0.35230678316660335,
+            "ClimateFEVERHardNegatives": 0.3050236207187447,
+            "FiQA2018": 0.4277386446441584,
+            "SCIDOCS": 0.4534824804147016,
+            "SciFact": 0.5440864364267799
+          }
+        },
+        {
+          "rank": 21,
+          "neuron": 1664,
+          "doc_df": 82094,
+          "doc_df_fraction": 0.34080304212816126,
+          "query_df": 2794,
+          "query_df_fraction": 0.38044662309368193,
+          "mean_active_value": 1.692699335655446,
+          "energy_share": 0.005315155861416889,
+          "modal_task_raw": "ClimateFEVERHardNegatives",
+          "modal_task_raw_share": 0.34222963919409455,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.2442544295768668,
+          "task_entropy_raw": 0.8260660567023168,
+          "task_entropy_balanced": 0.9292570821966065,
+          "per_task_df_fraction": {
+            "ArguAna": 0.11793866728153102,
+            "NFCorpus": 0.7332782824112304,
+            "CQADupstackGamingRetrieval": 0.4202114743603894,
+            "CQADupstackUnixRetrieval": 0.21140939597315436,
+            "ClimateFEVERHardNegatives": 0.5925215117259997,
+            "FiQA2018": 0.1512370311252993,
+            "SCIDOCS": 0.4162606696028374,
+            "SciFact": 0.3592513988037816
+          }
+        },
+        {
+          "rank": 22,
+          "neuron": 4260,
+          "doc_df": 66981,
+          "doc_df_fraction": 0.2780633001776789,
+          "query_df": 2059,
+          "query_df_fraction": 0.2803649237472767,
+          "mean_active_value": 1.667552198685055,
+          "energy_share": 0.004206649443706577,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.3204640121825592,
+          "modal_task_balanced": "NFCorpus",
+          "modal_task_balanced_share": 0.25702890331313744,
+          "task_entropy_raw": 0.8663652688789966,
+          "task_entropy_balanced": 0.9506217692771712,
+          "per_task_df_fraction": {
+            "ArguAna": 0.45768964722158173,
+            "NFCorpus": 0.6691439581612992,
+            "CQADupstackGamingRetrieval": 0.19898015496346658,
+            "CQADupstackUnixRetrieval": 0.24342577350048542,
+            "ClimateFEVERHardNegatives": 0.25584190990382993,
+            "FiQA2018": 0.37241056247614424,
+            "SCIDOCS": 0.21159917371477568,
+            "SciFact": 0.19428902180204516
+          }
+        },
+        {
+          "rank": 23,
+          "neuron": 843,
+          "doc_df": 5166,
+          "doc_df_fraction": 0.02144600720678833,
+          "query_df": 272,
+          "query_df_fraction": 0.037037037037037035,
+          "mean_active_value": 1.6506095644673588,
+          "energy_share": 0.0003178546405626163,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.6571815718157181,
+          "modal_task_balanced": "FiQA2018",
+          "modal_task_balanced_share": 0.5670979973041036,
+          "task_entropy_raw": 0.405602751861636,
+          "task_entropy_balanced": 0.532153481878643,
+          "per_task_df_fraction": {
+            "ArguAna": 0.00276688955499193,
+            "NFCorpus": 0.0002752546105147261,
+            "CQADupstackGamingRetrieval": 0.0010375046908456767,
+            "CQADupstackUnixRetrieval": 6.331518298087882e-05,
+            "ClimateFEVERHardNegatives": 0.03144508182891851,
+            "FiQA2018": 0.05890211318921545,
+            "SCIDOCS": 0.007639240753010874,
+            "SciFact": 0.001736446073702489
+          }
+        },
+        {
+          "rank": 24,
+          "neuron": 0,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 25,
+          "neuron": 1,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 26,
+          "neuron": 2,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 27,
+          "neuron": 3,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 28,
+          "neuron": 4,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 29,
+          "neuron": 5,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 30,
+          "neuron": 6,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 31,
+          "neuron": 7,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 32,
+          "neuron": 8,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 33,
+          "neuron": 9,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 34,
+          "neuron": 10,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 35,
+          "neuron": 11,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 36,
+          "neuron": 12,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 37,
+          "neuron": 13,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 38,
+          "neuron": 14,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 39,
+          "neuron": 15,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 40,
+          "neuron": 16,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 41,
+          "neuron": 17,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 42,
+          "neuron": 18,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 43,
+          "neuron": 19,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 44,
+          "neuron": 20,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 45,
+          "neuron": 21,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 46,
+          "neuron": 22,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 47,
+          "neuron": 23,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 48,
+          "neuron": 24,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 49,
+          "neuron": 25,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        },
+        {
+          "rank": 50,
+          "neuron": 26,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0,
+          "query_df": 0,
+          "query_df_fraction": 0.0,
+          "mean_active_value": 0.0,
+          "energy_share": 0.0,
+          "modal_task_raw": "ArguAna",
+          "modal_task_raw_share": 0.0,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.0,
+          "task_entropy_raw": 0.0,
+          "task_entropy_balanced": 0.0,
+          "per_task_df_fraction": {
+            "ArguAna": 0.0,
+            "NFCorpus": 0.0,
+            "CQADupstackGamingRetrieval": 0.0,
+            "CQADupstackUnixRetrieval": 0.0,
+            "ClimateFEVERHardNegatives": 0.0,
+            "FiQA2018": 0.0,
+            "SCIDOCS": 0.0,
+            "SciFact": 0.0
+          }
+        }
+      ]
+    },
+    "32": {
+      "total_docs": 240884,
+      "total_queries": 7344,
+      "hidden_dim": 10240,
+      "doc_dead_count": 10208,
+      "doc_dead_ratio": 0.996875,
+      "doc_alive_count": 32,
+      "query_dead_count": 10208,
+      "query_dead_ratio": 0.996875,
+      "combined_dead_count": 10208,
+      "combined_dead_ratio": 0.996875,
+      "doc_ultra_rare_lt_1e4_ratio": 0.996875,
+      "doc_rare_lt_1e3_ratio": 0.996875,
+      "doc_mean_nnz": 32.0,
+      "query_mean_nnz": 32.0,
+      "doc_zero_vectors": 0,
+      "query_zero_vectors": 0,
+      "max_doc_df_count": 240884,
+      "max_doc_df_fraction": 1.0,
+      "top1_posting_share": 0.03125,
+      "top10_posting_share": 0.3125,
+      "top100_posting_share": 1.0,
+      "gini_all_10240": 0.9968750000000002,
+      "gini_alive": 0.0,
+      "doc_flops_collision": 32.0,
+      "qd_flops_collision": 32.0,
+      "expected_postings_scanned_per_query": 7708288.0,
+      "mean_posting_len_alive": 240884.0,
+      "alive_task_purity_raw_mean": 0.23927699639660582,
+      "alive_task_purity_balanced_mean": 0.125,
+      "alive_task_entropy_balanced_mean": 1.0,
+      "alive_task_entropy_balanced_median": 1.0,
+      "per_task_dead": {
+        "ArguAna": {
+          "dead_count": 10208,
+          "dead_ratio": 0.996875,
+          "docs": 8674
+        },
+        "NFCorpus": {
+          "dead_count": 10208,
+          "dead_ratio": 0.996875,
+          "docs": 3633
+        },
+        "CQADupstackGamingRetrieval": {
+          "dead_count": 10208,
+          "dead_ratio": 0.996875,
+          "docs": 45301
+        },
+        "CQADupstackUnixRetrieval": {
+          "dead_count": 10208,
+          "dead_ratio": 0.996875,
+          "docs": 47382
+        },
+        "ClimateFEVERHardNegatives": {
+          "dead_count": 10208,
+          "dead_ratio": 0.996875,
+          "docs": 47416
+        },
+        "FiQA2018": {
+          "dead_count": 10208,
+          "dead_ratio": 0.996875,
+          "docs": 57638
+        },
+        "SCIDOCS": {
+          "dead_count": 10208,
+          "dead_ratio": 0.996875,
+          "docs": 25657
+        },
+        "SciFact": {
+          "dead_count": 10208,
+          "dead_ratio": 0.996875,
+          "docs": 5183
+        }
+      },
+      "df_rank_curve": [
+        {
+          "rank": 1,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 2,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 3,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 4,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 5,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 6,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 7,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 8,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 9,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 10,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 11,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 12,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 13,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 14,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 15,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 16,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 17,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 18,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 19,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 20,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 25,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 30,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 40,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 50,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 75,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 100,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 150,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 200,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 300,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 750,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 2000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 3000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 5000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 7500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 10240,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        }
+      ]
+    },
+    "64": {
+      "total_docs": 240884,
+      "total_queries": 7344,
+      "hidden_dim": 10240,
+      "doc_dead_count": 10176,
+      "doc_dead_ratio": 0.99375,
+      "doc_alive_count": 64,
+      "query_dead_count": 10176,
+      "query_dead_ratio": 0.99375,
+      "combined_dead_count": 10176,
+      "combined_dead_ratio": 0.99375,
+      "doc_ultra_rare_lt_1e4_ratio": 0.99375,
+      "doc_rare_lt_1e3_ratio": 0.99375,
+      "doc_mean_nnz": 64.0,
+      "query_mean_nnz": 64.0,
+      "doc_zero_vectors": 0,
+      "query_zero_vectors": 0,
+      "max_doc_df_count": 240884,
+      "max_doc_df_fraction": 1.0,
+      "top1_posting_share": 0.015625,
+      "top10_posting_share": 0.15625,
+      "top100_posting_share": 1.0,
+      "gini_all_10240": 0.9937500000000001,
+      "gini_alive": 0.0,
+      "doc_flops_collision": 64.0,
+      "qd_flops_collision": 64.0,
+      "expected_postings_scanned_per_query": 15416576.0,
+      "mean_posting_len_alive": 240884.0,
+      "alive_task_purity_raw_mean": 0.23927699639660588,
+      "alive_task_purity_balanced_mean": 0.125,
+      "alive_task_entropy_balanced_mean": 1.0,
+      "alive_task_entropy_balanced_median": 1.0,
+      "per_task_dead": {
+        "ArguAna": {
+          "dead_count": 10176,
+          "dead_ratio": 0.99375,
+          "docs": 8674
+        },
+        "NFCorpus": {
+          "dead_count": 10176,
+          "dead_ratio": 0.99375,
+          "docs": 3633
+        },
+        "CQADupstackGamingRetrieval": {
+          "dead_count": 10176,
+          "dead_ratio": 0.99375,
+          "docs": 45301
+        },
+        "CQADupstackUnixRetrieval": {
+          "dead_count": 10176,
+          "dead_ratio": 0.99375,
+          "docs": 47382
+        },
+        "ClimateFEVERHardNegatives": {
+          "dead_count": 10176,
+          "dead_ratio": 0.99375,
+          "docs": 47416
+        },
+        "FiQA2018": {
+          "dead_count": 10176,
+          "dead_ratio": 0.99375,
+          "docs": 57638
+        },
+        "SCIDOCS": {
+          "dead_count": 10176,
+          "dead_ratio": 0.99375,
+          "docs": 25657
+        },
+        "SciFact": {
+          "dead_count": 10176,
+          "dead_ratio": 0.99375,
+          "docs": 5183
+        }
+      },
+      "df_rank_curve": [
+        {
+          "rank": 1,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 2,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 3,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 4,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 5,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 6,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 7,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 8,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 9,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 10,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 11,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 12,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 13,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 14,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 15,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 16,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 17,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 18,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 19,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 20,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 25,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 30,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 40,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 50,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 75,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 100,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 150,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 200,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 300,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 750,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 1500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 2000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 3000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 5000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 7500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 10240,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        }
+      ],
+      "top50_hub_neurons": [
+        {
+          "rank": 1,
+          "neuron": 105,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.6711044292505102,
+          "energy_share": 0.013755079106765804,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 2,
+          "neuron": 179,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.07720796214515445,
+          "energy_share": 2.934006047795093e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 3,
+          "neuron": 183,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 11.581812850144786,
+          "energy_share": 0.6596821363814634,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 4,
+          "neuron": 186,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.07414887060833518,
+          "energy_share": 2.706089205064393e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 5,
+          "neuron": 306,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.08181030369937618,
+          "energy_share": 3.294259113752838e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 6,
+          "neuron": 427,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.6488538081955446,
+          "energy_share": 0.013388685270714417,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 7,
+          "neuron": 633,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.3011824806203493,
+          "energy_share": 0.00044650735807238415,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 8,
+          "neuron": 843,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.57142634186834,
+          "energy_share": 0.012154663485487386,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 9,
+          "neuron": 948,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.1639300922023385,
+          "energy_share": 0.00013228028778017206,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 10,
+          "neuron": 1664,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.6258913976131522,
+          "energy_share": 0.013022595121138743,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 11,
+          "neuron": 1665,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.2788889318844657,
+          "energy_share": 0.00038285538329074775,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 12,
+          "neuron": 1809,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.07483936235633043,
+          "energy_share": 2.7567290040755575e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 13,
+          "neuron": 1873,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.35292125709452743,
+          "energy_share": 0.000613082785883929,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 14,
+          "neuron": 1953,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.07755905561806943,
+          "energy_share": 2.9607535595624986e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 15,
+          "neuron": 1992,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.07528154141558219,
+          "energy_share": 2.7894044187790092e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 16,
+          "neuron": 2158,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.17219746060266958,
+          "energy_share": 0.00014595937162715277,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 17,
+          "neuron": 2216,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.07405838749693962,
+          "energy_share": 2.6994880759995494e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 18,
+          "neuron": 2412,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.15705328957796597,
+          "energy_share": 0.00012141463986310258,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 19,
+          "neuron": 2456,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.07414415956150491,
+          "energy_share": 2.705745315767749e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 20,
+          "neuron": 2545,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.0934775988835876,
+          "energy_share": 4.300961877193149e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 21,
+          "neuron": 2559,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.15961344761319302,
+          "energy_share": 0.0001254054041789146,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 22,
+          "neuron": 2678,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.08213951149752954,
+          "energy_share": 3.3208273119751714e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 23,
+          "neuron": 2704,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.14565766296341873,
+          "energy_share": 0.00010443397073920649,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 24,
+          "neuron": 2880,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.9189863198562171,
+          "energy_share": 0.01829183154408334,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 25,
+          "neuron": 2993,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.8490515782743981,
+          "energy_share": 0.01697395422597065,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 26,
+          "neuron": 3266,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.08918692212518985,
+          "energy_share": 3.915165342257869e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 27,
+          "neuron": 3297,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.21013479754247072,
+          "energy_share": 0.0002173579061125343,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 28,
+          "neuron": 3615,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.9680523599497246,
+          "energy_share": 0.01929600874732638,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 29,
+          "neuron": 3652,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.8215927744592306,
+          "energy_share": 0.016435991807066928,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 30,
+          "neuron": 3701,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.09940822193602684,
+          "energy_share": 4.8640549195319445e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 31,
+          "neuron": 3891,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.15269868509253395,
+          "energy_share": 0.00011477491124913937,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 32,
+          "neuron": 4017,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.27343716203152646,
+          "energy_share": 0.00036803406805752353,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 33,
+          "neuron": 4082,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.6680953037386246,
+          "energy_share": 0.002197018030180559,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 34,
+          "neuron": 4260,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.617881893383661,
+          "energy_share": 0.01288435791285517,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 35,
+          "neuron": 4349,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.6615213792051604,
+          "energy_share": 0.013593150515866582,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 36,
+          "neuron": 4600,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.9841560290968348,
+          "energy_share": 0.01954931187000968,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 37,
+          "neuron": 4672,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.6908531841898042,
+          "energy_share": 0.014088322137699706,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 38,
+          "neuron": 5453,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.08040033034549501,
+          "energy_share": 3.1816764228656996e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 39,
+          "neuron": 5568,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.7071356148443722,
+          "energy_share": 0.01435517573838433,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 40,
+          "neuron": 5653,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.0777043885825759,
+          "energy_share": 2.971861041200476e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 41,
+          "neuron": 5787,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.676196229289892,
+          "energy_share": 0.013829325667380016,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 42,
+          "neuron": 6013,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.3055928182013068,
+          "energy_share": 0.00045967928076567715,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 43,
+          "neuron": 6166,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.42845693141896524,
+          "energy_share": 0.0009035940041513593,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 44,
+          "neuron": 6204,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.16956726009060286,
+          "energy_share": 0.00014153449242541215,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 45,
+          "neuron": 6361,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.675867455420971,
+          "energy_share": 0.013840231470698627,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 46,
+          "neuron": 6519,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.664111951998001,
+          "energy_share": 0.013630090632215814,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 47,
+          "neuron": 6772,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.1302142637119414,
+          "energy_share": 8.346177658326316e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 48,
+          "neuron": 6990,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 2.206261374193298,
+          "energy_share": 0.02426549297784553,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 49,
+          "neuron": 7071,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 1.7685075927132266,
+          "energy_share": 0.015419085076730116,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        },
+        {
+          "rank": 50,
+          "neuron": 7256,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0,
+          "query_df": 7344,
+          "query_df_fraction": 1.0,
+          "mean_active_value": 0.07454996874775828,
+          "energy_share": 2.735448096415959e-05,
+          "modal_task_raw": "FiQA2018",
+          "modal_task_raw_share": 0.23927699639660582,
+          "modal_task_balanced": "ArguAna",
+          "modal_task_balanced_share": 0.125,
+          "task_entropy_raw": 0.865770029845898,
+          "task_entropy_balanced": 1.0,
+          "per_task_df_fraction": {
+            "ArguAna": 1.0,
+            "NFCorpus": 1.0,
+            "CQADupstackGamingRetrieval": 1.0,
+            "CQADupstackUnixRetrieval": 1.0,
+            "ClimateFEVERHardNegatives": 1.0,
+            "FiQA2018": 1.0,
+            "SCIDOCS": 1.0,
+            "SciFact": 1.0
+          }
+        }
+      ]
+    },
+    "2560": {
+      "total_docs": 240884,
+      "total_queries": 7344,
+      "hidden_dim": 10240,
+      "doc_dead_count": 7167,
+      "doc_dead_ratio": 0.69990234375,
+      "doc_alive_count": 3073,
+      "query_dead_count": 7257,
+      "query_dead_ratio": 0.70869140625,
+      "combined_dead_count": 7167,
+      "combined_dead_ratio": 0.69990234375,
+      "doc_ultra_rare_lt_1e4_ratio": 0.70927734375,
+      "doc_rare_lt_1e3_ratio": 0.71650390625,
+      "doc_mean_nnz": 2560.0,
+      "query_mean_nnz": 2560.0,
+      "doc_zero_vectors": 0,
+      "query_zero_vectors": 0,
+      "max_doc_df_count": 240884,
+      "max_doc_df_fraction": 1.0,
+      "top1_posting_share": 0.000390625,
+      "top10_posting_share": 0.00390625,
+      "top100_posting_share": 0.0390625,
+      "gini_all_10240": 0.7495671175448717,
+      "gini_alive": 0.16549537379091595,
+      "doc_flops_collision": 2499.6313751589696,
+      "qd_flops_collision": 2499.4680839806088,
+      "expected_postings_scanned_per_query": 602081869.941585,
+      "mean_posting_len_alive": 200671.34396355352,
+      "alive_task_purity_raw_mean": 0.2771590019207199,
+      "alive_task_purity_balanced_mean": 0.17419291305816054,
+      "alive_task_entropy_balanced_mean": 0.9535634462233645,
+      "alive_task_entropy_balanced_median": 1.0,
+      "per_task_dead": {
+        "ArguAna": {
+          "dead_count": 7291,
+          "dead_ratio": 0.71201171875,
+          "docs": 8674
+        },
+        "NFCorpus": {
+          "dead_count": 7305,
+          "dead_ratio": 0.71337890625,
+          "docs": 3633
+        },
+        "CQADupstackGamingRetrieval": {
+          "dead_count": 7237,
+          "dead_ratio": 0.70673828125,
+          "docs": 45301
+        },
+        "CQADupstackUnixRetrieval": {
+          "dead_count": 7230,
+          "dead_ratio": 0.7060546875,
+          "docs": 47382
+        },
+        "ClimateFEVERHardNegatives": {
+          "dead_count": 7233,
+          "dead_ratio": 0.70634765625,
+          "docs": 47416
+        },
+        "FiQA2018": {
+          "dead_count": 7240,
+          "dead_ratio": 0.70703125,
+          "docs": 57638
+        },
+        "SCIDOCS": {
+          "dead_count": 7244,
+          "dead_ratio": 0.707421875,
+          "docs": 25657
+        },
+        "SciFact": {
+          "dead_count": 7304,
+          "dead_ratio": 0.71328125,
+          "docs": 5183
+        }
+      },
+      "df_rank_curve": [
+        {
+          "rank": 1,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 2,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 3,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 4,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 5,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 6,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 7,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 8,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 9,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 10,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 11,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 12,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 13,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 14,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 15,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 16,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 17,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 18,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 19,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 20,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 25,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 30,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 40,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 50,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 75,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 100,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 150,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 200,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 300,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 500,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 750,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 1000,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 1500,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 2000,
+          "doc_df": 240884,
+          "doc_df_fraction": 1.0
+        },
+        {
+          "rank": 3000,
+          "doc_df": 10,
+          "doc_df_fraction": 4.151375765928829e-05
+        },
+        {
+          "rank": 5000,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 7500,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        },
+        {
+          "rank": 10240,
+          "doc_df": 0,
+          "doc_df_fraction": 0.0
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "name": "csrv2_linear_collapsed",
+    "kind": "csrv2_linear",
+    "role": "diagnostic",
+    "checkpoint": "/scratch-shared/scur0944/csrv2/sae_training/E5-linear-h100-bs512-20261112/checkpoint.pth",
+    "checkpoint_sha256": "a1299d9b0760e75d265ccf6c5e4265743918cca31d8333b58b64910d0057efe3",
+    "epoch": 128,
+    "selection": "E5 Attempt-1 collapsed head (sanity-check collapse anchor)"
+  }
+}
