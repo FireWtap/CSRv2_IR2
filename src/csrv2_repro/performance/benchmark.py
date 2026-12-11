@@ -26,6 +26,8 @@ from .measurement import save
 
 def validate_config(cfg: dict, reproduction: bool = False) -> None:
     """Reject ambiguous methods and invalid dimensions before loading data or CUDA."""
+    if "repeat_corpus_to" in cfg or "corpus_seed" in cfg:
+        raise ValueError("Repeated corpora are retired; provide an explicit real-corpus manifest")
     is_splade = cfg.get("representation") == "spladev3"
     is_linear = cfg.get("representation") == "csrv2_linear"
     if is_linear and (
@@ -34,7 +36,6 @@ def validate_config(cfg: dict, reproduction: bool = False) -> None:
         or cfg["dtype"] != "float32"
         or cfg["scope"] not in ("scoring", "search")
         or cfg["corpus_block_sizes"] != [1000000]
-        or cfg.get("repeat_corpus_to") is not None
     ):
         raise ValueError(
             "CSRv2-linear Pareto requires original FP32 Qwen vectors and one 1M SpMM block"
@@ -43,7 +44,6 @@ def validate_config(cfg: dict, reproduction: bool = False) -> None:
         cfg["methods"] not in (["native_spmm"], ["gpusparse"])
         or cfg["dtype"] != "float32"
         or cfg["embedding_dim"] != 30522
-        or cfg.get("repeat_corpus_to") is not None
     ):
         raise ValueError("SPLADEv3 uses FP32 native_spmm or gpusparse with its original vocabulary")
     if "gpusparse" in cfg["methods"] and (
@@ -58,7 +58,6 @@ def validate_config(cfg: dict, reproduction: bool = False) -> None:
     if "qrels" in cfg and (
         cfg["scope"] != "scoring"
         or cfg["corpus_block_sizes"] != [1000000]
-        or cfg.get("repeat_corpus_to") is not None
         or cfg["top_n"] != 10
         or type(cfg.get("quality_batch_size")) is not int
         or cfg["quality_batch_size"] <= 0
@@ -281,7 +280,6 @@ def worker(cfg: dict, case: dict, path: Path, preflight: bool, reproduction: boo
         if owns_quality:
             quality.load_labels(cfg, rows)
             result["quality_fixtures"] = quality.fixtures(device)
-        indices = data.corpus_indices(cfg, rows)
         is_linear = cfg.get("representation") == "csrv2_linear"
         name = "dense" if is_linear or method in ("mrl", "qwen_dense") else "csrv2"
         sae = None
@@ -319,7 +317,6 @@ def worker(cfg: dict, case: dict, path: Path, preflight: bool, reproduction: boo
                 sae,
                 case["block_size"],
                 device,
-                indices,
                 cfg["prepare_batch_size"],
             )
         if k is not None and (k > cfg["embedding_dim"] if sae is None else k > sae.hidden_dim):
@@ -366,9 +363,6 @@ def worker(cfg: dict, case: dict, path: Path, preflight: bool, reproduction: boo
             features=queries.shape[1],
             input_files=paths,
             manifest_sha256=data.digest(data.path_value(cfg["manifest"])),
-            corpus_indices_sha256=hashlib.sha256(indices.astype("<i8")).hexdigest()
-            if indices is not None
-            else None,
             corpus_bytes=sum(scoring.storage_bytes(x) for x in blocks),
             query_bytes=scoring.storage_bytes(queries),
             cuda=torch.version.cuda,

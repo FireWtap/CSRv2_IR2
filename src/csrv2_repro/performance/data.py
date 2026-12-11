@@ -227,7 +227,6 @@ def representation(
     sae: SparseAutoEncoder | None,
     block_size: int,
     device: torch.device,
-    corpus_indices: np.ndarray | None = None,
     sae_prepare_block_size: int | None = None,
 ) -> tuple[torch.Tensor, list[torch.Tensor]]:
     """Return dense queries [Q, F] and device-resident corpus blocks [C, F]."""
@@ -242,7 +241,7 @@ def representation(
     if sae is None and k is not None:
         corpus = corpus[:, :k]
     blocks = []
-    count = len(corpus) if corpus_indices is None else len(corpus_indices)
+    count = len(corpus)
     prepare_size = block_size
     if sae is not None and sae_prepare_block_size is not None:
         prepare_size = min(sae_prepare_block_size, block_size)
@@ -251,8 +250,7 @@ def representation(
         chunks = []
         for offset in range(start, stop, prepare_size):
             selection = slice(offset, min(offset + prepare_size, stop))
-            rows = selection if corpus_indices is None else corpus_indices[selection]
-            chunk = prepare_vectors(corpus[rows], device, k, sae)
+            chunk = prepare_vectors(corpus[selection], device, k, sae)
             # Keep only compressed chunks resident while assembling a larger search block.
             chunks.append(chunk.to_sparse_csr() if sae is not None else chunk)
         del chunk
@@ -304,18 +302,6 @@ def prompts_for(cfg: dict, rows: list[TextRow]) -> dict[str, str]:
     return {task: prompt_for(cfg, task, "query") or "" for task in {r["task"] for r in rows}}
 
 
-def corpus_indices(cfg: dict, rows: list[TextRow]) -> np.ndarray | None:
-    """Preserve the original balanced-repeat/shuffle policy; never repeat queries."""
-    count = sum(row["role"] == "document" for row in rows)
-    target = cfg.get("repeat_corpus_to")
-    if target is None:
-        return None
-    if type(target) is not int or target < count:
-        raise ValueError("repeat_corpus_to must be an integer at least as large as the corpus")
-    rng = np.random.default_rng(cfg["corpus_seed"])
-    indices = np.resize(rng.permutation(count), target)
-    rng.shuffle(indices)
-    return indices
 
 
 def artifact_settings(cfg: dict, rows: list[TextRow]) -> dict:

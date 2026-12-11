@@ -76,14 +76,6 @@ def test_csr_assembly_and_variable_length_reference():
     assert check["max_absolute_error"] == 0
 
 
-def test_repeat_policy_matches_historical_order():
-    """The refactor must reproduce the same resize/permutation/shuffle row order."""
-    rows = [dict(role="document", text=str(i)) for i in range(7)]
-    cfg = dict(repeat_corpus_to=31, corpus_seed=42)
-    rng = np.random.default_rng(42)
-    expected = np.resize(rng.permutation(7), 31)
-    rng.shuffle(expected)
-    np.testing.assert_array_equal(data.corpus_indices(cfg, rows), expected)
 
 
 def test_grid_has_no_duplicate_dense_baselines():
@@ -193,8 +185,8 @@ def test_active_configs_validate():
     import tomllib
 
     root = Path(__file__).resolve().parents[1]
-    for name in ("reproduce", "benchmark"):
-        cfg = tomllib.loads((root / f"configs/E7_{name}.toml").read_text())
+    for name in ("reproduce", "native_scoring"):
+        cfg = tomllib.loads((root / f"configs/E7_paper_{name}.toml").read_text())
         benchmark.validate_config(cfg, name == "reproduce")
 
 

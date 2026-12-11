@@ -939,3 +939,20 @@ slurm; submission local/home/shared. Corpus-construction reproduction uses the
 released Qwen-based models, not the paper4096-wide model. No encoding/training,
 quality, top10 sweep, MS MARCO rerun or notebook work. Dependencies ensure jobs
 cannot start on incomplete embeddings; failed join blocks both automatically.
+
+## D-070 (2026-12-11, niccolo/codex) Remove obsolete performance paths
+
+User approves cleanup plan: retain only MS MARCO and original-corpus report
+notebooks; remove repeated-corpus runner/configs/builder, discarded custom
+scorers and one-off diagnostic runners. Keep native scorers, original kernel,
+gpu_blocked, GPUSparse, FlashRetrieve, Seismic, linear/SPLADE, shared posting/
+query helpers and correctness/resume checks. Preserve original source bytes,
+all saved artifacts/results/frozen runtimes and E0-E6/E9 teammate workflows.
+Keep historical references in ledger/history and Git checkpoint632b7bf rather
+than an archive code tree. Group active configs by paper/msmarco/extensions,
+retain successful run names and exact scientific settings when moving them;
+remove superseded recovery configs/wrappers and update live docs/tests/job
+references. No timing/kernel arithmetic changes, GPU jobs, encoding or remote
+checkout mutation. Validate CPU suite, config graphs/CLI and both notebooks
+against saved measurements. Three local commits cover duplication/notebooks,
+backend diagnostics and configuration/documentation cleanup.
