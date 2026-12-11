@@ -7,7 +7,6 @@ operator and retains GPU buffers. No native case can inherit that override.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import logging
 import os
@@ -115,8 +114,6 @@ def validate_config(cfg: dict, reproduction: bool = False) -> None:
         raise ValueError("selection_methods must be distinct and nonempty")
     if "csrv2_kernel" in cfg["methods"] and cfg["query_batch_size"] != 512:
         raise ValueError("The author kernel requires batches of 512 queries")
-    if "gpu_gather_vector" in cfg["methods"] and cfg["query_batch_size"] != 512:
-        raise ValueError("Vectorized gather requires batches of 512 queries")
     if "csrv2_kernel" in cfg["methods"] and any(k not in (2, 4, 8, 16, 32, 64) for k in cfg["ks"]):
         raise ValueError("The supplied kernel supports k=2,4,8,16,32,64")
     if reproduction and (
@@ -262,19 +259,6 @@ def worker(cfg: dict, case: dict, path: Path, preflight: bool, reproduction: boo
                 result["fixtures"] = blocked.fixtures(device)
             measurement.sync(device)
             result["fixtures_stream"] = "non_default"
-        if method in ("gpu_gather", "gpu_gather_vector"):
-            from .gpu_inverted.gather_comparison import fixtures
-
-            if method == "gpu_gather_vector":
-                from .gpu_inverted import gather_vector
-
-                # Exercise the extension's current-stream launch, not just stream zero.
-                with torch.cuda.stream(torch.cuda.Stream(device=device)):
-                    result["fixtures"] = fixtures(device, gather_vector.score, batch_size=512)
-                measurement.sync(device)
-                result["fixtures_stream"] = "non_default"
-            else:
-                result["fixtures"] = fixtures(device)
         rows = data.load_rows(cfg)
         owns_quality = "qrels" in cfg and method in ("qwen_dense", "mrl", "native_spmm")
         if owns_quality:
@@ -328,9 +312,7 @@ def worker(cfg: dict, case: dict, path: Path, preflight: bool, reproduction: boo
         blocks = scoring.prepare_blocks(documents, method)
         measurement.sync(device)
         result["document_prepare_seconds"] = time.perf_counter() - prepare_start
-        if method in ("gpu_inverted", "gpu_gather", "gpu_gather_vector", "gpu_blocked"):
-            import importlib.metadata
-
+        if method == "gpu_blocked":
             source = Path(__file__).parent / "gpu_inverted"
             result["indexed_backend"] = dict(
                 preparation="Documents only; query matching is online",
@@ -339,19 +321,10 @@ def worker(cfg: dict, case: dict, path: Path, preflight: bool, reproduction: boo
                     for p in source.iterdir()
                     if p.suffix in (".py", ".json", ".cu")
                 },
-                triton=importlib.metadata.version("triton"),
-                score_scope=(
-                    "Output allocation and document-owned register accumulation/stores"
-                    if method in ("gpu_gather", "gpu_gather_vector")
-                    else "Output allocation/zeroing plus exact posting accumulation"
-                ),
+                tile_documents=blocked.TILE,
+                gpu_tiles=sum(x.ranges.shape[1] - 1 for x in blocks),
+                score_scope="Output allocation, shared zeroing/atomic accumulation and one dense write",
             )
-            if method == "gpu_blocked":
-                result["indexed_backend"].update(
-                    tile_documents=blocked.TILE,
-                    gpu_tiles=sum(x.ranges.shape[1] - 1 for x in blocks),
-                    score_scope="Output allocation, shared zeroing/atomic accumulation and one dense write",
-                )
         first = query_batch(queries, 0, cfg["query_batch_size"])
         if backend and any(not bool((x.crow_indices().diff() == k).all()) for x in blocks):
             raise ValueError("The author kernel requires exactly k nonzeros in every document")
@@ -417,7 +390,7 @@ def worker(cfg: dict, case: dict, path: Path, preflight: bool, reproduction: boo
         result["score_check"] = checks.check_scores(
             raw if scoring.document_major(method) else raw.transpose(0, 1), documents[0], first
         )
-        if is_linear or method in ("gpu_gather", "gpu_gather_vector", "gpu_blocked", "gpusparse"):
+        if is_linear or method in ("gpu_blocked", "gpusparse"):
             # Validate four full-corpus rankings without selecting along strided score columns.
             scores = raw[:, :4].T.contiguous() if scoring.document_major(method) else raw[:4]
             actual = selection.select(scores, cfg["top_n"], "dense_topk")

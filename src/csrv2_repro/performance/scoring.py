@@ -14,7 +14,7 @@ from pathlib import Path
 import torch
 
 from . import gpu_inverted, gpusparse
-from .gpu_inverted import blocked, gather, gather_vector
+from .gpu_inverted import blocked
 from .gpu_inverted.index import Queries
 
 METHODS = (
@@ -23,9 +23,6 @@ METHODS = (
     "native_spmm",
     "native_spgemm",
     "csrv2_kernel",
-    "gpu_inverted",
-    "gpu_gather",
-    "gpu_gather_vector",
     "gpu_blocked",
     "gpusparse",
 )
@@ -64,12 +61,8 @@ def prepare_blocks(blocks: list[torch.Tensor], method: str) -> list:
     """Prepare corpus layouts outside query timers; retain logical [C,F] or [F,C]."""
     if method == "gpusparse":
         return [gpusparse.prepare_documents(block) for block in blocks]
-    if method == "gpu_inverted":
-        return [gpu_inverted.build_index(block) for block in blocks]
     if method == "gpu_blocked":
         return [blocked.prepare_documents(block) for block in blocks]
-    if method in ("gpu_gather", "gpu_gather_vector"):
-        return [gather.prepare_documents(block.cpu(), block.device) for block in blocks]
     if method == "native_spgemm":
         return [csr32(block.transpose(0, 1)) for block in blocks]  # [H,C]
     if method in ("csrv2_kernel", "native_spmm"):
@@ -79,26 +72,22 @@ def prepare_blocks(blocks: list[torch.Tensor], method: str) -> list:
 
 def prepare_query(batch: torch.Tensor, method: str) -> torch.Tensor | Queries:
     """Prepare the query operand [B,F] or [F,B]; charged to complete search."""
-    if method in ("gpu_inverted", "gpu_blocked", "gpusparse"):
+    if method in ("gpu_blocked", "gpusparse"):
         return gpu_inverted.prepare_queries(batch)
     if method == "native_spgemm":
         return csr32(batch)
     if method == "csrv2_kernel":
         return csr32(batch.T)
-    if method in ("native_spmm", "gpu_gather", "gpu_gather_vector"):
+    if method in ("native_spmm",):
         return batch.T.contiguous()  # [H,B], the verified fast SpMM layout.
     return batch
 
 
 def score(block, query, method: str, markers=None, block_index: int = 0) -> torch.Tensor:
     """Produce native-layout dot products, including allocation but no output conversion."""
-    if method == "gpu_gather":
-        return gather.score(block, query)
-    if method == "gpu_gather_vector":
-        return gather_vector.score(block, query)
     if method == "gpu_blocked":
         return blocked.score(block, query)
-    if method in ("gpu_inverted", "gpusparse"):
+    if method == "gpusparse":
         phase = None
         if markers is not None:
 
@@ -106,8 +95,7 @@ def score(block, query, method: str, markers=None, block_index: int = 0) -> torc
                 """Nest index phases inside the complete backend event interval."""
                 return markers.call(f"{name}:{block_index}", fn, *args)
 
-        backend = gpusparse if method == "gpusparse" else gpu_inverted
-        return backend.score(block, query, phase)
+        return gpusparse.score(block, query, phase)
     if method in ("qwen_dense", "mrl"):
         return query @ block.T
     if method == "native_spgemm":
@@ -119,15 +107,13 @@ def score(block, query, method: str, markers=None, block_index: int = 0) -> torc
 
 def document_major(method: str) -> bool:
     """Identify native outputs with document rows [C,B], avoiding forced transposes."""
-    return method in ("native_spmm", "csrv2_kernel", "gpu_gather", "gpu_gather_vector")
+    return method in ("native_spmm", "csrv2_kernel")
 
 
 def storage_bytes(tensor) -> int:
     """Count logical payload bytes, separately from allocator peak/workspace memory."""
-    if isinstance(tensor, (gpu_inverted.Index, blocked.BlockedIndex, gpusparse.Index)):
+    if isinstance(tensor, (blocked.BlockedIndex, gpusparse.Index)):
         return tensor.storage_bytes()
-    if isinstance(tensor, gather.Documents):
-        return sum(x.numel() * x.element_size() for x in (tensor.ids, tensor.weights))
     parts = (
         (tensor,)
         if tensor.layout == torch.strided

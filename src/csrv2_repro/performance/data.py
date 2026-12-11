@@ -302,8 +302,6 @@ def prompts_for(cfg: dict, rows: list[TextRow]) -> dict[str, str]:
     return {task: prompt_for(cfg, task, "query") or "" for task in {r["task"] for r in rows}}
 
 
-
-
 def artifact_settings(cfg: dict, rows: list[TextRow]) -> dict:
     """Identify encoded values by input content and model protocol, excluding run names."""
     models = cfg.get("encoding_models", list(MODELS))
