@@ -251,12 +251,12 @@ def test_config_rejects_scoring_or_external_blocks():
     """A complete retrieval backend cannot masquerade as the paper's scoring-only protocol."""
     from csrv2_repro.common import load_config, REPO_ROOT
 
-    cfg = load_config(REPO_ROOT / "configs/E10_flashretrieve_check.toml")
+    cfg = load_config(REPO_ROOT / "configs/performance/extensions/flashretrieve_check.toml")
     validate_config(cfg)
     for key, value in (("scope", "scoring"), ("documents", 16384), ("ks", [2, 2]), ("ks", [257])):
         with pytest.raises(ValueError):
             validate_config({**cfg, key: value})
-    full = load_config(REPO_ROOT / "configs/E10_flashretrieve_sweep.toml")
+    full = load_config(REPO_ROOT / "configs/performance/extensions/flashretrieve_sweep.toml")
     validate_config(full)
     assert full["ks"] == [2, 4, 8, 16, 32, 64]
     assert (full["search_warmup"], full["search_rounds"], full["query_batch_size"]) == (
@@ -277,7 +277,7 @@ def test_complete_worker_receipts_and_rankings_cpu_standin(tmp_path, monkeypatch
     from csrv2_repro.common import REPO_ROOT, load_config
     from csrv2_repro.performance.flash_retrieve import __main__ as runner
 
-    cfg = load_config(REPO_ROOT / "configs/E10_flashretrieve_check.toml")
+    cfg = load_config(REPO_ROOT / "configs/performance/extensions/flashretrieve_check.toml")
     cfg["index_root"] = str(tmp_path / "indexes")
     queries = sparse.csr_matrix(np.ones((6980, 1), dtype=np.float32))
     documents = sparse.csr_matrix(np.ones((1000000, 1), dtype=np.float32))

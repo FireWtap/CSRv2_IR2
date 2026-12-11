@@ -60,7 +60,7 @@ Small independent checks are in `results/E10/msmarco_1m_preparation/`:
 
 ## Encoding handoff
 
-`configs/E7_encoding.toml` pins both expected counts and the manifest SHA256.
+`configs/performance/msmarco/encoding.toml` pins both expected counts and the manifest SHA256.
 The shared destination is
 `/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/`.
 The separate encoded artifact will use sibling `msmarco_1m_fp32/`.
@@ -79,8 +79,8 @@ reports currently remain local. No cluster job was submitted.
 ## Missing complete-search Pareto points (D-066)
 
 Reuse the existing quality scores and completed one-1M-block search sweeps.
-Only two new configs are needed: `E7_msmarco_1m_linear_search.toml` (six caps)
-and `E7_msmarco_1m_spladev3_full_search.toml` (one unpruned case, `ks=[]` and
+Only two new configs are needed: `configs/performance/msmarco/linear_search.toml` (six caps)
+and `configs/performance/msmarco/spladev3_full_search.toml` (one unpruned case, `ks=[]` and
 `include_unpruned=true`). Both use the existing benchmark runner, native SpMM
 and `contiguous_topk`, FP32/A10040GB/B512/100 warmups/2,000 measurements.
 Total timing includes query preparation, scoring, layout copy, top10 and merge;

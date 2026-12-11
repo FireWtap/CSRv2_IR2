@@ -28,3 +28,15 @@ measurements of the same kernel. Details remain in the checkpoint's e7.md,
 e7_audit.md, e7_latency_sweep.md and append-only ledger.
 
 Current commands and measurement definitions: [E7 guide](e7.md).
+
+## Cleanup checkpoint (D-070)
+
+Git checkpoint `632b7bf` contains the complete code and notebooks before cleanup:
+repeated cached corpora, atomic/balanced/gather/vector diagnostics, old SciFact
+smokes and paired LoRA timing experiments. Use `git show 632b7bf:<path>` to inspect
+those historical implementations. Current executable workflows use explicit
+real-corpus manifests; only MS MARCO and original-corpus report notebooks remain.
+Saved results, scratch artifacts and frozen submission runtimes were not removed.
+Earlier experiments with different timer scopes/layouts are historical evidence,
+not interchangeable measurements of the current setup. The LoRA merge check
+now lives in the production encoder and its tests; save/resume checks remain.

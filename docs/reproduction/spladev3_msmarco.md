@@ -56,7 +56,7 @@ case. No normalization or repeated encoding. Query vectors remain logically
 mkdir -p outputs/slurm
 sbatch --job-name=E7_spladev3_scoring --time=01:00:00 \
   jobs/snellius/E7_performance.job benchmark \
-  configs/E7_msmarco_1m_spladev3_scoring.toml
+  configs/performance/msmarco/spladev3_scoring.toml
 ```
 
 Match the previous Pareto protocol: A100 40GB, FP32/highest, one 1M block,

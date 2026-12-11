@@ -85,7 +85,9 @@ def test_safe_head_roundtrip_biases_canaries_and_cache_coordinates(tmp_path):
 
 def test_linear_pareto_grid_and_distinct_quality_names():
     """Exactly six cases use the dense-base artifact and cannot overwrite released CSR results."""
-    cfg = data.load_config(Path(__file__).parents[1] / "configs/E7_msmarco_1m_linear_scoring.toml")
+    cfg = data.load_config(
+        Path(__file__).parents[1] / "configs/performance/msmarco/linear_scoring.toml"
+    )
     benchmark.validate_config(cfg)
     grid = benchmark.cases(cfg)
     assert len(grid) == 6 and {c["method"] for c in grid} == {"native_spmm"}
@@ -98,7 +100,7 @@ def test_linear_pareto_grid_and_distinct_quality_names():
 
 def test_controller_uses_inline_checks_without_repreparing_the_grid(tmp_path):
     """Use each existing worker once for timing and quality, without separate parent preflights."""
-    config = Path(__file__).parents[1] / "configs/E7_msmarco_1m_linear_scoring.toml"
+    config = Path(__file__).parents[1] / "configs/performance/msmarco/linear_scoring.toml"
     calls = []
 
     def fake_worker(cfg, case, path, preflight, reproduction):
@@ -122,7 +124,9 @@ def test_controller_uses_inline_checks_without_repreparing_the_grid(tmp_path):
 def test_real_worker_uses_dense_base_and_keeps_quality_outside_scoring(tmp_path, scope):
     """Exercise actual linear scoring/search workers; only scoring owns canonical quality."""
     head = fixture_config(tmp_path, input_dim=2560, hidden_dim=16)
-    cfg = data.load_config(Path(__file__).parents[1] / "configs/E7_msmarco_1m_linear_scoring.toml")
+    cfg = data.load_config(
+        Path(__file__).parents[1] / "configs/performance/msmarco/linear_scoring.toml"
+    )
     rows = [
         dict(id=f"{role}{i}", text=f"text{i}", task="fixture", role=role)
         for role, count in (("query", 4), ("document", 7))
@@ -186,7 +190,9 @@ def test_real_worker_uses_dense_base_and_keeps_quality_outside_scoring(tmp_path,
 
 def test_linear_search_config_uses_existing_selector_and_no_quality_rerun():
     """The missing six cases use the same path as released CSRv2 full search."""
-    cfg = data.load_config(Path(__file__).parents[1] / "configs/E7_msmarco_1m_linear_search.toml")
+    cfg = data.load_config(
+        Path(__file__).parents[1] / "configs/performance/msmarco/linear_search.toml"
+    )
     benchmark.validate_config(cfg)
     assert cfg["scope"] == "search" and "qrels" not in cfg
     grid = benchmark.cases(cfg)

@@ -61,7 +61,9 @@ def test_sweep_case_count():
     import tomllib
 
     cfg = tomllib.loads(
-        (Path(__file__).resolve().parents[1] / "configs/E7_msmarco_1m_scoring.toml").read_text()
+        (
+            Path(__file__).resolve().parents[1] / "configs/performance/msmarco/scoring.toml"
+        ).read_text()
     )
     benchmark.validate_config(cfg)
     assert len(benchmark.cases(cfg)) == 25

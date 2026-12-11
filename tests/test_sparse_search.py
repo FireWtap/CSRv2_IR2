@@ -42,7 +42,7 @@ def test_sparse_search_configs_are_separate_and_do_not_repeat_baselines():
         ("csrv2_spgemm", "native_spgemm", "padded_row"),
         ("spladev3", "native_spmm", "contiguous_topk"),
     ):
-        cfg = data.load_config(root / f"configs/E7_msmarco_1m_{name}_search.toml")
+        cfg = data.load_config(root / f"configs/performance/msmarco/{name}_search.toml")
         benchmark.validate_config(cfg)
         grid = benchmark.cases(cfg)
         assert len(grid) == 24 and {c["method"] for c in grid} == {method}

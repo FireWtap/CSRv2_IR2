@@ -12,4 +12,4 @@ cd "$SLURM_SUBMIT_DIR"
 source jobs/snellius/env.sh
 export E10_ROOT="${E10_ROOT:-/scratch-shared/scur0933/csrv2/predictions/E10/artifacts}"
 uv run --frozen python -m csrv2_repro.e10_seismic export \
-    --config "${1:-configs/E10_scifact_seismic.toml}" --device cuda
+    --config "${1:-configs/performance/extensions/scifact_seismic.toml}" --device cuda

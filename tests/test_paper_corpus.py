@@ -125,7 +125,7 @@ def test_paper_configs_match_inputs_and_available_prompt_names():
 
     root = Path(__file__).parents[1]
     configs = {
-        name: tomllib.loads((root / f"configs/E7_paper_{name}.toml").read_text())
+        name: tomllib.loads((root / f"configs/performance/paper/{name}.toml").read_text())
         for name in ("encoding", "reproduce", "native_scoring")
     }
     assert configs["encoding"]["merge_lora"]

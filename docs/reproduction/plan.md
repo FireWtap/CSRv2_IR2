@@ -3,6 +3,8 @@
 Backbone: `Qwen/Qwen3-Embedding-4B` everywhere. Tasks: the 8 retrieval tasks in `targets.md`.
 k grid: {2, 4, 16, 64, 2560} (Table 3); ablation adds {8, 32}. Each experiment id is used in
 `ledger/`, `configs/<ID>_*.toml`, `jobs/snellius/<ID>_*.job` and `results/<ID>/`.
+Performance configs are grouped under `configs/performance/{paper,msmarco,extensions}/`;
+see [current commands](e7.md).
 
 | ID  | What                                                                 | Paper ref        | Depends on | Status  |
 |-----|----------------------------------------------------------------------|------------------|------------|---------|

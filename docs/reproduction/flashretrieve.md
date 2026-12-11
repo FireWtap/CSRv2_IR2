@@ -30,7 +30,7 @@ No MRL/Qwen, encoding, training, relevance evaluation or notebook rerun.
 ```bash
 UV_PROJECT_ENVIRONMENT=outputs/experiments/flashretrieve/.venv \
   uv run --frozen --no-sync python -m csrv2_repro.performance.flash_retrieve \
-  --config configs/E10_flashretrieve_check.toml
+  --config configs/performance/extensions/flashretrieve_check.toml
 
 mkdir -p outputs/slurm
 sbatch jobs/snellius/E10_flashretrieve.job
@@ -154,7 +154,7 @@ must be evaluated for the stored representation. No new GPU job submitted.
 ## Current full sweep (D-067): GPU-result boundary
 
 The full sweep supersedes the pilot timing boundary. Config:
-`configs/E10_flashretrieve_sweep.toml`, k2/4/8/16/32/64,100warmups/2000rounds,
+`configs/performance/extensions/flashretrieve_sweep.toml`, k2/4/8/16/32/64,100warmups/2000rounds,
 512queries, one real1M-document GPU index per k, unchanged nativebm andFP16
 stored documents. Use the same frozen inputs/checkpoint/SAE/L2 and query order.
 Do not compare the old pilot `mean_ms_batch` to this run without its protocol tag.
@@ -211,7 +211,7 @@ MRL/native sweeps, embeddings and notebooks remain separate.
 ```bash
 mkdir -p outputs/slurm
 sbatch --job-name=E10_flashretrieve_sweep --time=02:00:00 \
-  jobs/snellius/E10_flashretrieve.job configs/E10_flashretrieve_sweep.toml
+  jobs/snellius/E10_flashretrieve.job configs/performance/extensions/flashretrieve_sweep.toml
 ```
 
 Submitted **30402454** after18local and18Linux CPU tests (oneCUDA-dependent

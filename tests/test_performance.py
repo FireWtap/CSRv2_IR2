@@ -76,8 +76,6 @@ def test_csr_assembly_and_variable_length_reference():
     assert check["max_absolute_error"] == 0
 
 
-
-
 def test_grid_has_no_duplicate_dense_baselines():
     """Dense does not repeat per k; scoring-only does not repeat per selector."""
     cfg = dict(
@@ -186,7 +184,7 @@ def test_active_configs_validate():
 
     root = Path(__file__).resolve().parents[1]
     for name in ("reproduce", "native_scoring"):
-        cfg = tomllib.loads((root / f"configs/E7_paper_{name}.toml").read_text())
+        cfg = tomllib.loads((root / f"configs/performance/paper/{name}.toml").read_text())
         benchmark.validate_config(cfg, name == "reproduce")
 
 
@@ -322,3 +320,18 @@ def test_cli_preflight_uses_separate_directory(tmp_path):
         benchmark.cli()
     assert run.call_args.args[2] == tmp_path / "E7/fixture_preflight"
     assert run.call_args.args[3] is True
+
+
+def test_active_config_tree_and_retired_repetition():
+    """Every supported grid validates, and old repetition configs cannot silently change meaning."""
+    root = Path(__file__).parents[1] / "configs/performance"
+    for path in root.rglob("*.toml"):
+        cfg = data.load_config(path)
+        if "methods" not in cfg:
+            continue
+        benchmark.validate_config(cfg, path == root / "paper/reproduce.toml")
+        assert benchmark.cases(cfg)
+        assert not {"gpu_gather", "gpu_gather_vector", "gpu_inverted"}.intersection(cfg["methods"])
+    cfg = data.load_config(root / "paper/reproduce.toml")
+    with pytest.raises(ValueError, match="retired"):
+        benchmark.validate_config({**cfg, "repeat_corpus_to": 1_000_000})

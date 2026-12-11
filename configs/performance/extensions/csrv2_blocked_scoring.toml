@@ -1,16 +1,16 @@
-# D-051: short shared-memory posting diagnostic; k62 is explicitly requested.
-run_name = "msmarco_1m_blocked_pilot"
+# D-070: scoring-only retained custom kernel on real MS MARCO 1M.
+run_name = "msmarco_1m_blocked_scoring"
 manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
 manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
 artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
 embedding_source = "encoded"
 methods = ["gpu_blocked"]
-ks = [2, 62]
+ks = [2, 4, 8, 16, 32, 64]
 corpus_block_sizes = [1000000]
 scope = "scoring"
 query_batch_size = 512
 search_warmup = 100
-search_rounds = 20
+search_rounds = 2000
 prepare_batch_size = 16384
 top_n = 10
 preflight_batches = 3
@@ -18,8 +18,8 @@ marker_pairs = 10
 marker_overhead_limit = 0.02
 profile_rounds = 20
 always_mark = true
-allow_case_failures = false
-max_seconds = 700
+allow_case_failures = true
+max_seconds = 10500
 require_a100_40gb = true
 selection_methods = ["dense_topk"]
 embedding_dim = 2560

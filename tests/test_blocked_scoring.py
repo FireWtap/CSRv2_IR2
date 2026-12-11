@@ -54,16 +54,18 @@ def test_shared_runner_keeps_packing_and_top10_out_of_scoring():
         blocked.score(index, prepare_queries(q))
 
 
-def test_pilot_contains_only_requested_widths_and_no_baselines():
-    """k62 is deliberate; no silent substitution with k64 or baseline recomputation."""
-    cfg = data.load_config(Path(__file__).parents[1] / "configs/E10_blocked_scoring.toml")
+def test_custom_sweep_contains_only_retained_scorer():
+    """The retained custom scorer has one explicit full sweep, without extra baselines."""
+    cfg = data.load_config(
+        Path(__file__).parents[1] / "configs/performance/extensions/csrv2_blocked_scoring.toml"
+    )
     validate_config(cfg)
     grid = cases(cfg)
     assert cfg["methods"] == ["gpu_blocked"]
-    assert cfg["ks"] == [2, 62]
-    assert cfg["search_warmup"] == 100 and cfg["search_rounds"] == 20
+    assert cfg["ks"] == [2, 4, 8, 16, 32, 64]
+    assert cfg["search_warmup"] == 100 and cfg["search_rounds"] == 2000
     assert cfg["scope"] == "scoring" and cfg["query_batch_size"] == 512
-    assert len(grid) == 2 and {c["block_size"] for c in grid} == {1_000_000}
+    assert len(grid) == 6 and {c["block_size"] for c in grid} == {1_000_000}
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="requires CUDA")

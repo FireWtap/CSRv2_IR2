@@ -62,7 +62,7 @@ def test_ordered_shards_verify_ids_and_checksum(tmp_path):
 def test_splade_config_grid_and_legacy_names():
     """The new seven cases cannot collide with original CSRv2 rankings or alter its grid."""
     root = Path(__file__).parents[1]
-    cfg = data.load_config(root / "configs/E7_msmarco_1m_spladev3_scoring.toml")
+    cfg = data.load_config(root / "configs/performance/msmarco/spladev3_scoring.toml")
     benchmark.validate_config(cfg)
     grid = benchmark.cases(cfg)
     assert [c["k"] for c in grid] == [2, 4, 8, 16, 32, 64, None]
@@ -77,7 +77,7 @@ def test_splade_config_grid_and_legacy_names():
 def test_full_only_search_does_not_repeat_existing_caps():
     """An empty k list is valid only when explicitly requesting unpruned SPLADE."""
     root = Path(__file__).parents[1]
-    cfg = data.load_config(root / "configs/E7_msmarco_1m_spladev3_full_search.toml")
+    cfg = data.load_config(root / "configs/performance/msmarco/spladev3_full_search.toml")
     benchmark.validate_config(cfg)
     assert "qrels" not in cfg and cfg["scope"] == "search"
     assert benchmark.cases(cfg) == [
@@ -136,7 +136,7 @@ def test_complete_artifact_uses_raw_dot_without_encoder(tmp_path):
     torch.testing.assert_close(unpruned_docs[0].to_dense(), docs[0].to_dense())
     # Exercise the actual unpruned full-search worker, not just its grid/reader.
     run_cfg = data.load_config(
-        Path(__file__).parents[1] / "configs/E7_msmarco_1m_spladev3_full_search.toml"
+        Path(__file__).parents[1] / "configs/performance/msmarco/spladev3_full_search.toml"
     )
     run_cfg.update(
         cfg,

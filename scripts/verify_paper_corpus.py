@@ -245,7 +245,7 @@ def audit(root: Path) -> dict:
     manifest_hash = digest(root / "inputs/manifest.jsonl")
     require(manifest_hash == receipt["manifest_sha256"], "Manifest identity mismatch")
     for name in ("encoding", "reproduce", "native_scoring"):
-        cfg = tomllib.loads((REPO / f"configs/E7_paper_{name}.toml").read_text())
+        cfg = tomllib.loads((REPO / f"configs/performance/paper/{name}.toml").read_text())
         require(cfg["manifest_sha256"] == manifest_hash, f"Config input mismatch: {name}")
         require(
             cfg["expected_documents"] == receipt["documents"]

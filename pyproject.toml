@@ -57,3 +57,7 @@ extend-exclude = [
     "src/csrv2_repro/performance/csrv2_sparse_mm",
     "src/csrv2_repro/performance/csrv2_corpus",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["outputs", "third_party"]

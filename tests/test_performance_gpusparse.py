@@ -242,7 +242,9 @@ def test_config_grids_reuse_real_artifacts_and_never_repeat_other_models():
     counts = []
     for model in ("csrv2", "spladev3"):
         for scope in ("scoring", "search", "check"):
-            cfg = data.load_config(root / f"configs/E7_msmarco_1m_{model}_gpusparse_{scope}.toml")
+            cfg = data.load_config(
+                root / f"configs/performance/extensions/{model}_gpusparse_{scope}.toml"
+            )
             benchmark.validate_config(cfg)
             grid = benchmark.cases(cfg)
             expected = [2, 64] if scope == "check" else [2, 4, 8, 16, 32, 64]

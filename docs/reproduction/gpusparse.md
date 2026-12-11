@@ -64,9 +64,9 @@ and calibration; they do not execute the 2,000-round timing loop:
 
 ```bash
 uv run --frozen python -m csrv2_repro.performance.benchmark \
-  --config configs/E7_msmarco_1m_csrv2_gpusparse_check.toml --preflight-only
+  --config configs/performance/extensions/csrv2_gpusparse_check.toml --preflight-only
 uv run --frozen python -m csrv2_repro.performance.benchmark \
-  --config configs/E7_msmarco_1m_spladev3_gpusparse_check.toml --preflight-only
+  --config configs/performance/extensions/spladev3_gpusparse_check.toml --preflight-only
 ```
 
 Run only in a GPU allocation. The existing `jobs/snellius/E7_performance.job`
@@ -126,14 +126,14 @@ measurements. The kernel/default tile size is identical across all 24 cases.
 
 | Model | Scoring-only config | Complete-search config |
 |---|---|---|
-| CSRv2 | `E7_msmarco_1m_csrv2_gpusparse_scoring.toml` | `E7_msmarco_1m_csrv2_gpusparse_search.toml` |
-| SPLADEv3 | `E7_msmarco_1m_spladev3_gpusparse_scoring.toml` | `E7_msmarco_1m_spladev3_gpusparse_search.toml` |
+| CSRv2 | `configs/performance/extensions/csrv2_gpusparse_scoring.toml` | `configs/performance/extensions/csrv2_gpusparse_search.toml` |
+| SPLADEv3 | `configs/performance/extensions/spladev3_gpusparse_scoring.toml` | `configs/performance/extensions/spladev3_gpusparse_search.toml` |
 
 Equivalent runner command for one group:
 
 ```bash
 uv run --frozen python -m csrv2_repro.performance.benchmark \
-  --config configs/E7_msmarco_1m_csrv2_gpusparse_scoring.toml
+  --config configs/performance/extensions/csrv2_gpusparse_scoring.toml
 ```
 
 Keep CSRv2's existing cosine normalization and SPLADE's raw dot product.

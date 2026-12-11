@@ -13,7 +13,7 @@ export SCRATCH_ROOT=/scratch-shared/scur0911/csrv2
 source jobs/snellius/env.sh
 module load CUDA/12.6.0
 runtime="${FLASH_RETR_RUNTIME:-$PWD}"
-config="${1:-configs/E10_flashretrieve_check.toml}"
+config="${1:-configs/performance/extensions/flashretrieve_check.toml}"
 export UV_PROJECT_ENVIRONMENT="$PWD/outputs/experiments/flashretrieve/.venv"
 export PYTHONPATH="$runtime/src"
 export FLASH_RETR_BACKEND=cuda
