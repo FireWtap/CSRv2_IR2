@@ -15,7 +15,7 @@ k grid: {2, 4, 16, 64, 2560} (Table 3); ablation adds {8, 32}. Each experiment i
 | E5  | CSRv2-linear (anneal + SpSCL) on E3                                   | Tab.3 CSRv2-lin  | E1, E3     | todo    |
 | E6  | CSRv2: TopK-LoRA backbone finetune, re-embed, train SAE, eval         | Tab.3 CSRv2      | E3         | todo    |
 | E6b | Released `CSRv2-retrieval` ckpt, all 8 tasks x all k                  | Tab.3 CSRv2      | E0         | done (results/E6b, fp32) |
-| E7  | Retrieval time, 1M-doc DB, relative to CSRv2@k=2                       | Tab.2 time col   | E2, E5/E6  | todo    |
+| E7  | Encoding/search profiling, author scoring reproduction and block sweep | Tab.15/16 | E1, E6b | historical runs done; performance refactor locally validated, GPU preflight pending |
 | E8  | Ablation: CSR, +anneal, +supervise, CSRv2-linear, CSRv2 x k grid      | Tab.4 (ported)   | E4-E6      | optional|
 | E9  | Other 5 task types (classif., clust., STS, pair, rerank): dense, MRL, released CSRv2-<type> ckpts, all k (D-008) | Tab.3 other cols | E1, E6b | in progress |
 | E10 | Efficient sparse retrieval: CSRv2 with Seismic and indexed search, latency–recall and memory trade-offs | Extension (D-030) | E1, E6b, E7 reference helpers | SciFact pilot done; larger study planned |
@@ -51,3 +51,5 @@ index, and what are the trade-offs between latency, recall and memory?
 Implementation and initial pilot protocol: [E10 guide](e10.md), D-031.
 SciFact k=16 pilot results are in `results/E10/scifact_seismic_k16/summary.json`.
 Larger-corpus and feature-count sweeps remain planned.
+
+E7 supported commands: [performance guide](e7.md). Historical diagnostics: [index](e7_history.md).

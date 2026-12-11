@@ -1,0 +1,19 @@
+#!/bin/bash
+# Read-only CPU audit: no downloads, dataset rebuild, encoder or GPU work.
+#SBATCH --job-name=E7_paper_audit
+#SBATCH --partition=rome
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=24G
+#SBATCH --time=00:20:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export HF_HUB_OFFLINE=1
+export OMP_NUM_THREADS=4
+uv run --frozen --no-sync python scripts/verify_paper_corpus.py \
+  --root /scratch-shared/scur0933/csrv2/predictions/E7/artifacts/paper_1m \
+  --output results/E7/paper_1m_corpus/audit.json
+cp results/E7/paper_1m_corpus/audit.json /scratch-shared/scur0933/csrv2/predictions/E7/paper_1m_corpus/
+cp scripts/verify_paper_corpus.py /scratch-shared/scur0933/csrv2/predictions/E7/paper_1m_corpus/audit_source.py

@@ -52,4 +52,8 @@ packages = ["src/csrv2_repro"]
 
 [tool.ruff]
 line-length = 100
-extend-exclude = ["third_party"]
+extend-exclude = [
+    "third_party",
+    "src/csrv2_repro/performance/csrv2_sparse_mm",
+    "src/csrv2_repro/performance/csrv2_corpus",
+]

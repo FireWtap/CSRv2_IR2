@@ -54,7 +54,7 @@ def exported(tmp_path: Path) -> tuple[dict, Path]:
     """Exercise real SAE export plumbing with a tiny deterministic head and fake caches."""
     import torch
     from sentence_transformers.sparse_encoder.models import SparseAutoEncoder
-    from csrv2_repro import e7_profiling as e7
+    from csrv2_repro.performance import data as e7
 
     class Head(torch.nn.Module):
         """Small positive projection retaining the requested active coordinates."""

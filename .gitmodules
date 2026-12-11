@@ -1,3 +1,6 @@
 [submodule "third_party/CSRv2"]
 	path = third_party/CSRv2
 	url = https://github.com/Y-Research-SBU/CSRv2.git
+[submodule "third_party/GPUSparse"]
+	path = third_party/GPUSparse
+	url = https://github.com/ashutoshuiuc/gpu-sparse.git

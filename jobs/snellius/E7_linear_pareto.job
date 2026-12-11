@@ -1,0 +1,27 @@
+#!/bin/bash
+# Frozen source snapshot avoids changing modules used by an ongoing SPLADE sweep.
+#SBATCH --job-name=E7_linear_pareto
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=18
+#SBATCH --time=04:00:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export PYTHONPATH="$PWD/outputs/experiments/linear_pareto/runtime/src${PYTHONPATH:+:$PYTHONPATH}"
+if [[ -n "${SLURM_JOB_END_TIME:-}" ]]; then
+    export PERFORMANCE_DEADLINE=$((SLURM_JOB_END_TIME - 120))
+fi
+share_results() {
+    local source=results/E7/msmarco_1m_linear_scoring
+    local target=/scratch-shared/scur0933/csrv2/predictions/E7/msmarco_1m_linear_scoring
+    if [[ -d "$source" ]]; then
+        mkdir -p "$target"
+        cp -r "$source/." "$target/"
+    fi
+}
+trap share_results EXIT
+uv run --frozen --no-sync python -u -m csrv2_repro.performance.linear \
+    --config configs/E7_msmarco_1m_linear_scoring.toml

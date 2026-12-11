@@ -1,0 +1,42 @@
+# D-060: official GPUSparse, unchanged kernel; existing cached embeddings only.
+run_name = "msmarco_1m_csrv2_gpusparse_search"
+manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+embedding_source = "encoded"
+methods = ["gpusparse"]
+ks = [2, 4, 8, 16, 32, 64]
+corpus_block_sizes = [1000000]
+scope = "search"
+query_batch_size = 512
+search_warmup = 100
+search_rounds = 2000
+prepare_batch_size = 16384
+top_n = 10
+preflight_batches = 3
+marker_pairs = 10
+marker_overhead_limit = 0.02
+profile_rounds = 20
+always_mark = false
+allow_case_failures = false
+max_seconds = 14100
+require_a100_40gb = true
+selection_methods = ["dense_topk"]
+embedding_dim = 2560
+dtype = "float32"
+device = "cuda"
+padding_side = "left"
+max_seq_length = 512
+prompt_mode = "query"
+query_prompt = "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: "
+document_prompt = ""
+
+[dense]
+model = "Qwen/Qwen3-Embedding-4B"
+revision = "5cf2132abc99cad020ac570b19d031efec650f2b"
+cache_run = "qwen3_4b_dense_prompt_both_fp32"
+
+[csrv2]
+model = "Y-Research-Group/CSRv2-retrieval"
+revision = "af16198ddd83dec2d747756a1fb592378c15c4ac"
+cache_run = "released_ckpt_fp32"

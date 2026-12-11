@@ -1,0 +1,40 @@
+#!/bin/bash
+# GPU diagnostic only. The production 1M timing sweep is not invoked here.
+#SBATCH --job-name=E10_gpu_inverted_pilot
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=18
+#SBATCH --time=00:20:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+if [[ "$#" -gt 1 || ( "$#" -eq 1 && "$1" != --baselines-only && "$1" != --partitioned-comparison && "$1" != --gather-comparison ) ]]; then
+    echo "Only --baselines-only, --partitioned-comparison or --gather-comparison is accepted" >&2
+    exit 2
+fi
+result_run="msmarco_gpu_inverted_pilot"
+if [[ "${1:-}" == --baselines-only ]]; then
+    result_run="${result_run}_baselines"
+elif [[ "${1:-}" == --partitioned-comparison ]]; then
+    result_run="${result_run}_partitioned"
+elif [[ "${1:-}" == --gather-comparison ]]; then
+    result_run="${result_run}_gather"
+fi
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+module load CUDA/12.6.0
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export TRITON_CACHE_DIR="$SCRATCH_ROOT/triton-cache/gpu_inverted"
+mkdir -p "$TRITON_CACHE_DIR"
+
+share_results() {
+    local source="results/E10/$result_run"
+    local target="/scratch-shared/scur0933/csrv2/predictions/E10/$result_run"
+    if [[ -d "$source" ]]; then
+        mkdir -p "$target"
+        cp -r "$source/." "$target/"
+    fi
+}
+trap share_results EXIT
+uv run --frozen --no-sync python -u -m csrv2_repro.performance.gpu_inverted.pilot \
+    --config configs/E10_gpu_inverted_pilot.toml "$@"

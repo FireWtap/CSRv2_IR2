@@ -1,0 +1,55 @@
+#!/bin/bash
+# Each model writes its own artifact; a dependent CPU invocation joins completed outputs.
+#SBATCH --job-name=E7_paper_encoding
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=18
+#SBATCH --time=72:00:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+runtime="${1:?expected frozen runtime directory}"
+stage="${2:?expected dense, csrv2 or combine}"
+export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
+export PYTHONPATH="$runtime/src"
+export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-4}"
+export MKL_NUM_THREADS="$OMP_NUM_THREADS"
+
+publish() {
+    local name="paper_1m_encoding"
+    [[ "$stage" == combine ]] || name="${name}_${stage}"
+    local target="/scratch-shared/scur0933/csrv2/predictions/E7/$name"
+    mkdir -p "$target"
+    [[ ! -d "results/E7/$name" ]] || cp -r "results/E7/$name/." "$target/"
+}
+trap publish EXIT
+uv run --frozen --no-sync python - "$runtime" <<'PY'
+import hashlib
+import json
+import sys
+from pathlib import Path
+root = Path(sys.argv[1])
+for path, expected in json.loads((root / "hashes.json").read_text()).items():
+    assert hashlib.sha256(Path(path).read_bytes()).hexdigest() == expected, path
+print("Frozen runtime/config identities verified", flush=True)
+PY
+
+if [[ "$stage" == combine ]]; then
+    uv run --frozen --no-sync python "$runtime/scripts/combine_paper_encoding.py" \
+        --config "$runtime/configs/E7_paper_encoding.toml" \
+        --parts "$runtime/configs/E7_paper_encoding_dense.toml" "$runtime/configs/E7_paper_encoding_csrv2.toml"
+else
+    case "$stage" in dense|csrv2) ;; *) exit 2 ;; esac
+    module load CUDA/12.6.0
+    uv run --frozen --no-sync python - <<'PY'
+import torch
+assert torch.cuda.device_count() == 1
+gpu = torch.cuda.get_device_properties(0)
+assert "A100" in gpu.name and 38 * 2**30 <= gpu.total_memory < 42 * 2**30
+print(gpu, flush=True)
+PY
+    uv run --frozen --no-sync python -m csrv2_repro.performance.encoding \
+        --config "$runtime/configs/E7_paper_encoding_${stage}.toml"
+fi

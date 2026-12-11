@@ -109,7 +109,7 @@ def export_vectors(cfg: dict, root: Path, device_name: str) -> None:
     """Apply the released SAE to cached backbone outputs, with no text encoding."""
     import torch
     from sentence_transformers.sparse_encoder.models import SparseAutoEncoder
-    from csrv2_repro import e7_profiling as e7
+    from csrv2_repro.performance import data as inputs
 
     root.mkdir(parents=True, exist_ok=True)
     if (root / "export.json").exists():
@@ -122,8 +122,10 @@ def export_vectors(cfg: dict, root: Path, device_name: str) -> None:
         else device_name
     )
     torch.set_float32_matmul_precision("highest")
-    rows = e7.load_rows(cfg)
-    vectors, files = e7.load_cached(cfg, rows, e7.upstream_prompts(), Path(cfg["cache_root"]))
+    rows = inputs.load_rows(cfg)
+    vectors, files = inputs.load_cached(
+        cfg, rows, inputs.upstream_prompts(), Path(cfg["cache_root"]), models=("csrv2",)
+    )
     manifest = root / "manifest.jsonl"
     with manifest.open("w", encoding="utf-8") as stream:
         for row in rows:
@@ -155,7 +157,7 @@ def export_vectors(cfg: dict, root: Path, device_name: str) -> None:
                 array = vectors["csrv2", role]  # Pre-head [rows, 2560] cache.
                 chunks = []
                 for start in range(0, len(array), cfg["prepare_batch_size"]):
-                    batch = e7.prepare_vectors(
+                    batch = inputs.prepare_vectors(
                         array[start : start + cfg["prepare_batch_size"]],
                         device,
                         width,

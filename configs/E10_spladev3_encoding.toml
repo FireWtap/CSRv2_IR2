@@ -1,0 +1,16 @@
+# D-041: one complete sparse encoding, no normalization/pruning or retrieval yet.
+run_name = "msmarco_1m_spladev3_encoding"
+model = "naver/splade-v3"
+revision = "fdfeceb91d7b9de7985b38addd3ba9f53a59a355"
+manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
+expected_documents = 1000000
+expected_queries = 6980
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E10/artifacts/msmarco_1m_spladev3_fp32"
+embedding_dim = 30522
+dtype = "float32"
+max_seq_length = 512
+encoding_batch_size = 8
+shard_rows = 4096
+pilot_documents = 2048
+maximum_projected_seconds = 10800

@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from csrv2_repro.common import RETRIEVAL_TASKS
-from csrv2_repro.e7_profiling import TextRow, task_rows
+from csrv2_repro.performance.data import TextRow, task_rows
 
 
 def select_rows() -> list[TextRow]:

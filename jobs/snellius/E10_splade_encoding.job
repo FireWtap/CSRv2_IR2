@@ -1,0 +1,25 @@
+#!/bin/bash
+# Submit from ~/code. The inline pilot gates the full encoding in this allocation.
+#SBATCH --job-name=E10_spladev3_encoding
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=18
+#SBATCH --time=04:00:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+
+share_results() {
+    local source="results/E10/msmarco_1m_spladev3_encoding"
+    local target="/scratch-shared/scur0933/csrv2/predictions/E10/msmarco_1m_spladev3_encoding"
+    if [[ -d "$source" ]]; then
+        mkdir -p "$target"
+        cp -r "$source/." "$target/"
+    fi
+}
+trap share_results EXIT
+uv run --frozen --no-sync python -m csrv2_repro.performance.splade_encoding \
+    --config configs/E10_spladev3_encoding.toml

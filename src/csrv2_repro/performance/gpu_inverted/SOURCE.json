@@ -1,0 +1,7 @@
+{
+  "implementation": "Original compact implementation of feature-list scatter-add; no upstream source copied or global PyTorch operators overridden",
+  "algorithm_reference": "GPUSparse, exact posting-list accumulation",
+  "paper": "https://arxiv.org/abs/2606.26441v2",
+  "reference_code": "https://github.com/ashutoshuiuc/gpu-sparse/blob/main/src/triton_kernel.py",
+  "differences": ["CSR-to-CSC document construction without densification", "No posting padding or term pruning", "Separate timed output initialization and accumulation", "No fixed query-width truncation", "Existing project timing and top-10 selection"]
+}

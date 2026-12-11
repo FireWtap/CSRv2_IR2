@@ -1,0 +1,50 @@
+#!/bin/bash
+# Submit from the repo root: E7_performance.job reproduce|benchmark|encoding CONFIG [--preflight-only]
+#SBATCH --job-name=E7_performance
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=18
+#SBATCH --time=04:00:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+command="${1:?expected reproduce, benchmark or encoding}"
+config="${2:?expected config path}"
+shift 2
+case "$command" in reproduce|benchmark|encoding) ;; *) exit 2 ;; esac
+if [[ "$#" -gt 1 || ( "$#" -eq 1 && "$1" != --preflight-only ) ]]; then
+    echo "Only --preflight-only is accepted after CONFIG" >&2
+    exit 2
+fi
+
+# Native callers never import the kernel. CUDA is needed only when its lazy build runs.
+module load CUDA/12.6.0
+export TORCH_CUDA_ARCH_LIST=8.0
+export TORCH_EXTENSIONS_DIR="$SCRATCH_ROOT/torch_extensions/csrv2_sparse_mm"
+export TRITON_CACHE_DIR="$SCRATCH_ROOT/triton-cache/gpu_inverted"
+export MAX_JOBS=2
+# Prefer an explicitly selected environment (e.g. a linked worktree).
+export UV_PROJECT_ENVIRONMENT="${UV_PROJECT_ENVIRONMENT:-$PWD/.venv}"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+mkdir -p "$TORCH_EXTENSIONS_DIR" "$TRITON_CACHE_DIR"
+run_name=$(uv run --frozen --no-sync python -c \
+    'import sys,tomllib; print(tomllib.load(open(sys.argv[1],"rb"))["run_name"])' "$config")
+if [[ "${1:-}" == --preflight-only && "$command" != encoding ]]; then
+    run_name="${run_name}_preflight"
+fi
+if [[ -n "${SLURM_JOB_END_TIME:-}" ]]; then
+    export PERFORMANCE_DEADLINE=$(( SLURM_JOB_END_TIME - 60 ))
+fi
+
+share_results() {
+    local source="results/E7/$run_name"
+    local target="/scratch-shared/scur0933/csrv2/predictions/E7/$run_name"
+    if [[ -d "$source" ]]; then
+        mkdir -p "$target"
+        cp -r "$source/." "$target/"
+    fi
+}
+trap share_results EXIT
+uv run --frozen --no-sync python -m "csrv2_repro.performance.$command" --config "$config" "$@"
