@@ -6,8 +6,9 @@ artifacts (Qwen3-4B dense + released CSRv2-retrieval adapter outputs, before the
 passages raw). The released SAE (h=10240) turns the adapter outputs into k-sparse codes here.
 
 Representations, each with an exact search (ground truth for ANN fidelity) and approximate indexes:
-  dense   d=2560        FAISS IndexFlatIP (exact), IndexHNSWFlat (efSearch sweep)
-  mrl     d=k           first k dims, renormalized (E2 protocol); flat + optional HNSW
+  dense   d=2560        FAISS IndexFlatIP (exact), IndexHNSWFlat (efSearch sweep), IndexIVFFlat (nprobe sweep)
+  mrl     d=k           first k dims, renormalized (E2 protocol); flat + optional HNSW / IVF
+  IVF (inverted file, k-means lists) is the dense counterpart of an inverted index: `dense_methods` faiss_ivf.
   csrv2   k nonzeros    exact inverted index (numpy, term-at-a-time), Seismic brute-force forward scan
                         (Rust, exact), Seismic index (n_postings x heap_factor sweep),
                         kANNolo HNSW over the sparse codes (efSearch sweep, same graph params as FAISS)
@@ -330,6 +331,9 @@ class Bench:
         if rep == "mrl" and dim in self.cfg.get("kannolo_mrl_dims", []):
             self.run_kannolo(base, f"{rep}{dim}", D, Q, lambda i: Q[i], kth, true_scores=lambda ids: np.where(
                 ids >= 0, np.einsum("qd,qnd->qn", Q, D[np.where(ids >= 0, ids, 0)]), -np.inf))
+        ivf = self.cfg.get("ivf")
+        if ivf and "faiss_ivf" in self.cfg.get("dense_methods", []) and (rep == "dense" or dim >= ivf.get("min_dim", 0)):
+            self.run_ivf(base, rep, dim, Q, D, ivf, kth)
         if not hnsw or "faiss_hnsw" not in self.cfg.get("dense_methods", ["faiss_hnsw"]):
             return
         cache = self.cfg.get("index_cache_dir")
@@ -360,6 +364,41 @@ class Bench:
             lat = time_single(lambda i: index.search(Q[i : i + 1], self.n), self.lat_q, self.warmup)
             self.record({**base, "name": f"{rep}{dim}_hnsw_ef{ef}", "method": "faiss_hnsw", "exact": False,
                          "param": f"M={hnsw['M']},efC={hnsw['ef_construction']},efS={ef}",
+                         "build_s": build, "index_bytes": nbytes, "qps_batch": qps, **lat},
+                        ids, np.where(ids >= 0, sc, -np.inf), kth)
+        index = None
+        gc.collect()
+
+    def run_ivf(self, base: dict, rep: str, dim: int, Q: np.ndarray, D: np.ndarray, ivf: dict, kth: np.ndarray):
+        """FAISS IndexIVFFlat (inner product): k-means lists over the passages, nprobe lists scanned per query.
+
+        Trained on a seeded sample of `train_per_list` x nlist passages (all passages if fewer); stores the full
+        vectors, so returned scores are exact inner products.
+        """
+        import faiss
+
+        nlist = ivf["nlist"]
+        faiss.omp_set_num_threads(self.threads)
+        t0 = time.perf_counter()
+        quant = faiss.IndexFlatIP(dim)
+        index = faiss.IndexIVFFlat(quant, dim, nlist, faiss.METRIC_INNER_PRODUCT)
+        n_train = min(len(D), ivf.get("train_per_list", 64) * nlist)
+        rows = np.sort(np.random.default_rng(self.cfg.get("seed", 42)).choice(len(D), n_train, replace=False))
+        index.cp.seed = self.cfg.get("seed", 42)
+        index.train(np.ascontiguousarray(D[rows]))
+        index.add(D)
+        build = time.perf_counter() - t0
+        nbytes = int(faiss.serialize_index(index).nbytes)
+        for nprobe in ivf["nprobe"]:
+            index.nprobe = min(nprobe, nlist)
+            faiss.omp_set_num_threads(self.threads)
+            t0 = time.perf_counter()
+            sc, ids = index.search(Q, self.n)
+            qps = len(Q) / (time.perf_counter() - t0)
+            faiss.omp_set_num_threads(1)
+            lat = time_single(lambda i: index.search(Q[i : i + 1], self.n), self.lat_q, self.warmup)
+            self.record({**base, "name": f"{rep}{dim}_ivf{nlist}_np{nprobe}", "method": "faiss_ivf", "exact": False,
+                         "param": f"nlist={nlist},nprobe={nprobe},train={n_train}",
                          "build_s": build, "index_bytes": nbytes, "qps_batch": qps, **lat},
                         ids, np.where(ids >= 0, sc, -np.inf), kth)
         index = None

@@ -6,6 +6,7 @@
 #   sbatch --time=02:00:00 --export=ALL,CONFIG=configs/E11_msmarco1m_taat.toml jobs/snellius/E11_cpu_ann.job   # item A
 #   sbatch --time=04:00:00 --export=ALL,CONFIG=configs/E11_msmarco1m_kannolo.toml jobs/snellius/E11_cpu_ann.job  # item B
 #   sbatch --export=ALL,CONFIG=configs/E11_msmarco1m_splade.toml jobs/snellius/E11_cpu_ann.job                    # SPLADE-v3
+#   sbatch --time=04:00:00 --export=ALL,CONFIG=configs/E11_msmarco1m_ivf.toml jobs/snellius/E11_cpu_ann.job      # FAISS IVF
 #SBATCH --job-name=e11_cpu_ann
 #SBATCH --partition=genoa
 #SBATCH --nodes=1

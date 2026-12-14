@@ -89,3 +89,8 @@ weights of queries and passages, ties to the lower vocab id, raw dot product, no
 point. Methods: numba exact TAAT, Seismic brute force + index, kANNolo HNSW, with the grids of msmarco1m_cpu/_kannolo.
 Exact CPU rows must reproduce the GPU MRR@10 (E7 msmarco_1m_spladev3_scoring). SPLADE-v3 is trained on MS MARCO, so
 it is an in-domain reference, not a like-for-like baseline. Config: configs/E11_msmarco1m_splade.toml.
+Addendum (2026-12-14, francesco): E11 adds `faiss_ivf`, FAISS IndexIVFFlat (inner product) on dense d=2560 and MRL
+d=32..1024: the dense counterpart of an inverted index (a literal posting-list index is pointless for dense vectors:
+every list holds every passage). nlist=4096 (~4 sqrt(N)), k-means on a seeded sample of 262,144 passages (64 per
+list), nprobe 1..256; full vectors stored, so scores are exact. Same data, queries, latency subset and node as
+msmarco1m_cpu. Config: configs/E11_msmarco1m_ivf.toml.
