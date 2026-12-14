@@ -29,6 +29,8 @@ INK, MUTED, GRID, BG = "#191919", "#666666", "#e6e6e6", "#ffffff"
 FAMILIES = {  # (rep, method) -> (label, uses an index)
     ("dense", "faiss_hnsw"): ("Dense 2560 + HNSW", True),
     ("mrl", "faiss_hnsw"): ("MRL + HNSW", True),
+    ("dense", "faiss_ivf"): ("Dense 2560 + IVF", True),
+    ("mrl", "faiss_ivf"): ("MRL + IVF", True),
     ("csrv2", "seismic"): ("CSRv2 + Seismic", True),
     ("csrv2", "kannolo_hnsw"): ("CSRv2 + HNSW", True),
     ("splade", "seismic"): ("SPLADE-v3 + Seismic", True),
@@ -38,11 +40,12 @@ FAMILIES = {  # (rep, method) -> (label, uses an index)
     ("csrv2", "numba_taat_exact"): ("CSRv2, exact (compiled)", False),
     ("splade", "numba_taat_exact"): ("SPLADE-v3, exact (compiled)", False),
 }
-MARKER = {"seismic": "s"}  # everything else: circle
+MARKER = {"seismic": "s", "faiss_ivf": "D"}  # everything else: circle
 # (file, methods taken from it; None = all in FAMILIES). The kANNolo run's flat/MRL rows duplicate msmarco1m_cpu.
 SOURCES = [("results/E11/msmarco1m_cpu/points.csv", None), ("results/E11/msmarco1m_taat/points.csv", None),
            ("results/E11/msmarco1m_kannolo/points.csv", {"kannolo_hnsw"}),
-           ("results/E11/msmarco1m_splade/points.csv", None)]
+           ("results/E11/msmarco1m_splade/points.csv", None),
+           ("results/E11/msmarco1m_ivf/points.csv", {"faiss_ivf"})]
 PANELS = [("lat_mean_ms", "Latency per query, 1 thread", "ms"),
           ("index_mb", "Index size", "MB"),
           ("build_s", "Build time, 96 threads (indexes only)", "s")]
@@ -154,7 +157,7 @@ def main() -> None:
     fig.text(0.012, 0.975, "On CPU, MRL + HNSW and SPLADE-v3 + Seismic share the latency frontier; CSRv2 is never on it above MRR 8",
              fontsize=16, fontweight="bold", color=INK, va="top")
     fig.text(0.012, 0.915, "MS MARCO passages, 1M-passage subset, 6,980 dev queries. Each dot is one setting "
-             "(k or dims, efSearch, n_postings, heap_factor).\nColour is the representation, marker the index: circle = HNSW graph (FAISS for dense/MRL, kANNolo for sparse), square = Seismic inverted index, hollow = exact.\nRinged dots form the Pareto frontier across all methods; "
+             "(k or dims, efSearch, n_postings, heap_factor).\nColour is the representation, marker the index: circle = HNSW graph (FAISS for dense/MRL, kANNolo for sparse), square = Seismic inverted index, diamond = FAISS IVF, hollow = exact.\nRinged dots form the Pareto frontier across all methods; "
              "the shaded area is beaten by it. SPLADE-v3 is trained on MS MARCO (in-domain reference); sparse codes pruned to top-k.", fontsize=10.5, color=MUTED, va="top", linespacing=1.5)
 
     present = {(r["rep"], r["method"]) for r in rows}
