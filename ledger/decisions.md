@@ -998,3 +998,21 @@ guard hashes and optional environment, preserve mutable remote changes with
 backup; queued jobs use exported runtime, not later edits. Results E7/E10 and
 matching shared predictions, logs outputs/slurm, submission receipt references
 all seven jobs. Existing completed linear full-search59m29 motivates90min ceiling.
+
+## D-073 (2026-12-14, niccolo/codex) Integrate verified complete-search results
+
+User authorizes notebook integration of D-072 results. Verify all42cases/84000
+raw batches, source/data/query-order identities and home/shared/local hashes;
+independently recompute actual relevance for167520saved query rankings. Add
+new results only to complete-search views of msmarco_scoring.ipynb. Dedicated
+scoring31points and encoding sources unchanged; paper_reproduction stays separate.
+Keep GPUSparse exploratory panels, final released-model panels SpMM/SpGEMM/
+FlashRetrieve, and replace matched-training placeholder with Frozen Qwen
+linear-head comparison (objectives/selection differ). Explicit FP16/GPU-ready
+Flash scope, whole-call diagnostics and actual FP16 quality; native canonical
+FP32 quality. Old releasedCSRv2 SpGEMM64 failure stays marked. Compact tables
+show throughput and MRR, no extracted phases as standalone scoring benchmarks.
+Backup remote notebook and sync executed version. Separate CPU plotting env
+outputs/notebooks/.venv/kernelcsrv2-notebooks on Snellius, pinned matplotlib3.10.3/
+pandas2.3.0/numpy2.2.6/IPython9.4.0/ipykernel6.30.1; model envs, pyproject/lock
+and GPU measurement code intact. Executed locally and on Snellius CPU.
