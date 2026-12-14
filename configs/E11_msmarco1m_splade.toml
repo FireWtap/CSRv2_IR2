@@ -1,0 +1,47 @@
+# E11 SPLADE (ledger D-010 addendum): naver/splade-v3 on the CPU stack, k = 2..64, so the CPU Pareto plot has the
+# same SPLADE baseline as the GPU part (E7). Vectors are the GPU part's unpruned SPLADE encodings, pruned here exactly
+# as there: top-k positive weights of queries and passages, ties to the lower vocab id, raw dot product, no
+# normalization, no unpruned point (the GPU search runs have include_unpruned = false).
+# Same MS MARCO 1M data, queries, latency subset, node type, HNSW grid and Seismic grid as msmarco1m_cpu/_kannolo.
+exp_id = "E11"
+run_name = "msmarco1m_splade"
+threads = 96
+top_n = 10
+seed = 42                    # same 1,000 latency queries as msmarco1m_cpu
+latency_queries = 1000
+warmup_queries = 50
+representations = ["splade"]
+sparse_methods = ["numba_taat", "seismic_bruteforce", "seismic", "kannolo_hnsw"]
+
+[data]
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+
+[splade]
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E10/artifacts/msmarco_1m_spladev3_fp32"
+model = "naver/splade-v3"
+revision = "fdfeceb91d7b9de7985b38addd3ba9f53a59a355"
+manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
+embedding_dim = 30522
+ks = [2, 4, 8, 16, 32, 64]
+gpu_mrr10_tol = 0.1          # exact CPU rows must reproduce the GPU MRR@10 (warning otherwise)
+# predictions/E7/msmarco_1m_spladev3_scoring/summary.json, x100
+gpu_mrr10 = { "2" = 24.0819, "4" = 44.3796, "8" = 55.4847, "16" = 62.7766, "32" = 67.5580, "64" = 69.9514 }
+
+[hnsw]                       # identical to msmarco1m_cpu / msmarco1m_kannolo
+M = 32
+ef_construction = 200
+ef_search = [16, 32, 64, 128, 256, 512]
+
+[kannolo]
+graph = "permuted"
+
+[seismic]                    # identical to msmarco1m_cpu
+bruteforce = true
+n_postings = [1000, 3500, 10000]
+centroid_fraction = 0.1
+min_cluster_size = 2
+summary_energy = 0.4
+max_fraction = 1.5
+doc_cut = 15
+heap_factor = [0.5, 0.7, 0.8, 0.9, 1.0]

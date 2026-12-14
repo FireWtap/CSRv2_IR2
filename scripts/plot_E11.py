@@ -1,7 +1,8 @@
 """E11 figure: quality vs latency, index size and build time on MS MARCO 1M (CPU), one PNG with three panels.
 
 Reads results/E11/msmarco1m_cpu/points.csv and, if present, results/E11/msmarco1m_taat/points.csv (compiled exact
-CSRv2) and the kannolo_hnsw rows of results/E11/msmarco1m_kannolo/points.csv (CSRv2 + HNSW). Colour = representation,
+CSRv2), the kannolo_hnsw rows of results/E11/msmarco1m_kannolo/points.csv (CSRv2 + HNSW) and
+results/E11/msmarco1m_splade/points.csv (SPLADE-v3, same pruning as the GPU part). Colour = representation,
 marker = index: circle = HNSW graph, square = Seismic inverted index, hollow = exact search. matplotlib is not a project dependency, so run it with a throwaway one:
 
     uv run --with matplotlib==3.10.3 python scripts/plot_E11.py [--metric mrr@10] [--out results/E11/figures/e11_pareto.png]
@@ -22,22 +23,26 @@ from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-# dataviz reference palette, first three categorical slots (validated all-pairs for scatter)
-COL = {"dense": "#257de0", "mrl": "#f47230", "csrv2": "#00b894"}
+# dataviz reference palette, first four categorical slots in order (validated, light mode)
+COL = {"dense": "#257de0", "mrl": "#f47230", "csrv2": "#00b894", "splade": "#f2a600"}
 INK, MUTED, GRID, BG = "#191919", "#666666", "#e6e6e6", "#ffffff"
 FAMILIES = {  # (rep, method) -> (label, uses an index)
     ("dense", "faiss_hnsw"): ("Dense 2560 + HNSW", True),
     ("mrl", "faiss_hnsw"): ("MRL + HNSW", True),
     ("csrv2", "seismic"): ("CSRv2 + Seismic", True),
     ("csrv2", "kannolo_hnsw"): ("CSRv2 + HNSW", True),
+    ("splade", "seismic"): ("SPLADE-v3 + Seismic", True),
+    ("splade", "kannolo_hnsw"): ("SPLADE-v3 + HNSW", True),
     ("dense", "faiss_flat"): ("Dense 2560, exact", False),
     ("mrl", "faiss_flat"): ("MRL, exact", False),
     ("csrv2", "numba_taat_exact"): ("CSRv2, exact (compiled)", False),
+    ("splade", "numba_taat_exact"): ("SPLADE-v3, exact (compiled)", False),
 }
 MARKER = {"seismic": "s"}  # everything else: circle
 # (file, methods taken from it; None = all in FAMILIES). The kANNolo run's flat/MRL rows duplicate msmarco1m_cpu.
 SOURCES = [("results/E11/msmarco1m_cpu/points.csv", None), ("results/E11/msmarco1m_taat/points.csv", None),
-           ("results/E11/msmarco1m_kannolo/points.csv", {"kannolo_hnsw"})]
+           ("results/E11/msmarco1m_kannolo/points.csv", {"kannolo_hnsw"}),
+           ("results/E11/msmarco1m_splade/points.csv", None)]
 PANELS = [("lat_mean_ms", "Latency per query, 1 thread", "ms"),
           ("index_mb", "Index size", "MB"),
           ("build_s", "Build time, 96 threads (indexes only)", "s")]
@@ -136,7 +141,7 @@ def main() -> None:
     ap.add_argument("--out", default="results/E11/figures/e11_pareto.png")
     ap.add_argument("--kannolo", default=SOURCES[2][0], help="points.csv of the kANNolo run")
     args = ap.parse_args()
-    rows = load(SOURCES[:2] + [(args.kannolo, SOURCES[2][1])])
+    rows = load(SOURCES[:2] + [(args.kannolo, SOURCES[2][1])] + SOURCES[3:])
     plt.rcParams.update({"font.family": "DejaVu Sans", "figure.facecolor": BG, "axes.facecolor": BG})
 
     fig, axes = plt.subplots(1, 3, figsize=(16, 5.6), sharey=True)
@@ -149,8 +154,8 @@ def main() -> None:
     fig.text(0.012, 0.975, "On CPU, MRL + HNSW owns the latency frontier, even against CSRv2 on the same HNSW index",
              fontsize=16, fontweight="bold", color=INK, va="top")
     fig.text(0.012, 0.915, "MS MARCO passages, 1M-passage subset, 6,980 dev queries. Each dot is one setting "
-             "(k or dims, efSearch, n_postings, heap_factor).\nColour is the representation, marker the index: circle = HNSW graph (FAISS for dense/MRL, kANNolo for CSRv2), square = Seismic inverted index, hollow = exact.\nRinged dots form the Pareto frontier across all methods; "
-             "the shaded area is beaten by it.", fontsize=10.5, color=MUTED, va="top", linespacing=1.5)
+             "(k or dims, efSearch, n_postings, heap_factor).\nColour is the representation, marker the index: circle = HNSW graph (FAISS for dense/MRL, kANNolo for sparse), square = Seismic inverted index, hollow = exact.\nRinged dots form the Pareto frontier across all methods; "
+             "the shaded area is beaten by it. SPLADE-v3 is trained on MS MARCO (in-domain reference); sparse codes pruned to top-k.", fontsize=10.5, color=MUTED, va="top", linespacing=1.5)
 
     present = {(r["rep"], r["method"]) for r in rows}
     handles = []

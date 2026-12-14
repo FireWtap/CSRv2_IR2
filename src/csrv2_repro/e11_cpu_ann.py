@@ -11,6 +11,9 @@ Representations, each with an exact search (ground truth for ANN fidelity) and a
   csrv2   k nonzeros    exact inverted index (numpy, term-at-a-time), Seismic brute-force forward scan
                         (Rust, exact), Seismic index (n_postings x heap_factor sweep),
                         kANNolo HNSW over the sparse codes (efSearch sweep, same graph params as FAISS)
+  splade  k nonzeros    naver/splade-v3 vectors encoded by the GPU part (E7/E10 artifacts), pruned exactly as there
+                        (top-k positive weights of queries AND passages, ties to the lower vocab id, raw dot
+                        product, no normalization); same sparse methods as csrv2 (numba exact, Seismic, kANNolo)
   kANNolo HNSW is also run on chosen MRL dims (`kannolo_mrl_dims`) as a library control: if it matches FAISS
   HNSW there, the CSRv2-vs-MRL HNSW gap is the representation, not the library.
 Codes are L2-normalized, so the inner product every index computes equals the cosine of E6b (mteb).
@@ -80,7 +83,7 @@ def load_inputs(cfg: dict) -> dict:
     remap[d_rows] = np.arange(len(d_rows))
     rels = [np.array(sorted(remap[list(qrels[qids[i]])])) for i in q_rows]
     logger.info("%d queries, %d passages, %d qrels", len(q_rows), len(d_rows), sum(map(len, rels)))
-    return {"art": art, "q_rows": q_rows, "d_rows": d_rows, "rels": rels,
+    return {"art": art, "q_rows": q_rows, "d_rows": d_rows, "rels": rels, "qids": qids, "pids": pids,
             "full_docs": len(d_rows) == len(pids), "meta": meta}
 
 
@@ -92,6 +95,63 @@ def load_rows(path: Path, rows: np.ndarray, full: bool, chunk: int = 65536) -> n
             out[i : i + chunk] = a[i : i + chunk]
         return out
     return np.ascontiguousarray(a[rows], dtype=np.float32)
+
+
+# ---------------------------------------------------------------------------------------- SPLADE
+def load_splade_role(root: Path, role: str, want: list[str], dim: int) -> sp.csr_matrix:
+    """Stack the CSR shards of one role (validated against their metadata) and reorder rows to `want` ids."""
+    mats, ids = [], []
+    for meta in sorted((root / role).glob("*.json")):
+        rec = json.loads(meta.read_text())
+        m = sp.load_npz(meta.with_suffix(".npz")).tocsr()
+        if m.shape != (rec["rows"], dim) or m.nnz != rec["nnz"] or len(rec["ids"]) != rec["rows"]:
+            raise RuntimeError(f"SPLADE shard differs from its metadata: {meta}")
+        mats.append(m)
+        ids.extend(rec["ids"])
+    pos = {x: i for i, x in enumerate(ids)}
+    if len(pos) != len(ids) or any(x not in pos for x in want):
+        raise RuntimeError(f"SPLADE {role} ids do not cover the E11 inputs")
+    m = sp.vstack(mats, format="csr")[np.array([pos[x] for x in want])]
+    m.sort_indices()
+    return m.astype(np.float32)
+
+
+def load_splade(scfg: dict, inp: dict) -> tuple[sp.csr_matrix, sp.csr_matrix, dict]:
+    """Unpruned SPLADE query/passage vectors in E11 row order; checks model, revision and manifest identity."""
+    root = Path(scfg["artifact_dir"])
+    meta = json.loads((root / "metadata.json").read_text())
+    ident = json.loads((root / "identity.json").read_text())
+    if meta["status"] != "complete":
+        raise RuntimeError(f"{root} is not complete")
+    for key in ("model", "revision", "manifest_sha256", "embedding_dim"):
+        if ident[key] != scfg[key]:
+            raise RuntimeError(f"SPLADE artifact {key}={ident[key]!r}, config expects {scfg[key]!r}")
+    dim = ident["embedding_dim"]
+    Q = load_splade_role(root, "query", [inp["qids"][i] for i in inp["q_rows"]], dim)
+    D = load_splade_role(root, "document", [inp["pids"][i] for i in inp["d_rows"]], dim)
+    return Q, D, {"identity": ident, "artifact_dir": str(root)}
+
+
+def prune_topk(m: sp.csr_matrix, k: int) -> sp.csr_matrix:
+    """Keep the k largest positive weights per row, ties to the lower feature id, no normalization.
+
+    Same rule as the GPU part (E7 splade.prune, sources in predictions/E7/sparse_search_submission_20261204).
+    """
+    counts = np.minimum(np.diff(m.indptr), k)
+    ptr = np.concatenate(([0], np.cumsum(counts, dtype=np.int64)))
+    ind = np.empty(int(ptr[-1]), dtype=np.int32)
+    val = np.empty(len(ind), dtype=np.float32)
+    for r in range(m.shape[0]):
+        b, e = m.indptr[r], m.indptr[r + 1]
+        cols, vals = m.indices[b:e], m.data[b:e]
+        if e - b > k:
+            sel = np.lexsort((cols, -vals))[:k]
+            sel.sort()
+            cols, vals = cols[sel], vals[sel]
+        ind[ptr[r] : ptr[r + 1]], val[ptr[r] : ptr[r + 1]] = cols, vals
+    out = sp.csr_matrix((val, ind, ptr), shape=m.shape)
+    out.eliminate_zeros()
+    return out
 
 
 # ------------------------------------------------------------------------------------- SAE codes
@@ -306,10 +366,10 @@ class Bench:
         gc.collect()
 
     # ---------------------------------------------------------------- sparse (numpy, Seismic)
-    def run_sparse(self, k: int, Qs: sp.csr_matrix, Ds: sp.csr_matrix, scfg: dict):
+    def run_sparse(self, k: int, Qs: sp.csr_matrix, Ds: sp.csr_matrix, scfg: dict, rep: str = "csrv2"):
         import seismic
 
-        base = {"rep": "csrv2", "dim_or_k": k, "threads_batch": self.threads}
+        base = {"rep": rep, "dim_or_k": k, "threads_batch": self.threads}
         n = self.n
 
         # exact: chunked Q @ D^T (scipy, single-threaded), tie-broken top-n
@@ -343,17 +403,17 @@ class Bench:
                 return docs[np.argpartition(-w, n - 1)[:n]] if len(w) > n else docs
 
             lat = time_single(taat, self.lat_q, self.warmup)
-            self.record({**base, "name": f"csrv2_k{k}_exact_inverted", "method": "numpy_inverted_exact",
+            self.record({**base, "name": f"{rep}_k{k}_exact_inverted", "method": "numpy_inverted_exact",
                          "exact": True, "param": "", "build_s": 0.0, "index_bytes": inv_bytes,
                          "qps_batch": qps, **lat, "threads_batch": 1}, ids, None, None)
 
         if "numba_taat" in methods:
-            self.run_numba_taat(k, Qs, Ds, ind, ptr, dat, ids, kth, inv_bytes, base)
+            self.run_numba_taat(k, Qs, Ds, ind, ptr, dat, ids, kth, inv_bytes, base, rep)
 
         if "kannolo_hnsw" in methods:
             qptr = Qs.indptr
             qone = [(Qs.indices[qptr[i] : qptr[i + 1]], Qs.data[qptr[i] : qptr[i + 1]]) for i in range(Qs.shape[0])]
-            self.run_kannolo(base, f"csrv2_k{k}", Ds, Qs, lambda i: qone[i], kth,
+            self.run_kannolo(base, f"{rep}_k{k}", Ds, Qs, lambda i: qone[i], kth,
                              true_scores=lambda b: self.sparse_scores(Qs, Ds, b))
 
         if not {"seismic_bruteforce", "seismic"} & set(methods):
@@ -387,7 +447,7 @@ class Bench:
             qps = len(live) / (time.perf_counter() - t0)
             bids = to_ids(res)
             lat = time_single(lambda i: ds.search(qid[i], qc[i], qv[i], n), self.lat_q, self.warmup)
-            self.record({**base, "name": f"csrv2_k{k}_seismic_bruteforce", "method": "seismic_bruteforce",
+            self.record({**base, "name": f"{rep}_k{k}_seismic_bruteforce", "method": "seismic_bruteforce",
                          "exact": True, "param": "", "build_s": ds_build, "index_bytes": inv_bytes,
                          "qps_batch": qps, **lat}, bids, self.sparse_scores(Qs, Ds, bids), kth)
 
@@ -410,7 +470,7 @@ class Bench:
                 sids = to_ids(res)
                 lat = time_single(lambda i: index.search(qid[i], qc[i], qv[i], n, query_cut=k, heap_factor=hf),
                                   self.lat_q, self.warmup)
-                self.record({**base, "name": f"csrv2_k{k}_seismic_np{npost}_hf{hf}", "method": "seismic",
+                self.record({**base, "name": f"{rep}_k{k}_seismic_np{npost}_hf{hf}", "method": "seismic",
                              "exact": False, "param": f"n_postings={npost},heap_factor={hf}",
                              "build_s": build, "index_bytes": nbytes, "qps_batch": qps, **lat},
                             sids, self.sparse_scores(Qs, Ds, sids), kth)
@@ -450,7 +510,7 @@ class Bench:
         index = None
         gc.collect()
 
-    def run_numba_taat(self, k, Qs, Ds, ind, ptr, dat, ids, kth, inv_bytes, base):
+    def run_numba_taat(self, k, Qs, Ds, ind, ptr, dat, ids, kth, inv_bytes, base, rep="csrv2"):
         """Compiled exact term-at-a-time (sparse_kernels): same ranking as the scipy ground truth, id for id."""
         import numba as nb
 
@@ -478,12 +538,12 @@ class Bench:
         qps = Qs.shape[0] / (time.perf_counter() - t0)
         mismatch = int((bids != ids).any(axis=1).sum())
         if mismatch:
-            logger.warning("numba_taat k=%d: %d/%d queries differ from the scipy ground truth", k, mismatch, len(ids))
+            logger.warning(rep + " numba_taat k=%d: %d/%d queries differ from the scipy ground truth", k, mismatch, len(ids))
 
         lat = time_single(lambda i: sk.taat_topn(qi[i], qv[i], *args), self.lat_q, self.warmup)
         ovh = time_single(lambda i: sk.noop(qi[i], qv[i], *args), self.lat_q, self.warmup)
         merged = np.array([sk.taat_topn(qi[i], qv[i], *args) for i in self.lat_q])
-        self.record({**base, "name": f"csrv2_k{k}_exact_numba", "method": "numba_taat_exact", "exact": True,
+        self.record({**base, "name": f"{rep}_k{k}_exact_numba", "method": "numba_taat_exact", "exact": True,
                      "param": "", "build_s": 0.0, "index_bytes": inv_bytes, "qps_batch": qps, **lat,
                      "threads_batch": threads, "id_mismatch_queries": mismatch,
                      "call_overhead_ms": ovh["lat_mean_ms"], "docs_scored_mean": float(merged.mean()),
@@ -504,7 +564,7 @@ FIRST_COLS = ["name", "rep", "dim_or_k", "method", "exact", "param", "mrr@10", "
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", required=True)
-    ap.add_argument("--only", choices=["dense", "mrl", "csrv2"], nargs="*", help="subset of representations")
+    ap.add_argument("--only", choices=["dense", "mrl", "csrv2", "splade"], nargs="*", help="subset of representations")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config(args.config)
@@ -563,6 +623,34 @@ def main() -> None:
             summary["code_stats"][str(k)]["seismic_docs_added"] = added
             del Qs, Ds
             gc.collect()
+
+    if "splade" in reps:
+        scfg = cfg["splade"]
+        t0 = time.perf_counter()
+        Qf, Df, summary["splade"] = load_splade(scfg, inp)
+        summary["splade"]["load_s"] = time.perf_counter() - t0
+        for k in scfg["ks"]:
+            Qs, Ds = prune_topk(Qf, k), prune_topk(Df, k)
+            Ds.sort_indices()
+            Qs.sort_indices()
+            stats = {"documents": code_stats(Ds), "queries": code_stats(Qs)}
+            summary["splade"].setdefault("code_stats", {})[str(k)] = stats
+            write_json(out_dir / "summary.json", summary)
+            n0 = len(bench.rows)
+            added = bench.run_sparse(k, Qs, Ds, cfg["seismic"], rep="splade")
+            stats["seismic_docs_added"] = added
+            # exact rows must reproduce the GPU MRR@10 of the same pruned vectors (E7 spladev3 scoring)
+            gpu = scfg.get("gpu_mrr10", {}).get(str(k))
+            for r in bench.rows[n0:]:
+                if r["exact"] and gpu is not None:
+                    r["gpu_mrr10"], r["gpu_mrr10_diff"] = gpu, r["mrr@10"] - gpu
+                    if abs(r["mrr@10"] - gpu) > scfg.get("gpu_mrr10_tol", 0.05):
+                        logger.warning("%s: MRR@10 %.3f vs GPU %.3f", r["name"], r["mrr@10"], gpu)
+            bench.flush()
+            del Qs, Ds
+            gc.collect()
+        del Qf, Df
+        gc.collect()
 
     summary["points"] = bench.rows
     summary["status"] = "complete"

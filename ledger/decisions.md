@@ -82,3 +82,10 @@ Addendum (2026-12-06, francesco): E11 adds `kannolo_hnsw`, kANNolo HNSW over the
 and MRL are also compared under the same index family (graph), not only Seismic vs FAISS HNSW. Same grid as FAISS
 (M=32, efC=200, efS 16..512), graph="permuted"; latency 1 thread. Library control: kANNolo HNSW on MRL d=64/128 vs
 the FAISS HNSW rows. New dep kannolo 0.19.0 (PyPI wheels, Linux + macOS). Config: configs/E11_msmarco1m_kannolo.toml.
+Addendum (2026-12-14, francesco): E11 adds `splade` (naver/splade-v3 @ fdfeceb), the same SPLADE baseline as the GPU
+part, so the CPU Pareto plot has it too. Vectors are the GPU part's unpruned encodings
+(predictions/E10/artifacts/msmarco_1m_spladev3_fp32, same manifest sha256), pruned exactly as on GPU: top-k positive
+weights of queries and passages, ties to the lower vocab id, raw dot product, no normalization, k=2..64, no unpruned
+point. Methods: numba exact TAAT, Seismic brute force + index, kANNolo HNSW, with the grids of msmarco1m_cpu/_kannolo.
+Exact CPU rows must reproduce the GPU MRR@10 (E7 msmarco_1m_spladev3_scoring). SPLADE-v3 is trained on MS MARCO, so
+it is an in-domain reference, not a like-for-like baseline. Config: configs/E11_msmarco1m_splade.toml.
