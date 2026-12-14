@@ -9,7 +9,8 @@
 
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
-source jobs/snellius/env.sh
+runtime="${PERFORMANCE_RUNTIME:-$PWD}"
+source "$runtime/jobs/snellius/env.sh"
 command="${1:?expected reproduce, benchmark or encoding}"
 config="${2:?expected config path}"
 shift 2
@@ -27,10 +28,13 @@ export TRITON_CACHE_DIR="$SCRATCH_ROOT/triton-cache/gpu_inverted"
 export MAX_JOBS=2
 # Prefer an explicitly selected environment (e.g. a linked worktree).
 export UV_PROJECT_ENVIRONMENT="${UV_PROJECT_ENVIRONMENT:-$PWD/.venv}"
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$runtime/src${PYTHONPATH:+:$PYTHONPATH}"
 mkdir -p "$TORCH_EXTENSIONS_DIR" "$TRITON_CACHE_DIR"
-run_name=$(uv run --frozen --no-sync python -c \
-    'import sys,tomllib; print(tomllib.load(open(sys.argv[1],"rb"))["run_name"])' "$config")
+if [[ -f "$runtime/SHA256SUMS" ]]; then
+    (cd "$runtime" && sha256sum --quiet -c SHA256SUMS)
+fi
+run_name=$(uv run --project "$runtime" --frozen --no-sync python -c \
+    'import sys,tomllib; print(tomllib.load(open(sys.argv[1],"rb"))["run_name"])' "$runtime/$config")
 if [[ "${1:-}" == --preflight-only && "$command" != encoding ]]; then
     run_name="${run_name}_preflight"
 fi
@@ -47,4 +51,5 @@ share_results() {
     fi
 }
 trap share_results EXIT
-uv run --frozen --no-sync python -m "csrv2_repro.performance.$command" --config "$config" "$@"
+uv run --project "$runtime" --frozen --no-sync python -m \
+    "csrv2_repro.performance.$command" --config "$runtime/$config" "$@"

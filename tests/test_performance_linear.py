@@ -120,9 +120,14 @@ def test_controller_uses_inline_checks_without_repreparing_the_grid(tmp_path):
     assert state["status"] == "complete" and len(state["quality"]) == state["quality_expected"] == 6
 
 
-@pytest.mark.parametrize("scope", ["scoring", "search"])
-def test_real_worker_uses_dense_base_and_keeps_quality_outside_scoring(tmp_path, scope):
+@pytest.mark.parametrize(
+    "scope,method",
+    [("scoring", "native_spmm"), ("search", "native_spmm"), ("search", "native_spgemm")],
+)
+def test_real_worker_uses_dense_base_and_keeps_quality_outside_scoring(tmp_path, scope, method):
     """Exercise actual linear scoring/search workers; only scoring owns canonical quality."""
+    if method == "native_spgemm" and not torch.backends.mkl.is_available():
+        pytest.skip("CSR x CSR CPU multiplication requires MKL; exercised on Linux before dispatch")
     head = fixture_config(tmp_path, input_dim=2560, hidden_dim=16)
     cfg = data.load_config(
         Path(__file__).parents[1] / "configs/performance/msmarco/linear_scoring.toml"
@@ -168,7 +173,12 @@ def test_real_worker_uses_dense_base_and_keeps_quality_outside_scoring(tmp_path,
     ):
         benchmark.worker(
             cfg,
-            dict(method="native_spmm", k=2, selector="contiguous_topk", block_size=1000000),
+            dict(
+                method=method,
+                k=2,
+                selector="padded_row" if method == "native_spgemm" else "contiguous_topk",
+                block_size=1000000,
+            ),
             path,
             False,
             False,

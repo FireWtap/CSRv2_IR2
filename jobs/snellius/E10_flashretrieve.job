@@ -10,9 +10,9 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 export SCRATCH_ROOT=/scratch-shared/scur0911/csrv2
-source jobs/snellius/env.sh
-module load CUDA/12.6.0
 runtime="${FLASH_RETR_RUNTIME:-$PWD}"
+source "$runtime/jobs/snellius/env.sh"
+module load CUDA/12.6.0
 config="${1:-configs/performance/extensions/flashretrieve_check.toml}"
 export UV_PROJECT_ENVIRONMENT="$PWD/outputs/experiments/flashretrieve/.venv"
 export PYTHONPATH="$runtime/src"
@@ -36,5 +36,14 @@ share_results() {
     fi
 }
 trap share_results EXIT
+if [[ -n "${SLURM_JOB_END_TIME:-}" ]]; then
+    export PERFORMANCE_DEADLINE=$(( SLURM_JOB_END_TIME - 60 ))
+fi
 uv run --project "$runtime" --frozen --no-sync python -m \
     csrv2_repro.performance.flash_retrieve --config "$runtime/$config"
+# Relevance is CPU-only and uses rankings already collected by the timed sweep.
+if uv run --project "$runtime" --frozen --no-sync python -c \
+    'import sys,tomllib; sys.exit(0 if "qrels" in tomllib.load(open(sys.argv[1],"rb")) else 1)' "$runtime/$config"; then
+    uv run --project "$runtime" --frozen --no-sync python -m \
+        csrv2_repro.performance.flash_retrieve.quality --config "$runtime/$config"
+fi

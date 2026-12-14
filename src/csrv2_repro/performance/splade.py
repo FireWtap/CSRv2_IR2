@@ -65,14 +65,8 @@ def load_role(root: Path, role: str, ids: list[str], width: int, expected: dict)
     return sparse.vstack(matrices, format="csr"), paths
 
 
-def representation(
-    cfg: dict,
-    rows: list[dict],
-    k: int | None,
-    device: torch.device,
-    block_size: int | None = None,
-) -> tuple:
-    """Return raw dot-product query [Q,H] and document CSR [N,H] vectors, never dense corpus."""
+def load_vectors(cfg: dict, rows: list[dict], k: int | None) -> tuple:
+    """Validate ordered artifacts and return CPU CSR roles with original, unnormalized weights."""
     root = data.path_value(cfg["artifact_dir"])
     metadata_path = root / "metadata.json"
     metadata = json.loads(metadata_path.read_text())
@@ -104,6 +98,21 @@ def representation(
             max_nnz=int(counts.max()),
             zero_rows=int((counts == 0).sum()),
         )
+        vectors[role] = matrix
+    return vectors, paths, stats
+
+
+def representation(
+    cfg: dict,
+    rows: list[dict],
+    k: int | None,
+    device: torch.device,
+    block_size: int | None = None,
+) -> tuple:
+    """Return raw dot-product query [Q,H] and document CSR [N,H] vectors, never dense corpus."""
+    matrices, paths, stats = load_vectors(cfg, rows, k)
+    vectors = {}
+    for role, matrix in matrices.items():
         if role == "query":
             vectors[role] = torch.from_numpy(matrix.toarray()).to(device)
         else:

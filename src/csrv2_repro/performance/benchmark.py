@@ -23,28 +23,48 @@ from . import checks, data, measurement, quality, scoring, selection
 from .measurement import save
 
 
+def provenance(cfg: dict) -> dict:
+    """Record the frozen runtime identity and actual checkout state for queued jobs."""
+    result = data.provenance(cfg)
+    root = data.RESULTS.parent
+    guard = root / "SHA256SUMS"
+    if guard.exists():
+        checkout = subprocess.check_output(
+            ["git", "rev-parse", "--show-toplevel"], cwd=root, text=True
+        ).strip()
+        result["git_dirty"] = bool(
+            subprocess.check_output(
+                ["git", "status", "--porcelain", "--", ".", ":!ledger"], cwd=checkout, text=True
+            ).strip()
+        )
+        result["execution_source_manifest_sha256"] = data.digest(guard)
+    return result
+
+
 def validate_config(cfg: dict, reproduction: bool = False) -> None:
     """Reject ambiguous methods and invalid dimensions before loading data or CUDA."""
     if "repeat_corpus_to" in cfg or "corpus_seed" in cfg:
         raise ValueError("Repeated corpora are retired; provide an explicit real-corpus manifest")
     is_splade = cfg.get("representation") == "spladev3"
-    is_linear = cfg.get("representation") == "csrv2_linear"
+    is_linear = cfg.get("representation") in ("csrv2_linear", "linear_splade")
     if is_linear and (
-        cfg["methods"] != ["native_spmm"]
+        cfg["methods"] not in (["native_spmm"], ["native_spgemm"])
         or cfg["embedding_dim"] != 2560
         or cfg["dtype"] != "float32"
         or cfg["scope"] not in ("scoring", "search")
         or cfg["corpus_block_sizes"] != [1000000]
     ):
         raise ValueError(
-            "CSRv2-linear Pareto requires original FP32 Qwen vectors and one 1M SpMM block"
+            "Linear-head Pareto requires original FP32 Qwen vectors and one 1M native sparse block"
         )
     if is_splade and (
-        cfg["methods"] not in (["native_spmm"], ["gpusparse"])
+        cfg["methods"] not in (["native_spmm"], ["native_spgemm"], ["gpusparse"])
         or cfg["dtype"] != "float32"
         or cfg["embedding_dim"] != 30522
     ):
-        raise ValueError("SPLADEv3 uses FP32 native_spmm or gpusparse with its original vocabulary")
+        raise ValueError(
+            "SPLADEv3 requires FP32 native sparse or gpusparse with its original vocabulary"
+        )
     if "gpusparse" in cfg["methods"] and (
         cfg["selection_methods"] != ["dense_topk"]
         or cfg["scope"] not in ("scoring", "search")
@@ -55,7 +75,7 @@ def validate_config(cfg: dict, reproduction: bool = False) -> None:
         {"native_spmm"} if is_splade or is_linear else {"qwen_dense", "mrl", "native_spmm"}
     )
     if "qrels" in cfg and (
-        cfg["scope"] != "scoring"
+        cfg["scope"] not in ("scoring", "search")
         or cfg["corpus_block_sizes"] != [1000000]
         or cfg["top_n"] != 10
         or type(cfg.get("quality_batch_size")) is not int
@@ -63,7 +83,7 @@ def validate_config(cfg: dict, reproduction: bool = False) -> None:
         or not quality_methods.issubset(cfg["methods"])
     ):
         raise ValueError(
-            "Quality sweep requires scoring, one original 1M block, top-10 and positive quality_batch_size"
+            "Quality requires native SpMM, one original 1M block, top-10 and positive quality_batch_size"
         )
     for key in (
         "query_batch_size",
@@ -155,8 +175,8 @@ def representation_name(cfg: dict, case: dict) -> str:
     """Keep distinct quality artifact names while preserving legacy Qwen/CSRv2 names."""
     if cfg.get("representation") == "spladev3":
         return "spladev3_full" if case["k"] is None else f"spladev3_k{case['k']}"
-    if cfg.get("representation") == "csrv2_linear":
-        return f"csrv2_linear_k{case['k']}"
+    if cfg.get("representation") in ("csrv2_linear", "linear_splade"):
+        return f"{cfg['representation']}_k{case['k']}"
     if case["method"] == "qwen_dense":
         return "qwen_dense"
     prefix = "mrl" if case["method"] == "mrl" else "csrv2"
@@ -205,7 +225,7 @@ def worker(cfg: dict, case: dict, path: Path, preflight: bool, reproduction: boo
         status="initializing",
         samples=[],
         profile_samples=[],
-        provenance=data.provenance(cfg),
+        provenance=provenance(cfg),
         units="ms per query batch",
     )
     save(path, result)
@@ -267,7 +287,13 @@ def worker(cfg: dict, case: dict, path: Path, preflight: bool, reproduction: boo
         is_linear = cfg.get("representation") == "csrv2_linear"
         name = "dense" if is_linear or method in ("mrl", "qwen_dense") else "csrv2"
         sae = None
-        if cfg.get("representation") == "spladev3":
+        if cfg.get("representation") == "linear_splade":
+            from . import splade_linear
+
+            queries, documents, paths, head = splade_linear.representation(cfg, rows, k, device)
+            result.update(linear_head=head, similarity="dot", normalization="none")
+            vectors = None
+        elif cfg.get("representation") == "spladev3":
             from . import splade
 
             queries, documents, paths, active = splade.representation(
@@ -390,7 +416,7 @@ def worker(cfg: dict, case: dict, path: Path, preflight: bool, reproduction: boo
         result["score_check"] = checks.check_scores(
             raw if scoring.document_major(method) else raw.transpose(0, 1), documents[0], first
         )
-        if is_linear or method in ("gpu_blocked", "gpusparse"):
+        if (is_linear or method in ("gpu_blocked", "gpusparse")) and raw.layout == torch.strided:
             # Validate four full-corpus rankings without selecting along strided score columns.
             scores = raw[:, :4].T.contiguous() if scoring.document_major(method) else raw[:4]
             actual = selection.select(scores, cfg["top_n"], "dense_topk")
@@ -590,7 +616,7 @@ def orchestrate(
         status="preflight",
         protocol=cfg,
         cases=[],
-        provenance=data.provenance(cfg),
+        provenance=provenance(cfg),
         source_sha256={p.name: data.digest(p) for p in Path(__file__).parent.glob("*.py")},
     )
     deadline = float(os.environ.get("PERFORMANCE_DEADLINE", time.time() + cfg["max_seconds"]))
@@ -692,7 +718,7 @@ def orchestrate(
                     state["quality"][key] = json.loads(path.read_text())
             state["quality_expected"] = (
                 len(cfg["ks"]) + int(cfg.get("include_unpruned", False))
-                if cfg.get("representation") in ("spladev3", "csrv2_linear")
+                if cfg.get("representation") in ("spladev3", "csrv2_linear", "linear_splade")
                 else 1 + 2 * len(cfg["ks"])
             )
             if len(state["quality"]) != state["quality_expected"]:

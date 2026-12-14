@@ -956,3 +956,45 @@ references. No timing/kernel arithmetic changes, GPU jobs, encoding or remote
 checkout mutation. Validate CPU suite, config graphs/CLI and both notebooks
 against saved measurements. Three local commits cover duplication/notebooks,
 backend diagnostics and configuration/documentation cleanup.
+
+## D-071 (2026-12-14, niccolo/codex) Prepare missing SPLADE evaluations
+
+User requests code/config/job checks before reviewing configurations; no GPU
+submission yet. Exclude our custom scorer. Reuse complete lexical SPLADEv3
+artifacts for pinned FlashRetrieve full top10 at sixcaps2/4/8/16/32/64,
+one1M index,B512/100warmups/2000rounds; retain FP16 document storage and actual
+saved-ranking CPU relevance, existing native-stream markers and both device/
+whole-call walls. Separately evaluate Samuele's existing E11 linear_splade
+trial2 best128 on cached original Qwen2560 using existing CSRv2-linear SpMM
+scoring-only protocol/allquery canonical quality, one1M block/sixcaps. Head
+log1p(ReLU)/TopK/raw dot/no output norm; not lexical SPLADEv3 or identical
+training objective to CSRv2-linear. Pin archive/portable/original hashes from
+published branch1dc1c28; safe tensor/canary loading without pickle/extraction.
+No new encoding/training/custom kernels/baseline reruns. CPU checks before
+review; remote artifacts/real-head canaries/environment still need checking.
+Small results shared under E10/E7 respectively, logs outputs/slurm.
+
+## D-072 (2026-12-14, niccolo/codex) Submit seven missing full-search sweeps
+
+User authorizes implementation and submission of the reviewed seven-job plan.
+Four native jobs: SPLADE-linear SpMM, plus CSRv2-linear/SPLADE-linear/SPLADEv3
+SpGEMM. Three FlashRetrieve jobs: CSRv2-linear/SPLADE-linear/SPLADEv3. No custom
+scorer or already-completed baselines. All42cases use the same real1M manifest,
+6980query order, k2/4/8/16/32/64, B512/100warmups/2000timed batches, exact top10,
+one full corpus block/index, A10040GB. Native FP32/highest complete search includes
+query formatting/top10/layout conversion; SpMM contiguous_topk and SpGEMM
+padded_row fixed across caps. Preserve cosine for CSRv2-linear and raw dot for
+both SPLADE representations. Only new SPLADE-linear SpMM computes canonical
+allquery quality (untimed); other native jobs reference existing/same-head FP32
+quality. Flash uses pinned unmodified engine with FP16 documents/FP32queries
+and actual saved-ranking relevance, preserving GPU-ready and whole-call clocks.
+Same10pair/2%marker gate/allround-if-accepted/20profile fallback; native phase
+timings and Flash coupled interval retained. New SPLADE-linear search config
+supersedes unexecuted scoring-only config, avoiding redundant sweep. No train/
+encoding. Native90min and Flash60min allocation ceilings; complete-call budget
+and GPU correctness/memory gates before loops, explicit resource failures without
+changing scorer/partitioning. Freeze sources/configs in existing ~/code/outputs,
+guard hashes and optional environment, preserve mutable remote changes with
+backup; queued jobs use exported runtime, not later edits. Results E7/E10 and
+matching shared predictions, logs outputs/slurm, submission receipt references
+all seven jobs. Existing completed linear full-search59m29 motivates90min ceiling.

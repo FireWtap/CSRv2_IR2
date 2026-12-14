@@ -7,6 +7,7 @@ import gc
 import importlib.metadata
 import json
 import logging
+import os
 import subprocess
 import tempfile
 import time
@@ -68,29 +69,50 @@ def cpu_csr(tensor: torch.Tensor) -> sparse.csr_matrix:
 @torch.inference_mode()
 def prepare(cfg: dict, rows: list[dict], k: int) -> tuple:
     """Reuse audited embeddings/SAE/normalization, then release all preparation GPU state."""
-    vectors, paths = data.load_vectors(cfg, rows, ("csrv2",))
-    sae = (
-        SparseAutoEncoder.load(
-            cfg["csrv2"]["model"],
-            subfolder="3_SparseAutoEncoder",
-            revision=cfg["csrv2"]["revision"],
+    if cfg.get("representation") == "spladev3":
+        from .. import splade
+
+        # SPLADE weights are raw dot-product features: no SAE, L2 norm or dense query copy.
+        vectors, paths, _ = splade.load_vectors(cfg, rows, k)
+        return checked_csr(vectors["query"]), checked_csr(vectors["document"]), paths
+    if cfg.get("representation") == "linear_splade":
+        from .. import splade_linear
+
+        queries, blocks, paths, _ = splade_linear.representation(cfg, rows, k, torch.device("cuda"))
+    else:
+        is_linear = cfg.get("representation") == "csrv2_linear"
+        name = "dense" if is_linear else "csrv2"
+        vectors, paths = data.load_vectors(cfg, rows, (name,))
+        if is_linear:
+            from .. import linear
+
+            sae, _ = linear.load_head(cfg, torch.device("cuda"))
+            linear.verify_canaries(cfg, sae, torch.device("cuda"))
+            linear.check_inputs(vectors)
+        else:
+            sae = (
+                SparseAutoEncoder.load(
+                    cfg["csrv2"]["model"],
+                    subfolder="3_SparseAutoEncoder",
+                    revision=cfg["csrv2"]["revision"],
+                )
+                .to("cuda")
+                .eval()
+            )
+        queries, blocks = data.representation(
+            vectors,
+            name,
+            k,
+            sae,
+            cfg["documents"],
+            torch.device("cuda"),
+            sae_prepare_block_size=cfg["prepare_batch_size"],
         )
-        .to("cuda")
-        .eval()
-    )
-    queries, blocks = data.representation(
-        vectors,
-        "csrv2",
-        k,
-        sae,
-        cfg["documents"],
-        torch.device("cuda"),
-        sae_prepare_block_size=cfg["prepare_batch_size"],
-    )
+        del sae, vectors
     if len(blocks) != 1 or blocks[0].shape[0] != cfg["documents"]:
         raise ValueError("Expected exactly one complete corpus block")
     queries, documents = cpu_csr(queries), cpu_csr(blocks[0])
-    del sae, blocks, vectors
+    del blocks
     gc.collect()
     torch.cuda.empty_cache()
     return queries, documents, paths
@@ -294,7 +316,12 @@ def run_case(cfg: dict, rows: list[dict], k: int, root: Path) -> dict:
             corpus_blocks=1,
             index_internal_tile_documents=search.engine.index_tile,
             pruning_block_documents=search.engine.block_size,
-            similarity="dot on normalized CSRv2 vectors; no post-FP16 renormalization",
+            representation=cfg.get("representation", "csrv2"),
+            similarity=(
+                "raw SPLADE dot product; no normalization"
+                if cfg.get("representation") in ("spladev3", "linear_splade")
+                else "dot on normalized CSRv2 vectors; no post-FP16 renormalization"
+            ),
             document_dtype="float16",
             query_dtype="float32",
             accumulator_dtype="float32",
@@ -348,6 +375,12 @@ def run_case(cfg: dict, rows: list[dict], k: int, root: Path) -> dict:
             pairs.append(pair)
         result["markers"] = marker_calibration(pairs, cfg["marker_overhead_limit"])
         marked = result["markers"]["accepted"]
+        if "PERFORMANCE_DEADLINE" in os.environ:
+            # Use whole calls for budgeting: CPU packing/collection still consume allocation time.
+            probe_ms = max(p["unmarked"]["wall_ms"] for p in pairs)
+            predicted = 1.5 * (cfg["search_rounds"] + cfg["profile_rounds"]) * probe_ms / 1000
+            if predicted + 60 > float(os.environ["PERFORMANCE_DEADLINE"]) - time.time():
+                raise RuntimeError("Complete-call estimate exceeds remaining allocation time")
         save(path, result)
         logging.info("k=%d: timing %d complete-search batches", k, cfg["search_rounds"])
         rankings = {}
@@ -419,6 +452,19 @@ def run_case(cfg: dict, rows: list[dict], k: int, root: Path) -> dict:
 
 def validate_config(cfg: dict) -> None:
     """Keep the initial integration narrow; reject scoring-only or externally blocked comparisons."""
+    representation = cfg.get("representation", "csrv2")
+    if representation not in ("csrv2", "spladev3", "csrv2_linear", "linear_splade"):
+        raise ValueError("Unsupported FlashRetrieve representation")
+    if representation in ("csrv2_linear", "linear_splade") and (
+        cfg["embedding_dim"] != 2560 or cfg.get("linear", {}).get("hidden_dim") != 10240
+    ):
+        raise ValueError("Linear heads require original Qwen2560 inputs and 10240 latent features")
+    if representation == "spladev3" and (
+        cfg["embedding_dim"] != 30522
+        or not cfg.get("splade", {}).get("revision")
+        or cfg.get("prompt_mode") != "none"
+    ):
+        raise ValueError("SPLADEv3 requires its pinned vocabulary and unprompted artifacts")
     if cfg["scope"] != "search" or cfg["documents"] != 1000000 or cfg["query_batch_size"] != 512:
         raise ValueError(
             "FlashRetrieve requires complete search on one 1M corpus with 512-query batches"
@@ -469,6 +515,12 @@ def main() -> None:
             raise RuntimeError("Expected one A100 40GB; no CPU/other GPU fallback")
         torch.set_float32_matmul_precision("highest")
         rows = data.load_rows(cfg)
+        if "qrels" in cfg:
+            from ..quality import load_labels
+
+            qids, _, _ = load_labels(cfg, rows)
+            if cfg["search_rounds"] * cfg["query_batch_size"] < len(qids):
+                raise ValueError("Too few timed batches to capture every query for quality")
         data.path_value(cfg["index_root"]).parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(
             prefix="flash-fixtures-", dir=data.path_value(cfg["index_root"]).parent

@@ -1,0 +1,49 @@
+# D-072: full frozen linear-head FlashRetrieve sweep: one GPU-resident 1M-document index per k.
+representation = "linear_splade"
+run_name = "msmarco_1m_splade_linear_flashretrieve_sweep"
+manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+embedding_source = "encoded"
+ks = [2, 4, 8, 16, 32, 64]
+scope = "search"
+query_batch_size = 512
+search_warmup = 100
+search_rounds = 2000
+prepare_batch_size = 16384
+top_n = 10
+marker_pairs = 10
+marker_overhead_limit = 0.02
+profile_rounds = 20
+embedding_dim = 2560
+dtype = "float32"
+device = "cuda"
+padding_side = "left"
+max_seq_length = 512
+prompt_mode = "query"
+query_prompt = "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: "
+document_prompt = ""
+
+documents = 1000000
+algorithm = "bm"
+index_root = "/scratch-shared/scur0933/csrv2/predictions/E10/flashretrieve_indexes/msmarco_1m_splade_linear"
+
+qrels = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/qrels.json"
+qrels_sha256 = "8f0be4860f8353f687b44105d025ba9c602f28ff769a824772d8904d114e4958"
+
+[dense]
+model = "Qwen/Qwen3-Embedding-4B"
+revision = "5cf2132abc99cad020ac570b19d031efec650f2b"
+cache_run = "qwen3_4b_dense_prompt_both_fp32"
+
+[csrv2]
+model = "Y-Research-Group/CSRv2-retrieval"
+revision = "af16198ddd83dec2d747756a1fb592378c15c4ac"
+cache_run = "released_ckpt_fp32"
+
+[linear]
+archive = "/scratch-shared/scur0933/csrv2/predictions/Niccolo handoff/selected-three-models-20261205.tar"
+archive_sha256 = "6964b97df1ae04883601cfb2ac3cda757f158dc75007724d80e36ca88c3eb5be"
+hidden_dim = 10240
+sha256 = "06d1532d006d6fba6026e276a502ba582235dc4e2cd610167c42a8d51f1c604e"
+original_checkpoint_sha256 = "9b915fbe4f1e7fdcf04fef082f0395eb60b5e0a7e878bab1ecf93ce81c6c907f"

@@ -23,6 +23,55 @@ from csrv2_repro.performance.flash_retrieve import (
 from csrv2_repro.performance.flash_retrieve.__main__ import quantization_check, validate_config
 
 
+def test_splade_adapter_preserves_raw_weights_without_sae(monkeypatch):
+    """Feed the sparse artifact loader directly; no Qwen/SAE or output normalization is allowed."""
+    from csrv2_repro.performance import splade
+    from csrv2_repro.performance.flash_retrieve import __main__ as runner
+
+    matrix = sparse.csr_matrix(np.array([[0, 3, 4]], dtype=np.float32))
+    monkeypatch.setattr(
+        splade,
+        "load_vectors",
+        lambda cfg, rows, k: ({"query": matrix, "document": matrix}, ["cached"], {}),
+    )
+    monkeypatch.setattr(
+        runner.data, "load_vectors", lambda *args: pytest.fail("Unexpected SAE path")
+    )
+    queries, docs, paths = runner.prepare(dict(representation="spladev3"), [], 2)
+    assert queries is matrix and docs is matrix and paths == ["cached"]
+    assert (queries @ docs.T).toarray().item() == 25
+
+
+def test_splade_flash_config_matches_completed_flash_protocol():
+    """SPLADE uses the same full-search clock/precision/grid and a distinct artifact/index/run."""
+    from pathlib import Path
+    from csrv2_repro.performance import data
+
+    root = Path(__file__).parents[1] / "configs/performance/extensions"
+    cfg = data.load_config(root / "spladev3_flashretrieve_sweep.toml")
+    old = data.load_config(root / "flashretrieve_sweep.toml")
+    validate_config(cfg)
+    for key in (
+        "ks",
+        "scope",
+        "documents",
+        "manifest_sha256",
+        "query_batch_size",
+        "search_warmup",
+        "search_rounds",
+        "algorithm",
+        "top_n",
+        "marker_pairs",
+        "marker_overhead_limit",
+        "profile_rounds",
+    ):
+        assert cfg[key] == old[key]
+    for key in ("artifact_dir", "index_root", "run_name"):
+        assert cfg[key] != old[key]
+    with pytest.raises(ValueError):
+        validate_config(dict(cfg, embedding_dim=2560))
+
+
 def test_stored_precision_and_input_guards():
     """Storage rounding is explicit; signed, nonfinite and overflowing features cannot slip through."""
     matrix = sparse.csr_matrix(np.array([[0.33333, 1e-10, 0]], dtype=np.float32))

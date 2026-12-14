@@ -120,7 +120,7 @@ def test_parent_preflight_stops_before_sweep(tmp_path):
 
     with (
         patch.object(benchmark.subprocess, "run", side_effect=fake_run),
-        patch.object(data, "provenance", return_value={}),
+        patch.object(benchmark, "provenance", return_value={}),
     ):
         result = benchmark.orchestrate(cfg, tmp_path / "config.toml", root, True, False)
     assert result["status"] == "preflight_passed" and len(calls) == 1
@@ -158,7 +158,7 @@ def test_budget_uses_complete_call(tmp_path):
 
     with (
         patch.object(benchmark.subprocess, "run", side_effect=fake_run),
-        patch.object(data, "provenance", return_value={}),
+        patch.object(benchmark, "provenance", return_value={}),
     ):
         with pytest.raises(RuntimeError, match="budget"):
             benchmark.orchestrate(cfg, tmp_path / "config.toml", root, False, False)
@@ -223,7 +223,7 @@ def test_dense_worker_end_to_end(tmp_path, preflight):
     path = tmp_path / "case.json"
     with (
         patch.object(data, "load_vectors", return_value=(arrays, ["fixture.npy"])),
-        patch.object(data, "provenance", return_value={}),
+        patch.object(benchmark, "provenance", return_value={}),
     ):
         benchmark.worker(cfg, case, path, preflight, False)
     result = json.loads(path.read_text())
@@ -292,7 +292,7 @@ def test_preflight_keeps_resource_failures_visible(tmp_path, preflight_only):
 
     with (
         patch.object(benchmark.subprocess, "run", side_effect=fake_run),
-        patch.object(data, "provenance", return_value={}),
+        patch.object(benchmark, "provenance", return_value={}),
     ):
         if preflight_only:
             result = benchmark.orchestrate(cfg, tmp_path / "config.toml", root, True, False)

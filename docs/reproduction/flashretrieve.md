@@ -247,7 +247,39 @@ CPU mapping/packing averages2.59–2.87ms, bulk collection0.20–0.25ms. Both th
 GPU-result and whole-call latencies are below the saved one-block MRL numbers
 at all six widths in these runs. Different allocations and FP16 document
 storage vsFP32 baselines remain qualifications; this does not isolate a
-precision-independent algorithm advantage. FP16 relevance metrics are not yet
-evaluated; the captured rankings permit CPU evaluation without new GPU search.
+precision-independent algorithm advantage. FP16 relevance metrics can be
+evaluated from the captured rankings without new GPU search.
 Verification receipt: `results/E10/msmarco_1m_csrv2_flashretrieve_sweep/verification.json`
 plus shared copy. No new job or notebook change was made during verification.
+
+## SPLADEv3 extension · submitted 14 December (D-072)
+
+Config: `configs/performance/extensions/spladev3_flashretrieve_sweep.toml`.
+Reuse complete SPLADEv3 shards, the same1M-document/6980-query manifest and
+unchanged pinned FlashRetrieve. No encoding, SAE, training or L2 normalization.
+Keep largest positive weights at k2/4/8/16/32/64 in the original30522 vocabulary.
+One document-only full-corpus index per k, no external blocking/custom scorer.
+
+Same completed CSRv2 FlashRetrieve protocol: B512/100warmups/2000timed batches,
+exact top10 on **FP16-stored documents**, FP32 queries/accumulation. Keep GPU-ready
+search and whole-call CPU+GPU walls; native-stream CUDA events with10-pair2%
+overhead gate, otherwise20 separate profiling batches. Scoring and selection
+are coupled: never label this scoring-only. Existing artifact/hash/order,
+overflow, sampled full-corpus correctness and public/staged parity gates remain.
+Wrapper checks qrels coverage before the sweep and evaluates actual saved FP16
+rankings on CPU afterward, no additional GPU search/FP32 quality reuse.
+
+Command (oneA10040GB/18CPUs,max60min, frozen runtime exported at submission):
+
+```bash
+mkdir -p outputs/slurm
+sbatch --job-name=E10_spladev3_flashretrieve --time=01:00:00 \
+  jobs/snellius/E10_flashretrieve.job \
+  configs/performance/extensions/spladev3_flashretrieve_sweep.toml
+```
+
+Results: `results/E10/msmarco_1m_spladev3_flashretrieve_sweep/` (summary, rawcases,
+rankings, quality.json), copied to the matching shared `predictions/E10/`.
+Indexes: shared `predictions/E10/flashretrieve_indexes/msmarco_1m_spladev3/`.
+Logs: `outputs/slurm/%x-%j.out`. Use existing isolated optional environment,
+check installed source hashes/CUDA12.6 and freeze adapter/config before dispatch.
