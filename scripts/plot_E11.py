@@ -151,7 +151,7 @@ def main() -> None:
     axes[0].set_ylim(0, (int(ymax * 1.08) // 10 + 1) * 10)
     axes[0].set_ylabel(METRIC_NAME[args.metric], color=MUTED, fontsize=11)
 
-    fig.text(0.012, 0.975, "On CPU, MRL + HNSW owns the latency frontier, even against CSRv2 on the same HNSW index",
+    fig.text(0.012, 0.975, "On CPU, MRL + HNSW and SPLADE-v3 + Seismic share the latency frontier; CSRv2 is never on it above MRR 8",
              fontsize=16, fontweight="bold", color=INK, va="top")
     fig.text(0.012, 0.915, "MS MARCO passages, 1M-passage subset, 6,980 dev queries. Each dot is one setting "
              "(k or dims, efSearch, n_postings, heap_factor).\nColour is the representation, marker the index: circle = HNSW graph (FAISS for dense/MRL, kANNolo for sparse), square = Seismic inverted index, hollow = exact.\nRinged dots form the Pareto frontier across all methods; "
