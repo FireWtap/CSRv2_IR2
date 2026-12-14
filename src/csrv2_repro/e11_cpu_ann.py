@@ -15,6 +15,9 @@ Representations, each with an exact search (ground truth for ANN fidelity) and a
   splade  k nonzeros    naver/splade-v3 vectors encoded by the GPU part (E7/E10 artifacts), pruned exactly as there
                         (top-k positive weights of queries AND passages, ties to the lower vocab id, raw dot
                         product, no normalization); same sparse methods as csrv2 (numba exact, Seismic, kANNolo)
+  csrv2_linear k nonzeros the GPU part's selected CSRv2-linear head (E5, D-030; one linear 2560->10240 sparse layer on
+                        the cached fp32 Qwen vectors, no adapter): top-k pre-activations, ReLU, L2-normalized (cosine),
+                        exactly as on GPU (E7 linear.py); same sparse methods as csrv2
   kANNolo HNSW is also run on chosen MRL dims (`kannolo_mrl_dims`) as a library control: if it matches FAISS
   HNSW there, the CSRv2-vs-MRL HNSW gap is the representation, not the library.
 Codes are L2-normalized, so the inner product every index computes equals the cosine of E6b (mteb).
@@ -197,8 +200,11 @@ def sae_codes(sae, path: Path, rows: np.ndarray, kmax: int, batch: int = 8192):
 def to_csr(idx: np.ndarray, val: np.ndarray, k: int, dim: int, normalize: bool = True) -> sp.csr_matrix:
     """k-sparse codes from the sorted top-kmax lists; drops ReLU zeros; rows L2-normalized (cosine)."""
     n = idx.shape[0]
+    # explicit copies: with k == kmax the slices can be views, and sort_indices() below would reorder the caller's
+    # val in place (happened for arrays of <= 256 rows, e.g. the CSRv2-linear canaries; full runs were unaffected)
     m = sp.csr_matrix(
-        (val[:, :k].ravel(), idx[:, :k].ravel().astype(np.int64), np.arange(0, n * k + 1, k)),
+        (np.array(val[:, :k], dtype=np.float32).ravel(), np.array(idx[:, :k], dtype=np.int64).ravel(),
+         np.arange(0, n * k + 1, k)),
         shape=(n, dim),
     )
     m.eliminate_zeros()
@@ -209,6 +215,70 @@ def to_csr(idx: np.ndarray, val: np.ndarray, k: int, dim: int, normalize: bool =
         m = sp.diags(1.0 / norms).astype(np.float32) @ m
         m.sort_indices()
     return m.astype(np.float32)
+
+
+def load_linear_head(lcfg: dict):
+    """Portable CSRv2-linear head (weight, pre_bias, latent_bias) in a standard SparseAutoEncoder, after checking
+    the file hashes and the exported cosine-score canaries (same checks as the GPU part's linear.py)."""
+    import hashlib
+
+    import torch
+    from safetensors.torch import load_file
+    from sentence_transformers.sparse_encoder.models import SparseAutoEncoder
+
+    root = Path(lcfg["head_dir"])
+
+    def sha(path: Path) -> str:
+        h = hashlib.sha256()
+        with open(path, "rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+        return h.hexdigest()
+
+    for name, key in (("head.safetensors", "sha256"), ("metadata.json", "metadata_sha256"),
+                      ("canaries.safetensors", "canaries_sha256")):
+        if sha(root / name) != lcfg[key]:
+            raise RuntimeError(f"changed CSRv2-linear file: {root / name}")
+    meta = json.loads((root / "metadata.json").read_text())
+    w = load_file(root / "head.safetensors", device="cpu")
+    sae = SparseAutoEncoder(input_dim=meta["input_dim"], hidden_dim=meta["output_dim"], k=2, k_aux=0,
+                            normalize=False).eval()
+    with torch.no_grad():
+        sae.encoder.weight.copy_(w["weight"])
+        sae.pre_bias.copy_(w["pre_bias"])
+        sae.latent_bias.copy_(w["latent_bias"])
+    sae.requires_grad_(False)
+
+    can = load_file(root / "canaries.safetensors", device="cpu")
+    x = can["inputs"].numpy()
+    checked = []
+    with tempfile.TemporaryDirectory() as td:
+        np.save(Path(td) / "x.npy", x)
+        ci, cv = sae_codes(sae, Path(td) / "x.npy", np.arange(len(x)), max(lcfg["ks"]))
+    for key, expected in can.items():
+        if not key.startswith("csrv2_linear_k"):
+            continue
+        k = int(key.removeprefix("csrv2_linear_k").removesuffix("_scores"))
+        if k > ci.shape[1]:
+            continue
+        c = to_csr(ci, cv, k, sae.hidden_dim).toarray()
+        if not np.allclose(c[:8] @ c[8:].T, expected.numpy(), rtol=1e-5, atol=1e-5):
+            raise RuntimeError(f"CSRv2-linear canary scores differ at k={k}")
+        checked.append(k)
+    if not set(lcfg["ks"]) <= set(checked):
+        raise RuntimeError("missing CSRv2-linear canaries for the requested k")
+    return sae, {"metadata": meta, "canary_ks": sorted(checked), "head_dir": str(root)}
+
+
+def check_gpu_mrr(bench, n0: int, scfg: dict, k: int) -> None:
+    """Exact rows of this k must reproduce the GPU part's MRR@10 for the same vectors (warning otherwise)."""
+    gpu = scfg.get("gpu_mrr10", {}).get(str(k))
+    for r in bench.rows[n0:]:
+        if r["exact"] and gpu is not None:
+            r["gpu_mrr10"], r["gpu_mrr10_diff"] = gpu, r["mrr@10"] - gpu
+            if abs(r["mrr@10"] - gpu) > scfg.get("gpu_mrr10_tol", 0.05):
+                logger.warning("%s: MRR@10 %.3f vs GPU %.3f", r["name"], r["mrr@10"], gpu)
+    bench.flush()
 
 
 def code_stats(D: sp.csr_matrix) -> dict:
@@ -603,7 +673,7 @@ FIRST_COLS = ["name", "rep", "dim_or_k", "method", "exact", "param", "mrr@10", "
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", required=True)
-    ap.add_argument("--only", choices=["dense", "mrl", "csrv2", "splade"], nargs="*", help="subset of representations")
+    ap.add_argument("--only", choices=["dense", "mrl", "csrv2", "splade", "csrv2_linear"], nargs="*", help="subset of representations")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config(args.config)
@@ -678,17 +748,30 @@ def main() -> None:
             n0 = len(bench.rows)
             added = bench.run_sparse(k, Qs, Ds, cfg["seismic"], rep="splade")
             stats["seismic_docs_added"] = added
-            # exact rows must reproduce the GPU MRR@10 of the same pruned vectors (E7 spladev3 scoring)
-            gpu = scfg.get("gpu_mrr10", {}).get(str(k))
-            for r in bench.rows[n0:]:
-                if r["exact"] and gpu is not None:
-                    r["gpu_mrr10"], r["gpu_mrr10_diff"] = gpu, r["mrr@10"] - gpu
-                    if abs(r["mrr@10"] - gpu) > scfg.get("gpu_mrr10_tol", 0.05):
-                        logger.warning("%s: MRR@10 %.3f vs GPU %.3f", r["name"], r["mrr@10"], gpu)
-            bench.flush()
+            check_gpu_mrr(bench, n0, scfg, k)  # same pruned vectors as E7 spladev3 scoring
             del Qs, Ds
             gc.collect()
         del Qf, Df
+        gc.collect()
+
+    if "csrv2_linear" in reps:
+        lcfg = cfg["csrv2_linear"]
+        sae, summary["csrv2_linear"] = load_linear_head(lcfg)
+        t0 = time.perf_counter()
+        qi, qv = sae_codes(sae, art / "dense_query.npy", inp["q_rows"], max(lcfg["ks"]))
+        di, dv = sae_codes(sae, art / "dense_document.npy", inp["d_rows"], max(lcfg["ks"]))
+        summary["csrv2_linear"]["encode_s"] = time.perf_counter() - t0
+        for k in lcfg["ks"]:
+            Qs, Ds = to_csr(qi, qv, k, sae.hidden_dim), to_csr(di, dv, k, sae.hidden_dim)
+            stats = {"documents": code_stats(Ds), "queries": code_stats(Qs)}
+            summary["csrv2_linear"].setdefault("code_stats", {})[str(k)] = stats
+            write_json(out_dir / "summary.json", summary)
+            n0 = len(bench.rows)
+            stats["seismic_docs_added"] = bench.run_sparse(k, Qs, Ds, cfg["seismic"], rep="csrv2_linear")
+            check_gpu_mrr(bench, n0, lcfg, k)  # same codes as E7 msmarco_1m_linear_scoring
+            del Qs, Ds
+            gc.collect()
+        del qi, qv, di, dv
         gc.collect()
 
     summary["points"] = bench.rows

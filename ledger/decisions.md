@@ -94,3 +94,10 @@ d=32..1024: the dense counterpart of an inverted index (a literal posting-list i
 every list holds every passage). nlist=4096 (~4 sqrt(N)), k-means on a seeded sample of 262,144 passages (64 per
 list), nprobe 1..256; full vectors stored, so scores are exact. Same data, queries, latency subset and node as
 msmarco1m_cpu. Config: configs/E11_msmarco1m_ivf.toml.
+
+Addendum (2026-12-14, francesco): E11 adds `csrv2_linear`, the GPU CSRv2-linear representation on CPU: the selected
+E5 head (E7/artifacts/csrv2_linear_selected, sha256 pinned in config, canaries checked) applied to the cached Qwen
+dense vectors, top-k pre-activations, ReLU, L2 norm, cosine; k=2..64; same methods/grids as CSRv2 (numba exact,
+Seismic, kANNolo HNSW); exact MRR@10 checked against E7 msmarco_1m_linear_scoring. Also fixes `to_csr`, which could
+reorder the caller's value array in place when k == kmax (arrays <= 256 rows only; prior full runs verified
+unaffected: exact CSRv2 MRR = E7 GPU to 1e-12). Config: configs/E11_msmarco1m_linear.toml.
