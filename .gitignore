@@ -16,6 +16,8 @@ docs/paper/*.pdf
 docs/paper/latex_src/
 
 # Large artifacts: embeddings, checkpoints, run dirs, caches. Never commit.
+# Local result imports (existing tracked results remain tracked).
+/results/
 outputs/
 wandb/
 *.npz
