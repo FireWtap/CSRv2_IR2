@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH --job-name=E12-verify
+#SBATCH --partition=interactive
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --time=00:20:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export RUN_COMMIT="${1:?pass source commit}"
+PROJECTION_ID="${2:?pass projection job ID}"
+RUN_ID="${3:?pass transfer job ID}"
+git diff --quiet "$RUN_COMMIT" -- src/csrv2_repro/e12_* scripts/collect_e12_transfer.py configs/E12_*.toml jobs/snellius/E12_verify.job pyproject.toml uv.lock third_party
+export PYTHONPATH="$PWD/src" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
+export MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 SLURM_EXPORT_ENV=ALL
+srun --export=ALL uv run --offline --frozen --no-sync python -u scripts/collect_e12_transfer.py \
+    --config configs/E12_transfer.toml --projection "$SCRATCH_ROOT/evaluation/E12-projection-$PROJECTION_ID" \
+    --experiment "$SCRATCH_ROOT/evaluation/E12-transfer-$RUN_ID" --dest results/E12/transfer

@@ -160,3 +160,54 @@ def test_all_conditions(lib):
     assert results["baseline"][0]["mrr10_delta_ci95"] == [0, 0]
     assert results["hub_drop"][0]["index_bytes_pct_change"] < 0
     assert results["hub_replace"][0]["index_bytes_pct_change"] == 0
+
+
+def test_semantic_profile_pairing(tmp_path):
+    import json
+    from csrv2_repro.e12_transfer import semantic
+
+    rng = np.random.default_rng(42)
+    x = rng.random((64, 2560), dtype=np.float32)
+    np.save(tmp_path / "dense_document.npy", x)
+    ids = np.arange(64).reshape(16, 4)
+    texts = [f"topic{i // 4} section{i // 4} other" for i in range(64)]
+    with (tmp_path / "manifest.jsonl").open("w") as f:
+        f.write("{}\n" * 6980)
+        for t in texts:
+            f.write(json.dumps({"text": t}) + "\n")
+    data = {
+        "tasks": {"a": {"shards": [{"path": tmp_path / "dense_document.npy", "side": "document"}]}}
+    }
+    cfg = dict(inputs_dir=tmp_path, artifact_dir=tmp_path, permutations=5, seed=12)
+    panel = dict(features=np.arange(16), source_ids=ids, target_ids=ids)
+    [result] = semantic(cfg, [panel], texts, data, ["a"])
+    assert result["tfidf_cosine"]["same_feature"] == pytest.approx(1.0)
+    assert result["tfidf_cosine"]["lift"] > 0.9
+    assert result["qwen_centroid_cosine"]["same_feature"] == pytest.approx(1.0)
+    assert result["qwen_centroid_cosine"]["lift"] > 0
+
+
+def test_independent_rescoring():
+    import pytrec_eval
+    import runpy
+    from pathlib import Path
+
+    collect = runpy.run_path(str(Path(__file__).parents[1] / "scripts/collect_e12_transfer.py"))
+    qids = ["10", "20", "30"]
+    pids = [str(i) for i in range(20)]
+    rels = [{2, 5}, {11}, {10, 12, 16, 19}]
+    qrels = {q: {pids[j]: 1 for j in rr} for q, rr in zip(qids, rels)}
+    ev = pytrec_eval.RelevanceEvaluator(qrels, {"recip_rank", "ndcg_cut.10"})
+    ids = np.stack([np.arange(10), np.arange(10), np.arange(16, 6, -1)])
+    np.testing.assert_allclose(collect["rescore"](ids, qids, pids, ev), metrics(ids, rels))
+
+
+def test_projection(tmp_path):
+    import torch
+    from csrv2_repro.e12_project import project
+
+    x = np.random.default_rng(10).normal(size=(9, 2560)).astype(np.float32)
+    project(lambda x: x, [x[:3], x[3:]], tmp_path / "sample", 9, 6, 2)
+    vals, ids = torch.from_numpy(x).topk(6)
+    np.testing.assert_equal(np.load(tmp_path / "sample_ids.npy"), ids.numpy())
+    np.testing.assert_equal(np.load(tmp_path / "sample_values.npy"), vals.numpy())
