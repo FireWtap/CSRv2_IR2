@@ -529,3 +529,31 @@ test queries; no retraining or backbone encoding):
   centroids and (2) human-judged qrels micro-clusters (queries with >=5 judged positives).
 One H100 scratch-node job (45m limit, ~10m expected + 35m tolerance); verify all 17
 released_ckpt_fp32 cache shards and unmasked baseline nDCG@10 anchors.
+
+## D-037 (2026-12-15, Samu / codex) E12 Phase 2 transfer and Phase 3 measured retrieval
+User requested both follow-ups. Freeze D-036's three primary heads and compare the eight
+MTEB corpora with the team's MS MARCO v1 passage dev/small subset (1M passages including all
+7,433 judged positive IDs, 6,980 queries, seed42). Use the existing fp32 E7 caches with
+query instructions and raw passages. Document prompting thus differs from the MTEB adapter
+cache. No new training or backbone encoding. This tests transfer across datasets, without
+assuming MS MARCO was unseen by the authors or during pretraining. Do not mix with Table 3.
+Phase 2 compares document frequency ranks, top-100 hub overlap, dead features, and the
+semantic alignment of the same feature's highly activating documents across corpora at
+k=2,16,64. Compare text profiles to shuffled features of similar frequency, report sample
+coverage, and measure judged query-passage coactivation versus random pairs. Check for
+duplicate texts. Keep documents, per-query scores and embeddings on scratch.
+Phase 3 uses the same fixed budgets and an exact CPU inverted index. Contrast unmasked,
+drop after TopK, and replace before TopK using 100 highest MS MARCO document-frequency
+features, with size-matched random alive controls. Select masks without query judgments.
+Measure actual index bytes, build time, postings, single-thread top-10 latency with warmup
+and repeats, and all-query MRR@10 and nDCG@10 x100. Keep zero scores, break ties by lower
+passage row, check against independent exact search. Separate projection and index work.
+Precompute top 164 features to support exact replacement. Use Snellius Genoa CPU jobs,
+source guarded, locked environment, fp32 and no GPU reservation. Status active.
+
+## D-038 (2026-12-15, codex) Run D-037 on interactive CPU allocation
+The gpuuva090 account has no genoa or rome batch budget. Use the supported interactive
+partition (two CPU cores, shared Rome nodes), bounded-memory projection from the verified
+D-035 portable weights and D-036 released weights, and single-thread timing on one pinned
+CPU. Randomize timing order, report dispersion and avoid comparisons to dedicated nodes.
+Supersedes D-037's Genoa choice only. No GPU or new dependency. Status active.
