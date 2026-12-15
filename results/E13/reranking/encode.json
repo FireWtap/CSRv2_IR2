@@ -1,0 +1,22 @@
+{
+  "git_commit": "2c54d62fa2a5131fd885834ef25f8658d4fc7395",
+  "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+  "config": "configs/E13_nonretrieval.toml",
+  "config_sha256": "a1396e5bc10981fa8765e73c78f3c873c0cbc42766e15963e10d60a2f3db0100",
+  "family": "reranking",
+  "phase": "encode",
+  "manifest_sha256": "bf953703104a8cc5f1c902089adf67753919865b7b8b2c211093f57f5504c432",
+  "afterok": [],
+  "jobs": [
+    {
+      "id": "30620248",
+      "target": "0",
+      "minutes": 220
+    },
+    {
+      "id": "30620249",
+      "target": "1,2",
+      "minutes": 85
+    }
+  ]
+}
