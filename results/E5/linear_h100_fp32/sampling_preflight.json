@@ -1,0 +1,129 @@
+{
+  "provenance": {
+    "git_commit": "0ab736a2ae0967f42106a397f33a2992171d3a29",
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "config": {
+      "exp_id": "E5",
+      "run_name": "linear_h100_bs512_fp32",
+      "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "seed": 1227,
+      "embedding_dim": 2560,
+      "hidden_dim": 10240,
+      "batch_size": 512,
+      "auxk": 1024,
+      "dead_threshold": 30,
+      "initial_k": 64,
+      "target_k": 2,
+      "evaluation_k": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "epochs": 128,
+      "lr": 2e-05,
+      "weight_decay": 0.0001,
+      "beta": 0.1,
+      "gamma": 1.0,
+      "cpu_threads": 8,
+      "log_every_steps": 100,
+      "checkpoint_every_steps": 1000,
+      "checkpoint_every_seconds": 600
+    },
+    "slurm_job_id": "29180698",
+    "timestamp_utc": "2026-11-12T13:38:53.888383+00:00",
+    "source_sha256": {
+      "configs/E5_linear_h100.toml": "6ad0352c0de819c4764e9be5a877a5533bcbbaae7d68046728ea84f5a9f643ad",
+      "jobs/snellius/E5_linear_h100.job": "e29e4036cafac8cb14957374a2f930ee72b91a43b9f0ca233bdb96a402dcb8bc",
+      "src/csrv2_repro/sae_train.py": "86c92d21e7cd2ba52dd31af09da6086536a003065dfc3890fd188a8335aeef12",
+      "src/csrv2_repro/sae_sampling.py": "4e9870ba9e881f8dda8967e68ae4ec8a75be430bffab3976282190ed8b72c53a",
+      "src/csrv2_repro/upstream_sae.py": "2b4c5caf7e13de5a76d590a39e4c80466bb0bf9bbb6596350e260415cf9be3d8"
+    }
+  },
+  "dataset_sha256": "9a35f1f0336e1c7f7dbcdf4e426cfa608b8392f8ad4f9cf7578d7d32436ae332",
+  "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+  "config": {
+    "exp_id": "E5",
+    "run_name": "linear_h100_bs512_fp32",
+    "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+    "seed": 1227,
+    "embedding_dim": 2560,
+    "hidden_dim": 10240,
+    "batch_size": 512,
+    "auxk": 1024,
+    "dead_threshold": 30,
+    "initial_k": 64,
+    "target_k": 2,
+    "evaluation_k": [
+      2,
+      4,
+      16,
+      64,
+      2560
+    ],
+    "epochs": 128,
+    "lr": 2e-05,
+    "weight_decay": 0.0001,
+    "beta": 0.1,
+    "gamma": 1.0,
+    "cpu_threads": 8,
+    "log_every_steps": 100,
+    "checkpoint_every_steps": 1000,
+    "checkpoint_every_seconds": 600
+  },
+  "epochs": [
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "878248cd63e7145aadabb0fb049354f55bf635af585a38bafef457a314d76d11"
+    },
+    {
+      "positive_pairs": 136307,
+      "singleton_items": 214074,
+      "row_appearances": 486688,
+      "unique_items": 254640,
+      "max_item_frequency": 1363,
+      "batch_count": 1363,
+      "batch_size_counts": {
+        "357": 1266,
+        "358": 97
+      },
+      "batches_without_pair_units": 0,
+      "task_row_appearances": {
+        "ArguAna": 9798,
+        "NFCorpus": 221195,
+        "CQADupstackGamingRetrieval": 47129,
+        "CQADupstackUnixRetrieval": 48703,
+        "ClimateFEVERHardNegatives": 51373,
+        "FiQA2018": 71804,
+        "SCIDOCS": 30230,
+        "SciFact": 6456
+      },
+      "exact_epoch_frequency_check": true,
+      "unique_ids_within_batches": true,
+      "order_sha256": "c580dbcad066e182d0d9753b1e2ff5e18aed69868bcddcb09454530348d88828"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+exp_id = "E5-E10-E11"
+run_name = "selected_models_expanded_k_20261205"
+decision = "D-035"
+ks = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 2560]
+evaluation_index = "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json"
+evaluation_index_sha256 = "07aa7cb560d1d4b6f8e054efef239aa48cebe466559bd9acb1fd20b74f6ddb01"
+
+[[models]]
+name = "csrv2_linear"
+exp_id = "E5"
+checkpoint = "/scratch-shared/scur0944/csrv2/sae_training/E5-control-wd0-seed1227-20261119/checkpoint.pth"
+checkpoint_sha256 = "bfbca36f8c4ae6a2d1685e531fcb9923731a1ca4908f16fae5e17c346c27d8e4"
+epoch = 128
+selection = "D-030 seed1227 wd0 gamma1 final128 target-k2 shared head"
+reference_summary = "results/E5/recipe_controls/wd0/evaluation/summary.json"
+projection_batch_size = 4096
+
+[[models]]
+name = "linear_mrl"
+exp_id = "E10"
+checkpoint = "/scratch-shared/scur0944/csrv2/linear_mrl/E10-search-20261128/trial-5/best.pth"
+checkpoint_sha256 = "64f0771a7ab1bce4eb3c402ccfd722cdcdfee1a13b219bdf68f4b3fc250cd95b"
+epoch = 40
+selection = "D-031 original six-trial winner trial5 validation-best epoch40"
+reference_summary = "results/E10/evaluation/summary.json"
+projection_batch_size = 2048
+
+[[models]]
+name = "linear_splade"
+exp_id = "E11"
+checkpoint = "/scratch-shared/scur0944/csrv2/splade_adapter/E11-20261129/trial-2/best.pth"
+checkpoint_sha256 = "9b915fbe4f1e7fdcf04fef082f0395eb60b5e0a7e878bab1ecf93ce81c6c907f"
+epoch = 128
+selection = "D-034 trial2 lambda_q=lambda_d=0.01 validation-best epoch128"
+reference_summary = "results/E11/evaluation/best/summary.json"
+projection_batch_size = 1024

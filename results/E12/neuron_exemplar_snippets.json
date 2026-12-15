@@ -1,0 +1,280 @@
+{
+  "dense_qwen": {
+    "1737": [
+      {
+        "act": 0.083,
+        "text": "Try doing a few local markets and events to see if there's a demand for what you want to sell. Walk around your city if you want to open a store and find locations you're interested in. Talk"
+      },
+      {
+        "act": 0.0821,
+        "text": "What causes a \"Community Event Buff\"? I just logged in to play, and was greeted with a Community Event Buff (Your Experience gain is increased by 50%): ![Screenshot showing Community Event B"
+      },
+      {
+        "act": 0.0814,
+        "text": "We understand that social media can be a tough area for many businesses, let us help drive some holiday buzz your way. Enter to win a free 5-week holiday social media campaign on us. The Cle"
+      },
+      {
+        "act": 0.0795,
+        "text": "Human IRGM Regulates Autophagy and Its Cell-Autonomous Immunity Functions Through Mitochondria IRGM, a human immunity-related GTPase, confers autophagic defence against intracellular pathoge"
+      }
+    ],
+    "1173": [
+      {
+        "act": 0.084,
+        "text": "Boot - How does unix or linux boot? How does the linux bootup process work? What is the file that is executed by the machine first to initialize all files and folders, like android, android "
+      },
+      {
+        "act": 0.0812,
+        "text": "Debian package naming convention? It's all very confusing. There are different examples out there, for e.g.: <package-name>_<epoch>:<upstream-version>-<debian.version>-<architecture>.deb _so"
+      },
+      {
+        "act": 0.0763,
+        "text": "Is a gaming laptop noticable louder than desktop computer? It seems to me that normal PCs without water cooling and without specifically modded gfx-card-fans are the vacuum cleaners among th"
+      },
+      {
+        "act": 0.0762,
+        "text": "all of the unconstitutional efforts by government to eliminate hardship have only led to more hardship, corruption, and a nation which consumes more than it produces. the citizens of the USA"
+      }
+    ],
+    "478": [
+      {
+        "act": 0.0789,
+        "text": "What's the quest for Giant Toes? I've got a bunch of Giant Toes that I can't get rid of...it insists they're quest items. But I don't think I have such a quest. Can I start it somewhere so I"
+      },
+      {
+        "act": 0.0742,
+        "text": "Is building Perl an inside joke or is it supposed to require this many `make` invocations? So I am building Perl version 5.18.2 from source on an ARMv7 processor right now, a Krait on the Sn"
+      },
+      {
+        "act": 0.0721,
+        "text": "Error while Compiling Subversion with a custom-compiled Apache on a shared server Am using a RHEL 5.5 shared server, my user has complete access to /opt folder. No root access, cant write to"
+      },
+      {
+        "act": 0.0719,
+        "text": "Resolving circular dependency hell for libX11 and libXi I'm trying to install `X11` from source. Source files from some repository: libX11-1.6.0.tar.gz libXi-1.7.1.901.tar.gz `libX11-1.6.0` "
+      }
+    ]
+  },
+  "csrv2_released": {
+    "6645": [
+      {
+        "act": 0.4496,
+        "text": "Two EFI disks with Grub2 I bought two SSD disks and as usual I though that installing Windows on a completely separate disk would be the easiest solution, but I can't find any tutorials for "
+      },
+      {
+        "act": 0.4276,
+        "text": "Can't boot into windows if it's not the first HDD in boot order (Linux) I installed eOS recently with a custom install (selected separate home, root, and swap partitions). After the install,"
+      },
+      {
+        "act": 0.4156,
+        "text": "Windows 8.1 not appearing on grub after Linux Mint 16 I had followed a tutorial to install Linux Mint 16 Cinnamon and it works perfectly fine, currently using it to post this question. But w"
+      },
+      {
+        "act": 0.4152,
+        "text": "Windows 8 booting issue from GRUB I dual booted Windows 8 and Kali Linux(1.0.7) with Kali installed in legacy mode(because my laptop doesn't allow me to boot from any external device in UEFI"
+      }
+    ],
+    "4549": [
+      {
+        "act": 0.4242,
+        "text": "Induction of pluripotent stem cells from mouse embryonic fibroblasts by Oct4 and Klf4 with small-molecule compounds. Somatic cells can be induced into pluripotent stem cells (iPSCs) with a c"
+      },
+      {
+        "act": 0.3841,
+        "text": "Reprogramming of human somatic cells to pluripotency with defined factors Pluripotency pertains to the cells of early embryos that can generate all of the tissues in the organism. Embryonic "
+      },
+      {
+        "act": 0.3791,
+        "text": "Direct reprogramming of fibroblasts into neural stem cells by defined factors. Recent studies have shown that defined sets of transcription factors can directly reprogram differentiated soma"
+      },
+      {
+        "act": 0.3777,
+        "text": "Oct4-Induced Pluripotency in Adult Neural Stem Cells The four transcription factors Oct4, Sox2, Klf4, and c-Myc can induce pluripotency in mouse and human fibroblasts. We previously describe"
+      }
+    ],
+    "4744": [
+      {
+        "act": 0.4278,
+        "text": "Constructing long short-term memory based deep recurrent neural networks for large vocabulary speech recognition Long short-term memory (LSTM) based acoustic modeling methods have recently b"
+      },
+      {
+        "act": 0.4049,
+        "text": "Improving speech recognition by revising gated recurrent units Speech recognition is largely taking advantage of deep learning, showing that substantial benefits can be obtained by modern Re"
+      },
+      {
+        "act": 0.4036,
+        "text": "A Critical Review of Recurrent Neural Networks for Sequence Learning Countless learning tasks require dealing with sequential data. Image captioning, speech synthesis, and music generation a"
+      },
+      {
+        "act": 0.3962,
+        "text": "LSTM: A Search Space Odyssey Several variants of the long short-term memory (LSTM) architecture for recurrent neural networks have been proposed since its inception in 1995. In recent years,"
+      }
+    ],
+    "2103": [
+      {
+        "act": 0.451,
+        "text": "\"Can is fine, and other answered that. I'd suggest that you consider the \"\"should.\"\" Does your employer offer a matched retirement account, typically a 401(k)? Are you depositing up to the m"
+      },
+      {
+        "act": 0.4287,
+        "text": "It is important to consider your overall financial goals (especially in the 3-5 year range). If you have another financial goal which cannot be met without that additional money then meeting"
+      },
+      {
+        "act": 0.3972,
+        "text": "Aggressively paying of Mortgage is better. If you have more cash available [assuming you have covered all other aspects i.e. emergency funds, retirement etc], the only question you need to a"
+      },
+      {
+        "act": 0.3959,
+        "text": "\"For some people, it should be a top priority. For others, there are higher priorities. What it should be for you depends on a number of things, including your overall financial situation (b"
+      }
+    ]
+  },
+  "csrv2_linear": {
+    "8767": [
+      {
+        "act": 0.29,
+        "text": "Agoniatitida Agoniatitida , also known as the Anarcestida , is the ancestral order within the cephalopod Subclass Ammonoidea , that lived in what would become Africa , Asia , Australia , Eur"
+      },
+      {
+        "act": 0.237,
+        "text": "Ordovician–Silurian extinction events The Ordovician -- Silurian extinction events , when combined , are the second-largest of the five major extinction events in Earth 's history in terms o"
+      },
+      {
+        "act": 0.2247,
+        "text": "Late Devonian extinction The Late Devonian extinction was one of five major extinction events in the history of the Earth 's biota . A major extinction , the Kellwasser event , occurred at t"
+      },
+      {
+        "act": 0.2201,
+        "text": "Rugosa The Rugosa , also called the Tetracorallia , are an extinct order of solitary and colonial corals that were abundant in Middle Ordovician to Late Permian seas . Solitary rugosans ( e."
+      }
+    ],
+    "69": [
+      {
+        "act": 0.3499,
+        "text": "Antigen presentation by major histocompatibility complex class I-B molecules. Class I-b genes constitute the majority of MHC class I loci. These monomorphic or oligomorphic molecules have be"
+      },
+      {
+        "act": 0.3431,
+        "text": "In vivo role of ER-associated peptidase activity in tailoring peptides for presentation by MHC class Ia and class Ib molecules Endoplasmic reticulum (ER)-associated aminopeptidase (ERAP)1 ha"
+      },
+      {
+        "act": 0.3306,
+        "text": "ERAAP synergizes with MHC class I molecules to make the final cut in the antigenic peptide precursors in the endoplasmic reticulum. The major histocompatibility complex class I molecules dis"
+      },
+      {
+        "act": 0.2953,
+        "text": "MHC class I antigen presentation: learning from viral evasion strategies The cell surface display of peptides by MHC class I molecules to lymphocytes provides the host with an important surv"
+      }
+    ],
+    "851": [
+      {
+        "act": 0.182,
+        "text": "Don't forget to take into account the tax deductability of the interest and PMI into the equation. Of course, this would based on your current pay rate, and your rates after marriage. Your m"
+      },
+      {
+        "act": 0.1791,
+        "text": "Sounds about right. Also note that you're usually at the mercy of your job for what's available; if all your choices are terrible (high fees and or low interest), that should figure into you"
+      },
+      {
+        "act": 0.1681,
+        "text": "Idk how to word this better but Is it possible to make 4000 in a month? I work full time for a school making 14.70 and my wife makes a little less full time at her job. Is there a way I can "
+      },
+      {
+        "act": 0.1641,
+        "text": "Shop around a bit. You can probably do better than $5k. See this calculator to decide if your payoff period will happen before you think you'll move. If you're at 8% now it may come sooner t"
+      }
+    ],
+    "744": [
+      {
+        "act": 0.177,
+        "text": "Mount Cayley volcanic field The Mount Cayley volcanic field is a remote volcanic zone on the South Coast of British Columbia , Canada , stretching 31 km from the Pemberton Icefield to the Sq"
+      },
+      {
+        "act": 0.1753,
+        "text": "Volcanology of Iceland The volcano system in Iceland that started activity on August 17 , 2014 , and ended on February 27 , 2015 , is Bárðarbunga . The volcano in Iceland that erupted in May"
+      },
+      {
+        "act": 0.1746,
+        "text": "2010 eruptions of Eyjafjallajökull The 2010 eruptions of Eyjafjallajökull were volcanic events at Eyjafjallajökull in Iceland which , although relatively small for volcanic eruptions , cause"
+      },
+      {
+        "act": 0.165,
+        "text": "Mount Meager Mount Meager , originally known as Meager Mountain , is a volcanic massif in the of the Coast Mountains in southwestern British Columbia , Canada . Part of the Cascade Volcanic "
+      }
+    ]
+  },
+  "linear_splade": {
+    "2767": [
+      {
+        "act": 0.5454,
+        "text": "Cuckoo Search via Lévy flights In this paper, we intend to formulate a new meta-heuristic algorithm, called Cuckoo Search (CS), for solving optimization problems. This algorithm is based on "
+      },
+      {
+        "act": 0.5263,
+        "text": "Cuckoo search algorithm: a metaheuristic approach to solve structural optimization problems In this study, a new metaheuristic optimization algorithm, called cuckoo search (CS), is introduce"
+      },
+      {
+        "act": 0.5135,
+        "text": "Nature Inspired Methods and Their Industry Applications—Swarm Intelligence Algorithms In this paper, we present the swarm intelligence (SI) concept and mention some metaheuristics belonging "
+      },
+      {
+        "act": 0.5045,
+        "text": "A comprehensive review of firefly algorithms The firefly algorithm has become an increasingly important tool of Swarm Intelligence that has been applied in almost all areas of optimization, "
+      }
+    ],
+    "473": [
+      {
+        "act": 0.5314,
+        "text": "Antarctica Antarctica ( UK English -LSB- ænˈtɑːktɪkə -RSB- or -LSB- ænˈtɑːtɪkə -RSB- , US English -LSB- æntˈɑːrktɪkə -RSB- ) is Earth 's southernmost continent . It contains the geographic S"
+      },
+      {
+        "act": 0.4882,
+        "text": "History of Antarctica For the natural history of the Antarctic continent , see Antarctica . The history of Antarctica emerges from early Western theories of a vast continent , known as Terra"
+      },
+      {
+        "act": 0.4809,
+        "text": "2013 in Antarctica Events from the year 2013 in Antarctica"
+      },
+      {
+        "act": 0.4758,
+        "text": "Lists of places in Antarctica Antarctica is the southernmost continent on Earth . While Antarctica has never had a permanent human population , it has been explored by various groups , and m"
+      }
+    ],
+    "664": [
+      {
+        "act": 0.5625,
+        "text": "Mrs. Nahles also proposed to make god gender neutral back when she was family or female minister (don't remember), for equality. I mean really?? I'm not even faithful and can't stop laughing"
+      },
+      {
+        "act": 0.5387,
+        "text": "\"This is the best tl;dr I could make, [original](https://www.thefiscaltimes.com/2017/05/30/Trump-Says-Trade-Deficit-Germany-Very-Bad-It-Really) reduced by 86%. (I'm a bot) ***** &gt; That&am"
+      },
+      {
+        "act": 0.5139,
+        "text": "The politics of being a German leader must be daunting. It is easy for any opposition party to paint the story about the industrious German subsidizing the lazy Greek. It is harder to tell a"
+      },
+      {
+        "act": 0.5099,
+        "text": "The association between dietary lignans, phytoestrogen-rich foods, and fiber intake and postmenopausal breast cancer risk: a German case-control st... Phytoestrogens are structurally similar"
+      }
+    ],
+    "3111": [
+      {
+        "act": 0.6815,
+        "text": "Iptables not forward traffic I need to redirect all traffic incoming on port 9750 (the port chat server) to another machine on the same subnet. Ports clients - dynamic. iptables -t nat -A PR"
+      },
+      {
+        "act": 0.6433,
+        "text": "forward outgoing traffic port using iptables I am trying to forward all outgoing traffic from port 80 to port 8080 using `iptables` and I tried the following rule, though it did not work: ip"
+      },
+      {
+        "act": 0.623,
+        "text": "VirtualBox with aMule - How to configure network, port forwarding... properly? for security reasons I am running aMule inside VirtualBox. * Guest and Host systems are Linux (to be more speci"
+      },
+      {
+        "act": 0.6211,
+        "text": "Iptables port forwarding to qemu vm Is it possible to create an IPtables rule that forwards all incoming traffic on port 80 on the host to port 80 of the qemu VM? Is such a scenario possible"
+      }
+    ]
+  }
+}

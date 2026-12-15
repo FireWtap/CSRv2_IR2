@@ -1,0 +1,21 @@
+{
+  "submitted_at_utc": "2026-11-19T12:27:24Z",
+  "job_id": "29462419",
+  "state_at_recording": "PENDING",
+  "reason": "Priority",
+  "reviewed_commit": "2b764f5a4cc4af0943ce88292c8b4bc1ee526e6f",
+  "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+  "config": "configs/E5_control_release.toml",
+  "config_sha256": "fc4897df20cda9959dd2544f6bea6b2843e6efaa69999af71fa4a18a2093d7b6",
+  "seed": 1227,
+  "initial_k": 64,
+  "target_k": 2,
+  "weight_decay": 0.0,
+  "contrastive_coefficient": 0.1,
+  "isolated_factor": "released_code_combination_and_interaction",
+  "partition": "gpu_h100",
+  "constraint": "scratch-node",
+  "time_limit": "03:06:00",
+  "output": "/scratch-shared/scur0944/csrv2/sae_training/E5-control-release-seed1227-20261119",
+  "automatic_evaluation": "Eight tasks, full-test and protected heldout; k=2 primary"
+}

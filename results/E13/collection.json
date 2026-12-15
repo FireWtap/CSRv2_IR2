@@ -1,0 +1,27 @@
+{
+  "git_commit": "7f514ef7bdab665a3c51e4cf1cf313f466c2bc24",
+  "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+  "slurm_job_id": "30620538",
+  "afterok": [
+    "30620495",
+    "30620496",
+    "30620497",
+    "30620509",
+    "30620510",
+    "30620514",
+    "30620490",
+    "30620493",
+    "30620494",
+    "30620498",
+    "30620507",
+    "30620508",
+    "30620486",
+    "30620488",
+    "30620489"
+  ],
+  "config": "configs/E13_nonretrieval.toml",
+  "config_sha256": "a1396e5bc10981fa8765e73c78f3c873c0cbc42766e15963e10d60a2f3db0100",
+  "expected_means": 75,
+  "expected_task_scores": 495,
+  "output": "results/E13/table1_nonretrieval.csv"
+}

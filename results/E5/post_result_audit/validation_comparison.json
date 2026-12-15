@@ -1,0 +1,69 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-11-15T10:41:24+00:00",
+    "git_commit": "22e1c1fb20b0e298ac431331e11f1345f3a25a28",
+    "git_dirty": true,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": null,
+    "host": "int6.local.snellius.surf.nl",
+    "gpu": null,
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E5",
+      "run_name": "linear_h100_bs512_fp32",
+      "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "seed": 1227,
+      "embedding_dim": 2560,
+      "hidden_dim": 10240,
+      "batch_size": 512,
+      "auxk": 1024,
+      "dead_threshold": 30,
+      "initial_k": 64,
+      "target_k": 2,
+      "evaluation_k": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "epochs": 128,
+      "lr": 2e-05,
+      "weight_decay": 0.0001,
+      "beta": 0.1,
+      "gamma": 1.0,
+      "cpu_threads": 8,
+      "log_every_steps": 100,
+      "checkpoint_every_steps": 1000,
+      "checkpoint_every_seconds": 600
+    }
+  },
+  "checkpoint_sha256": "a1299d9b0760e75d265ccf6c5e4265743918cca31d8333b58b64910d0057efe3",
+  "script_sha256": "c63093fcd8bc52ff63cbdfd0d07871853cea38d92440ebe906c4186aef8c6c24",
+  "task": "NFCorpus",
+  "partition": "official validation",
+  "queries": 324,
+  "documents": 3633,
+  "index_sha256": "b88048cd98921da8a65f19028a2840348065d15006a4e788622ede82827fdb63",
+  "source": {
+    "path": "mteb/nfcorpus",
+    "revision": "ec0fa4fe99da2ff19ca1214b7966684033a58814"
+  },
+  "metric": "graded nDCG@10 x100",
+  "scores": {
+    "dense": 37.882570016991295,
+    "2": 4.598319260567364,
+    "4": 6.037634773871116,
+    "16": 6.015446806155527,
+    "64": 10.74110749184513,
+    "2560": 10.77387752482987
+  },
+  "note": "Same cached dense inputs, full corpus, no training or model selection; CPU exact MTEB search."
+}

@@ -20,7 +20,6 @@ import numpy as np
 
 from csrv2_repro.common import (
     REPO_ROOT,
-    RESULTS,
     TASK_METRICS,
     TASK_TYPES,
     load_config,
@@ -32,6 +31,7 @@ from csrv2_repro.common import (
     write_json,
 )
 from csrv2_repro.e1_dense_backbone import build_dense_encoder
+from csrv2_repro.splits import evaluation_context
 
 
 def truncate(k: int):
@@ -51,6 +51,7 @@ def main() -> None:
     parser.add_argument("--cache-only", action="store_true", help="score from the E1 cache, never encode")
     parser.add_argument("--tasks", nargs="+", help="override the task list (debugging)")
     parser.add_argument("--ks", nargs="+", type=int, help="override the k list (debugging)")
+    parser.add_argument("--split-manifest", help="evaluate the saved held-out query partitions")
     parser.add_argument(
         "--overwrite", action="store_true", help="recompute mteb scores (cache is kept)"
     )
@@ -70,7 +71,8 @@ def main() -> None:
         raise ValueError(f"E2 dtype {cfg['dtype']} != E1 dtype {dense_cfg['dtype']}")
     tasks = args.tasks or cfg.get("tasks", dense_cfg.get("tasks", TASK_TYPES[task_type]))
     ks = args.ks or cfg["ks"]
-    out_dir = RESULTS / cfg["exp_id"] / cfg["run_name"]
+    cfg["ks"] = ks
+    cfg, manifest, out_dir = evaluation_context(cfg, tasks, args.split_manifest)
 
     encoder = build_dense_encoder(dense_cfg, cache_only=args.cache_only)
     dim = encoder.model.get_sentence_embedding_dimension()
@@ -81,7 +83,8 @@ def main() -> None:
         "exp_id": cfg["exp_id"],
         "run_name": cfg["run_name"],
         "task_type": task_type,
-        "metric": f"{TASK_METRICS[task_type][1]}, test split",
+        "metric": f"{TASK_METRICS[task_type][1]}, manifest test queries" if manifest else f"{TASK_METRICS[task_type][1]}, test split",
+        "evaluation": cfg.get("evaluation", {"protocol": "full-test"}),
         "dense_run": dense_cfg["run_name"],
         "per_k": {},
         "paper_target_mean_by_k": type_value(cfg.get("paper_target_mean_by_k"), task_type),
@@ -95,7 +98,9 @@ def main() -> None:
         )
         summary["per_k"][str(k)] = run_mteb(
             encoder, tasks, out_dir / "mteb" / f"k{k}", args.overwrite,
-            {"batch_size": encoder.batch_size}, task_type,
+            {"batch_size": encoder.batch_size},
+            task_type=task_type,
+            split_manifest=manifest,
         )
         logging.info("MRL k=%d %s", k, summary["per_k"][str(k)])
         write_json(out_dir / "summary.json", {**summary, "provenance": provenance(cfg)})

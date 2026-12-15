@@ -25,7 +25,6 @@ import torch
 
 from csrv2_repro.common import (
     OUTPUTS,
-    RESULTS,
     TASK_METRICS,
     TASK_TYPES,
     load_config,
@@ -38,6 +37,7 @@ from csrv2_repro.common import (
     write_json,
 )
 from csrv2_repro.encoders import CachedEncoder, sae_topk_transform
+from csrv2_repro.splits import evaluation_context
 
 
 def main() -> None:
@@ -49,6 +49,7 @@ def main() -> None:
     parser.add_argument("--task-type", choices=list(TASK_TYPES), help="Table 3 task type (default retrieval)")
     parser.add_argument("--tasks", nargs="+", help="override the task list (debugging)")
     parser.add_argument("--ks", nargs="+", type=int, help="override the k list (debugging)")
+    parser.add_argument("--split-manifest", help="evaluate the saved held-out query partitions")
     parser.add_argument(
         "--overwrite", action="store_true", help="recompute mteb scores (cache is kept)"
     )
@@ -66,7 +67,8 @@ def main() -> None:
     faithful_ks = [k for k in cfg.get("faithful_ks", []) if k in ks]
     dtype = cfg["dtype"]
     batch_size = cfg.get("batch_size", 2)
-    out_dir = RESULTS / cfg["exp_id"] / cfg["run_name"]
+    cfg["ks"] = ks
+    cfg, manifest, out_dir = evaluation_context(cfg, tasks, args.split_manifest)
     cache_root = Path(os.environ.get("SCRATCH_ROOT", OUTPUTS)) / "emb_cache"
     # "both" = upstream eval_all() (prompt on queries and docs); "query" = Qwen3 protocol (D-004).
     prompt_mode = cfg.get("prompt_mode", "both")
@@ -119,7 +121,8 @@ def main() -> None:
         "run_name": cfg["run_name"],
         "task_type": task_type,
         "model": cfg["model"],
-        "metric": f"{TASK_METRICS[task_type][1]}, test split",
+        "metric": f"{TASK_METRICS[task_type][1]}, manifest test queries" if manifest else f"{TASK_METRICS[task_type][1]}, test split",
+        "evaluation": cfg.get("evaluation", {"protocol": "full-test"}),
         "per_k": {},
         "faithful_per_k": {},
         "faithful_minus_cached": {},
@@ -131,7 +134,8 @@ def main() -> None:
         encoder.transform = sae_topk_transform(sae, k)
         summary["per_k"][str(k)] = run_mteb(
             encoder, tasks, out_dir / "mteb" / f"k{k}", args.overwrite, {"batch_size": batch_size},
-            task_type,
+            task_type=task_type,
+            split_manifest=manifest,
         )
         logging.info("cached k=%d %s", k, summary["per_k"][str(k)])
 
@@ -146,7 +150,8 @@ def main() -> None:
                 out_dir / "mteb" / f"faithful_k{k}",
                 args.overwrite,
                 {"convert_to_sparse_tensor": False, "batch_size": batch_size},
-                task_type,
+                task_type=task_type,
+                split_manifest=manifest,
             )
             summary["faithful_per_k"][str(k)] = faithful
             summary["faithful_minus_cached"][str(k)] = {

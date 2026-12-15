@@ -1,0 +1,19 @@
+#!/bin/bash
+#SBATCH --job-name=E13-collect
+#SBATCH --partition=interactive
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --time=00:15:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export E13="$SCRATCH_ROOT/E13" PYTHONDONTWRITEBYTECODE=1
+export HF_HOME="$E13/hf" HF_HUB_OFFLINE=1 OMP_NUM_THREADS=1 SLURM_EXPORT_ENV=ALL
+work="$TMPDIR/e13-collect-$SLURM_JOB_ID"
+mkdir -p "$work"
+git archive "$1" src scripts/collect_e13.py configs/E13_nonretrieval.toml results/E13 | tar -xf - -C "$work"
+export PYTHONPATH="$work/src"
+cd "$work"
+srun --export=ALL uv run --project "$SLURM_SUBMIT_DIR" --frozen --no-sync python -u scripts/collect_e13.py \
+  --out "$SLURM_SUBMIT_DIR/results/E13"

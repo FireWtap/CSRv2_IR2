@@ -1,0 +1,15 @@
+exp_id = "E10"
+run_name = "linear_single_k2_seed1227"
+dataset = "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json"
+evaluation_index = "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json"
+seed = 1227
+embedding_dim = 2560
+dimensions = [2]
+learning_rates = [5e-4]
+temperatures = [0.2]
+weight_decay = 0.0
+batch_queries = 128
+epochs = 128
+validate_every = 8
+validation_tasks = ["NFCorpus"]
+selection = "mean_validation_ndcg_across_tasks_and_dimensions"

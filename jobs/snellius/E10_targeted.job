@@ -1,0 +1,25 @@
+#!/bin/bash
+#SBATCH --job-name=E10-targeted
+#SBATCH --partition=gpu_h100
+#SBATCH --constraint=scratch-node
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=00:44:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export TRAIN_COMMIT="${1:?Reviewed commit required}"
+MODE="${2:?Mode required}"
+CONFIG="${3:?Config required}"
+RUN_ROOT="${4:?Fresh run root required}"
+git diff --quiet "$TRAIN_COMMIT" -- src configs jobs third_party pyproject.toml uv.lock
+test -z "$(git status --porcelain -- src configs jobs third_party pyproject.toml uv.lock)"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=8 SLURM_EXPORT_ENV=ALL
+case "${TMPDIR:-}" in /scratch-node/*) ;; *) exit 1 ;; esac
+scratch_fs=$(findmnt -n -T "$TMPDIR" -o FSTYPE)
+[[ -n "$scratch_fs" && "$scratch_fs" != gpfs ]]
+srun --export=ALL uv run --frozen --no-sync python -m csrv2_repro.linear_mrl_targeted \
+  --mode "$MODE" --config "$CONFIG" --root "$RUN_ROOT" --stage "$TMPDIR/e10-targeted"

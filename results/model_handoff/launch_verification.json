@@ -1,0 +1,12 @@
+{
+  "focused_tests_passed": 35,
+  "lint_passed": true,
+  "shell_syntax_passed": true,
+  "slurm_test_only_passed": true,
+  "standalone_bundle_verification_passed": true,
+  "archive_verified": true,
+  "training_launched": false,
+  "evaluation_job": "30209415",
+  "state_at_recording": "PENDING",
+  "reason": "Priority"
+}

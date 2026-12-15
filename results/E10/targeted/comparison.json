@@ -1,0 +1,198 @@
+{
+  "decision": "D-033",
+  "metric": "graded nDCG@10 x100; eight-task macro",
+  "source_submission": "results/E10/targeted/submission.json",
+  "primary": "All trained models final128; identity untrained",
+  "rows": [
+    {
+      "k": 2,
+      "identity": {
+        "full_test": 0.17470828272429015,
+        "heldout": 0.1559647166137043
+      },
+      "joint": {
+        "full_test": 0.38174876169743016,
+        "heldout": 0.3224001122139008
+      },
+      "orthogonal": {
+        "full_test": 0.3580648241631144,
+        "heldout": 0.34325069581348594
+      },
+      "candidates512": {
+        "full_test": 0.33515817457979097,
+        "heldout": 0.2900462655967523
+      }
+    },
+    {
+      "k": 4,
+      "identity": {
+        "full_test": 0.5463261721328241,
+        "heldout": 0.5412903333198298
+      },
+      "joint": {
+        "full_test": 2.5464069146747716,
+        "heldout": 1.95757914519433
+      },
+      "orthogonal": {
+        "full_test": 2.898694741009377,
+        "heldout": 2.575094967943784
+      },
+      "candidates512": {
+        "full_test": 2.6194698394990246,
+        "heldout": 1.9896670887899932
+      }
+    },
+    {
+      "k": 16,
+      "identity": {
+        "full_test": 14.94806700346749,
+        "heldout": 14.950280096615586
+      },
+      "joint": {
+        "full_test": 40.444087257655305,
+        "heldout": 29.16886698586785
+      },
+      "orthogonal": {
+        "full_test": 40.58832674188871,
+        "heldout": 28.658442922243538
+      },
+      "candidates512": {
+        "full_test": 42.66954606598472,
+        "heldout": 30.11101483138881
+      }
+    },
+    {
+      "k": 64,
+      "identity": {
+        "full_test": 43.783110259205245,
+        "heldout": 43.15814894923976
+      },
+      "joint": {
+        "full_test": 61.78013765314694,
+        "heldout": 48.00083182976043
+      },
+      "orthogonal": {
+        "full_test": 62.16996962096332,
+        "heldout": 48.2707985652425
+      },
+      "candidates512": {
+        "full_test": 62.983549514290814,
+        "heldout": 49.37504625891239
+      }
+    },
+    {
+      "k": 2560,
+      "identity": {
+        "full_test": 55.884662497919486,
+        "heldout": 55.23225640828979
+      },
+      "joint": {
+        "full_test": 64.74913826567878,
+        "heldout": 50.88348166307274
+      },
+      "orthogonal": {
+        "full_test": 64.82156868399036,
+        "heldout": 50.94595970401777
+      },
+      "candidates512": {
+        "full_test": 65.7595113035108,
+        "heldout": 52.13195831245278
+      }
+    }
+  ],
+  "secondary_validation_best": {
+    "orthogonal": {
+      "epoch": 40,
+      "scores": {
+        "2": {
+          "full_test": 0.42724259265947157,
+          "heldout": 0.41101314089331537
+        },
+        "4": {
+          "full_test": 2.7400054683358093,
+          "heldout": 2.291965317845147
+        },
+        "16": {
+          "full_test": 38.872923802025674,
+          "heldout": 29.68610513133987
+        },
+        "64": {
+          "full_test": 59.979918597315944,
+          "heldout": 48.47863683466602
+        },
+        "2560": {
+          "full_test": 63.27450667157015,
+          "heldout": 51.29478787178388
+        }
+      }
+    },
+    "candidates512": {
+      "epoch": 48,
+      "scores": {
+        "2": {
+          "full_test": 0.36942368466566533,
+          "heldout": 0.4010228407258505
+        },
+        "4": {
+          "full_test": 2.1760041539609376,
+          "heldout": 1.643235354147581
+        },
+        "16": {
+          "full_test": 41.245926484494845,
+          "heldout": 31.008339799439703
+        },
+        "64": {
+          "full_test": 61.65936016229101,
+          "heldout": 49.62885354980246
+        },
+        "2560": {
+          "full_test": 64.65260245422897,
+          "heldout": 52.27887634441127
+        }
+      }
+    }
+  },
+  "training": {
+    "orthogonal": {
+      "best_epoch": 40,
+      "best_validation_score": 21.497157438253208,
+      "first_loss": 3.4662113943565336,
+      "last_loss": 2.5464076281252725,
+      "first_prefix_losses": {
+        "2": 4.653210934912297,
+        "4": 4.120653337915979,
+        "16": 3.191763672514158,
+        "64": 2.7618527867717577,
+        "2560": 2.6035758578797252
+      },
+      "last_prefix_losses": {
+        "2": 3.789369826836635,
+        "4": 3.0796168368041807,
+        "16": 2.1392927730866287,
+        "64": 1.880089497880046,
+        "2560": 1.8436690313791277
+      }
+    },
+    "candidates512": {
+      "best_epoch": 48,
+      "best_validation_score": 21.639595085500634,
+      "first_loss": 4.790721051329379,
+      "last_loss": 3.8545358802230045,
+      "first_prefix_losses": {
+        "2": 6.057344049516569,
+        "4": 5.544180278543663,
+        "16": 4.398108310295828,
+        "64": 4.019360948775813,
+        "2560": 3.934611089896587
+      },
+      "last_prefix_losses": {
+        "2": 5.223595334091114,
+        "4": 4.4462304463794675,
+        "16": 3.417801764408256,
+        "64": 3.112708842344314,
+        "2560": 3.0723427583950924
+      }
+    }
+  },
+  "limitation": "One seed; new validation-best choices use NFCorpus plus FiQA, original best used NFCorpus only."
+}

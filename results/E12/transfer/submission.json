@@ -1,0 +1,34 @@
+{
+  "decision": ["D-037", "D-038"],
+  "submitted_utc_date": "2026-12-15",
+  "config": "configs/E12_transfer.toml",
+  "config_sha256": "b3f611666eb784aed621d6c87f0d5d4a15796384aad1e8671905c85cce001ccb",
+  "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+  "partition": "interactive",
+  "requested_cpus": 2,
+  "jobs": [
+    {
+      "slurm_job_id": "30614259",
+      "git_commit": "ee65c295a1af2b42413d23d5d9e0d1f15dd7ae73",
+      "script": "jobs/snellius/E12_project.job",
+      "time_limit": "04:00:00",
+      "output": "$SCRATCH_ROOT/evaluation/E12-projection-30614259"
+    },
+    {
+      "slurm_job_id": "30615121",
+      "git_commit": "955ddfdd30af425cc948a37c458c2e71ea068633",
+      "script": "jobs/snellius/E12_transfer.job",
+      "dependency": "afterok:30614259",
+      "time_limit": "03:00:00",
+      "output": "$SCRATCH_ROOT/evaluation/E12-transfer-30615121"
+    },
+    {
+      "slurm_job_id": "30615361",
+      "git_commit": "d7b4f3ed5e6323a38466eca5318d4f0edd177c9c",
+      "script": "jobs/snellius/E12_verify.job",
+      "dependency": "afterok:30615121",
+      "time_limit": "00:20:00",
+      "output": "results/E12/transfer"
+    }
+  ]
+}

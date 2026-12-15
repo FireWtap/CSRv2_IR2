@@ -1,0 +1,213 @@
+{
+  "verified_at_utc": "2026-11-29T08:58:49.260323+00:00",
+  "checkpoint_sha256": "64f0771a7ab1bce4eb3c402ccfd722cdcdfee1a13b219bdf68f4b3fc250cd95b",
+  "index_sha256": "07aa7cb560d1d4b6f8e054efef239aa48cebe466559bd9acb1fd20b74f6ddb01",
+  "validation_selection_verified": true,
+  "six_trial_checkpoint_identities_verified": true,
+  "rankings_rescored": 40,
+  "task_protocol_scores_verified": 80,
+  "macros_verified": 10,
+  "scifact_cpu_prefix_scores_match_saved_gpu_scores_at_k2_k4": true,
+  "rankings": [
+    {
+      "task": "ArguAna",
+      "k": 2,
+      "sha256": "80764625128853a34a5a2aadd42977fd1323006767b4b24319c1b815e54e6de4"
+    },
+    {
+      "task": "ArguAna",
+      "k": 4,
+      "sha256": "20f2485354e20d8458c87fe55bae661707fc0bbf16527ba3f5a27d2a1ec519d3"
+    },
+    {
+      "task": "ArguAna",
+      "k": 16,
+      "sha256": "3646d0a2516cde741bb16a591512851e66bfe6626863467f3edf51fe61537e7b"
+    },
+    {
+      "task": "ArguAna",
+      "k": 64,
+      "sha256": "c9f32bb89284c6042c34580affa8b92b7914aac365bc1cb9dd23e5a189b42607"
+    },
+    {
+      "task": "ArguAna",
+      "k": 2560,
+      "sha256": "e499bbda09a723e254936eff67f6c79ea66dc4ff71569b2e229443d9a7ff7ab6"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 2,
+      "sha256": "a590b23d52870cdf7fc70d624088b4e44f461e887b4f8aed63c63b5dec00b57a"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 4,
+      "sha256": "9bc2fa8b9630e8ffef484e6074822c9dced58576e61b4e98e42ae477f8ed049b"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 16,
+      "sha256": "d744e27569f47c21040e67524ee19a6b9653bb289b87fb8c8b39df5415869e20"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 64,
+      "sha256": "9c3bd2efbec66d5f6f77b3a2b2dd12bb1b40c0bbe9f4144ecc8bc2825c3cb7de"
+    },
+    {
+      "task": "NFCorpus",
+      "k": 2560,
+      "sha256": "878119cf75f1fe8f56e44a43da2c5b260fd1b1cd90d3858cbc501ce44f839320"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 2,
+      "sha256": "21ab126aa23a6efb6481cdfd36c8ad996afcb5f1fe27434829b4ed3d064b161f"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 4,
+      "sha256": "b5827e4443e850f94f1b1c83d5250ed006736d521df3455eed6fca10b792ba60"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 16,
+      "sha256": "40361dacdf13ef24c81f335c77ca0ce044eed7ee5d24938424b0d27e0e6aef20"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 64,
+      "sha256": "3e7b8a62669f42fe494682ea6da2b39da2e05f5fd1a1f5780b65e7ae2c9ac8a0"
+    },
+    {
+      "task": "CQADupstackGamingRetrieval",
+      "k": 2560,
+      "sha256": "e541ee5c58b944c9588f09c7bc525c08a6a0bee1f75cd96811807e493b80b0fa"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 2,
+      "sha256": "69120eec7a1f09b0339bae3fa5c71c13cfdc4ebebe95cfe1640d096a3f9de75d"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 4,
+      "sha256": "51431a8a8c7df132eb5aedf522ac95f707db13c88f736594eab0345f97d21b51"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 16,
+      "sha256": "40ac3bc00a2cba0990bb63f02de8f4d2b09474fc37c6ebcabb8f9ce77ee0222b"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 64,
+      "sha256": "dd7a5723a2a0a8ceba07551bff5c6c511137b1c15f42beb82f291e0acc6447ed"
+    },
+    {
+      "task": "CQADupstackUnixRetrieval",
+      "k": 2560,
+      "sha256": "4d6b51e4a8d84dacfce040b60e81b4dd0a24dc46b0aa67d3defa788b7a633604"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 2,
+      "sha256": "e48a25a22bad260cd40154d308b9d23f85c9aa8b6dd048fdfc2ed6a215a55352"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 4,
+      "sha256": "9f7fee9aa658e034cf2149c6e07a8ed9d18998a70b5e2ca8ee3133284c99d8a5"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 16,
+      "sha256": "488aa321b1d1c3b27f25af418c01213bc6f015358845c4cf3094ddb5c95b5e1e"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 64,
+      "sha256": "827641ba9249c4c66e28b562b474df64ac012c6b157ae67eaff46161edcb7ca5"
+    },
+    {
+      "task": "ClimateFEVERHardNegatives",
+      "k": 2560,
+      "sha256": "1697e6ad400858980d1b4af14aa4033b0e0ed2569c5d622c80b0dd58a5fb97db"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 2,
+      "sha256": "2594afaab8711c80747e7c41a35fc555918ad5523c6a12db2f9546fa6e54e5e1"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 4,
+      "sha256": "2616719e1464fb3ca367a92810d6fd18a51e65d79a5ca5582df12794e37d42a0"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 16,
+      "sha256": "b5a5625242788f50741d3b22396fa81bd4a1691a0e0eca225a479cab5cee3476"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 64,
+      "sha256": "989c6719b077b2fff33b8163fe756e5f4ab1f6ac699e8af65fe20d765235d77a"
+    },
+    {
+      "task": "FiQA2018",
+      "k": 2560,
+      "sha256": "46ae73e12dd302e9f299bed49396d6bae6213b92b86bc94a86f2568ec97c5b43"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 2,
+      "sha256": "6f43d5b89ec8832b2a627935c5b4633b0019cc6c27d2e84ff671e3db34c9a1aa"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 4,
+      "sha256": "6893983c5ea6140411c2a2616210a7da41f0f21d6de770028b9ba5e6d583da23"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 16,
+      "sha256": "5dd5589d50277ae61662c65e61116f0d3314c96750f157b0a5151eccda94c3e0"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 64,
+      "sha256": "fa1bc5afd508fceb11fe34c22fbc88ba67661cead79512d2af6e03a56d422e04"
+    },
+    {
+      "task": "SCIDOCS",
+      "k": 2560,
+      "sha256": "ef05c3ab6a0f95cbcebfd60d9d82abef5767dd97e5f5740207cf9c02c4333c8c"
+    },
+    {
+      "task": "SciFact",
+      "k": 2,
+      "sha256": "0da61f45c8293eae07ab68f7758331dc2dcd4201ba25f630917a5f9f6dd595d7"
+    },
+    {
+      "task": "SciFact",
+      "k": 4,
+      "sha256": "8a5ce2ebaa9ebdf82a672714ec24dc6746e85ff413c9674c939740d6ff8b31f8"
+    },
+    {
+      "task": "SciFact",
+      "k": 16,
+      "sha256": "6a5da4e1f8c0b2182f1ff24114f4f2e0ffc07937cdfadc9c8a698466f49c8954"
+    },
+    {
+      "task": "SciFact",
+      "k": 64,
+      "sha256": "59fdb691212f01f7980ee118098aba134ab0f53f887c8b88f993b47f4e716733"
+    },
+    {
+      "task": "SciFact",
+      "k": 2560,
+      "sha256": "38839e2f96240b481441695219c20cadb37e536a48f9fa496559803544cf30ac"
+    }
+  ]
+}

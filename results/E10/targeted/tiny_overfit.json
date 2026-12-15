@@ -1,0 +1,246 @@
+{
+  "dataset_sha256": "9a35f1f0336e1c7f7dbcdf4e426cfa608b8392f8ad4f9cf7578d7d32436ae332",
+  "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+  "provenance": {
+    "timestamp_utc": "2026-11-29T12:23:07+00:00",
+    "git_commit": "69289b39c2015be4db1cbb994c637f106ea4cdaf",
+    "git_dirty": true,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": null,
+    "host": "int5.local.snellius.surf.nl",
+    "gpu": null,
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E10",
+      "run_name": "linear_mrl_search_seed1227",
+      "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+      "seed": 1227,
+      "embedding_dim": 2560,
+      "dimensions": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "learning_rates": [
+        2e-05,
+        0.0001,
+        0.0005
+      ],
+      "temperatures": [
+        0.05,
+        0.2
+      ],
+      "weight_decay": 0.0,
+      "batch_queries": 128,
+      "epochs": 128,
+      "validate_every": 8,
+      "validation_tasks": [
+        "NFCorpus"
+      ],
+      "selection": "mean_validation_ndcg_across_tasks_and_dimensions"
+    }
+  },
+  "loss_source_sha256": "ab8fa06e19e1a1fd126214c8a0d6bd36c92983b3f2976ec7c7019d383b9b276b",
+  "source_script_sha256": "62edafa282f03aa03101f56db5023362bc5ff99b1a7cf483d83ff80b0bd7e966",
+  "task": "SciFact",
+  "partition": "train",
+  "pairs": [
+    {
+      "query_id": "1308",
+      "document_id": "18231807"
+    },
+    {
+      "query_id": "926",
+      "document_id": "16390264"
+    },
+    {
+      "query_id": "1073",
+      "document_id": "4824840"
+    },
+    {
+      "query_id": "486",
+      "document_id": "14637235"
+    },
+    {
+      "query_id": "574",
+      "document_id": "10300888"
+    },
+    {
+      "query_id": "912",
+      "document_id": "11254556"
+    },
+    {
+      "query_id": "482",
+      "document_id": "10991183"
+    },
+    {
+      "query_id": "687",
+      "document_id": "4452659"
+    },
+    {
+      "query_id": "1074",
+      "document_id": "14658685"
+    },
+    {
+      "query_id": "336",
+      "document_id": "2097256"
+    },
+    {
+      "query_id": "301",
+      "document_id": "3553087"
+    },
+    {
+      "query_id": "1323",
+      "document_id": "19912367"
+    },
+    {
+      "query_id": "461",
+      "document_id": "40096222"
+    },
+    {
+      "query_id": "1261",
+      "document_id": "13023410"
+    },
+    {
+      "query_id": "979",
+      "document_id": "11659421"
+    },
+    {
+      "query_id": "389",
+      "document_id": "1148122"
+    },
+    {
+      "query_id": "1349",
+      "document_id": "5377642"
+    },
+    {
+      "query_id": "209",
+      "document_id": "32587939"
+    },
+    {
+      "query_id": "347",
+      "document_id": "11902109"
+    },
+    {
+      "query_id": "1015",
+      "document_id": "6277638"
+    },
+    {
+      "query_id": "717",
+      "document_id": "17587795"
+    },
+    {
+      "query_id": "885",
+      "document_id": "6477536"
+    },
+    {
+      "query_id": "611",
+      "document_id": "32408470"
+    },
+    {
+      "query_id": "1188",
+      "document_id": "4394817"
+    },
+    {
+      "query_id": "657",
+      "document_id": "8533245"
+    },
+    {
+      "query_id": "846",
+      "document_id": "22696649"
+    },
+    {
+      "query_id": "600",
+      "document_id": "12258338"
+    },
+    {
+      "query_id": "287",
+      "document_id": "4709641"
+    },
+    {
+      "query_id": "988",
+      "document_id": "3033830"
+    },
+    {
+      "query_id": "696",
+      "document_id": "16355392"
+    },
+    {
+      "query_id": "304",
+      "document_id": "14797520"
+    },
+    {
+      "query_id": "590",
+      "document_id": "10984005"
+    }
+  ],
+  "configuration": {
+    "seed": 1227,
+    "lr": 0.0005,
+    "temperature": 0.2,
+    "weight_decay": 0,
+    "max_steps": 5000
+  },
+  "method": "Exact active rows of the bias-free linear projector; inactive rows omitted on CPU, no effect on single-prefix forward/gradients.",
+  "runs": {
+    "2": {
+      "steps": 142,
+      "passed": true,
+      "history": [
+        {
+          "step": 0,
+          "loss": 3.656876802444458,
+          "strict_top1_correct": 2,
+          "minimum_margin": -1.9738306999206543
+        },
+        {
+          "step": 100,
+          "loss": 1.7705018520355225,
+          "strict_top1_correct": 32,
+          "minimum_margin": 2.0623207092285156e-05
+        },
+        {
+          "step": 142,
+          "loss": 1.7704460620880127,
+          "strict_top1_correct": 32,
+          "minimum_margin": 4.8995018005371094e-05
+        }
+      ],
+      "seconds": 4.228253954963293,
+      "linear_system_rank": 64,
+      "least_squares_max_target_error": 9.2148511043888e-15
+    },
+    "4": {
+      "steps": 60,
+      "passed": true,
+      "history": [
+        {
+          "step": 0,
+          "loss": 2.9818952083587646,
+          "strict_top1_correct": 8,
+          "minimum_margin": -0.9766169786453247
+        },
+        {
+          "step": 60,
+          "loss": 0.785222053527832,
+          "strict_top1_correct": 32,
+          "minimum_margin": 0.23913061618804932
+        }
+      ],
+      "seconds": 0.13807548000477254,
+      "linear_system_rank": 64,
+      "least_squares_max_target_error": 9.547918011776346e-15
+    }
+  },
+  "passed": true
+}

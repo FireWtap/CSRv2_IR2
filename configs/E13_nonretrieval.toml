@@ -1,0 +1,58 @@
+exp_id = "E13"
+overleaf = "73d8897"
+model = "Qwen/Qwen3-Embedding-4B"
+revision = "5cf2132abc99cad020ac570b19d031efec650f2b"
+model_checksums = "results/E10/targeted/recovery_inputs.json"
+mteb = "1.38.39"
+max_seq_length = 512
+encode_batch = 16
+width = 2560
+latent = 10240
+budgets = [2, 4, 16, 64, 2560]
+split_seed = 42
+seed = 1227
+epochs = 128
+pair_batch = 128
+learning_rate = 0.0005
+temperature = 0.2
+flops_lambda = 0.01
+sts_threshold = 3.0
+csr_batch = 256
+csr_learning_rate = 0.00002
+csr_initial_k = 64
+csr_target_k = 2
+csr_aux_k = 1024
+csr_gamma = 1.0
+csr_beta = 0.1
+anneal_fraction = 0.7
+weight_decay = 0.0
+
+# E9 task order, English subsets and metrics from origin/main at 3fc5f42.
+[tasks]
+classification = ["AmazonCounterfactualClassification", "EmotionClassification.v2",
+ "Banking77Classification.v2", "MTOPIntentClassification", "MTOPDomainClassification",
+ "MassiveIntentClassification", "MassiveScenarioClassification", "ImdbClassification.v2",
+ "ToxicConversationsClassification.v2", "TweetSentimentExtractionClassification.v2"]
+clustering = ["ArXivHierarchicalClusteringS2S", "BiorxivClusteringP2P.v2",
+ "BiorxivClusteringS2S.v2", "TwentyNewsgroupsClustering.v2", "MedrxivClusteringP2P.v2",
+ "MedrxivClusteringS2S.v2", "StackExchangeClustering.v2", "StackExchangeClusteringP2P.v2"]
+sts = ["SICK-R", "STS12", "STS13", "STS14", "STS15", "STS16", "STSBenchmark",
+ "BIOSSES", "STS17", "STS22.v2"]
+pair_classification = ["TwitterURLCorpus", "SprintDuplicateQuestions"]
+reranking = ["StackOverflowDupQuestions", "AskUbuntuDupQuestions", "SciDocsRR"]
+
+[subsets]
+AmazonCounterfactualClassification = "en"
+MTOPIntentClassification = "en"
+MTOPDomainClassification = "en"
+MassiveIntentClassification = "en"
+MassiveScenarioClassification = "en"
+STS17 = "en-en"
+"STS22.v2" = "en"
+
+[metrics]
+classification = "accuracy"
+clustering = "v_measure"
+sts = "cosine_spearman"
+pair_classification = "cosine_ap"
+reranking = "map"

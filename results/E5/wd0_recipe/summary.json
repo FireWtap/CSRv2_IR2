@@ -1,0 +1,41 @@
+{
+  "created_at_utc": "2026-11-28T10:55:22.718772+00:00",
+  "status": "verified",
+  "jobs": {
+    "k4": "29489854",
+    "k16": "29489855",
+    "k64": "29489857",
+    "k2560": "29489858",
+    "seed1228": "29489859",
+    "seed1229": "29489860"
+  },
+  "new_runs": 6,
+  "rankings_verified": 240,
+  "task_protocol_scores_rescored": 480,
+  "macro_scores_verified": 60,
+  "matching_head_full_test": {
+    "2": 17.891737232827115,
+    "4": 23.97226860733415,
+    "16": 35.064064176788996,
+    "64": 30.15641573657008,
+    "2560": 29.86633277870295
+  },
+  "matching_head_heldout": {
+    "2": 15.90331027728918,
+    "4": 21.90331171702168,
+    "16": 32.46990926695778,
+    "64": 27.801098427468247,
+    "2560": 28.152761451511658
+  },
+  "target2_seed_variance_full_test": {
+    "values": [
+      17.891737232827115,
+      17.792476175207476,
+      18.180028711140107
+    ],
+    "mean": 17.954747373058233,
+    "sample_sd": 0.2013130655370191,
+    "paper_csrv2_linear": 18.47
+  },
+  "conclusion": "wd0/gamma1 nearly matches the paper at k2 and k4, but separately trained matching heads remain well below the paper at k16, k64, and k2560; seed variance at k2 is small."
+}

@@ -36,6 +36,8 @@ class CachedEncoder:
     require_cache: raise on a cache miss instead of encoding (scoring-only jobs, e.g. E2 on a MIG slice).
     """
 
+    require_cache: bool = False
+
     def __init__(
         self,
         model: SentenceTransformer,
