@@ -23,8 +23,8 @@ from matplotlib.patches import Patch  # noqa: E402
 from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-# dataviz reference palette, first four categorical slots in order (validated, light mode)
-COL = {"dense": "#257de0", "mrl": "#f47230", "csrv2": "#00b894", "splade": "#f2a600"}
+# dataviz reference palette, first five categorical slots in order (validated, light mode)
+COL = {"dense": "#257de0", "mrl": "#f47230", "csrv2": "#00b894", "splade": "#f2a600", "csrv2_linear": "#ee7fac"}
 INK, MUTED, GRID, BG = "#191919", "#666666", "#e6e6e6", "#ffffff"
 FAMILIES = {  # (rep, method) -> (label, uses an index)
     ("dense", "faiss_hnsw"): ("Dense 2560 + HNSW", True),
@@ -35,17 +35,21 @@ FAMILIES = {  # (rep, method) -> (label, uses an index)
     ("csrv2", "kannolo_hnsw"): ("CSRv2 + HNSW", True),
     ("splade", "seismic"): ("SPLADE-v3 + Seismic", True),
     ("splade", "kannolo_hnsw"): ("SPLADE-v3 + HNSW", True),
+    ("csrv2_linear", "seismic"): ("CSRv2-linear + Seismic", True),
+    ("csrv2_linear", "kannolo_hnsw"): ("CSRv2-linear + HNSW", True),
     ("dense", "faiss_flat"): ("Dense 2560, exact", False),
     ("mrl", "faiss_flat"): ("MRL, exact", False),
     ("csrv2", "numba_taat_exact"): ("CSRv2, exact (compiled)", False),
     ("splade", "numba_taat_exact"): ("SPLADE-v3, exact (compiled)", False),
+    ("csrv2_linear", "numba_taat_exact"): ("CSRv2-linear, exact (compiled)", False),
 }
 MARKER = {"seismic": "s", "faiss_ivf": "D"}  # everything else: circle
 # (file, methods taken from it; None = all in FAMILIES). The kANNolo run's flat/MRL rows duplicate msmarco1m_cpu.
 SOURCES = [("results/E11/msmarco1m_cpu/points.csv", None), ("results/E11/msmarco1m_taat/points.csv", None),
            ("results/E11/msmarco1m_kannolo/points.csv", {"kannolo_hnsw"}),
            ("results/E11/msmarco1m_splade/points.csv", None),
-           ("results/E11/msmarco1m_ivf/points.csv", {"faiss_ivf"})]
+           ("results/E11/msmarco1m_ivf/points.csv", {"faiss_ivf"}),
+           ("results/E11/msmarco1m_linear/points.csv", None)]
 PANELS = [("lat_mean_ms", "Latency per query, 1 thread", "ms"),
           ("index_mb", "Index size", "MB"),
           ("build_s", "Build time, 96 threads (indexes only)", "s")]
