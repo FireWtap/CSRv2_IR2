@@ -61,3 +61,43 @@ every result dir lives on shared scratch at /scratch-shared/scur0933/csrv2/predi
 readable by scur0911 and scur0944). Runs still write results/ locally with full provenance in summary.json; copy
 (not mv) to scratch when done. Earlier commits on main still hold E0/E1p results in history; not rewritten.
 Status: active.
+
+## D-010 (2026-12-01, francesco) E11: CPU retrieval benchmark, CSRv2 + Seismic vs dense/MRL + FAISS
+Extension beyond the paper (its efficiency numbers are GPU batched sparse matmul, Tab. 2 / E7). Question: does the
+ultra-sparse CSRv2 code pay off in a realistic CPU serving stack, against the dense backbone and MRL served with
+the standard CPU ANN index? Data: the E7 MS MARCO v1 1M subset (all judged dev/small passages + seeded uniform
+background; 6,980 queries; queries prompted, passages raw) and its fp32 Qwen3-4B / released CSRv2-retrieval
+(af16198) embeddings; codes from the released SAE (h=10240) at k in {2,4,8,16,32,64}, L2-normalized (= cosine).
+Methods: FAISS IndexFlatIP + IndexHNSWFlat (M=32, efC=200, efS sweep) on dense d=2560 and MRL d=2..1024
+(renormalized); exact inverted index (numpy) and Seismic (pyseismic-lsr 0.5.4: brute force + index, n_postings x
+heap_factor sweep). Metrics: MRR@10 (MS MARCO official), nDCG@10, R@10 vs qrels; score-recall@10 vs the exact
+search of the same representation; single-thread per-query latency (mean/p50/p99) on 1,000 random queries
+(200 for exact dense); batch QPS; index bytes; build time. Hardware: half a Snellius genoa node (96 cores).
+New deps: faiss-cpu 1.16.0, pyseismic-lsr 0.5.4 (Linux only; no macOS wheel). Not comparable to the paper's
+numbers (other corpus, CPU); compared as Pareto curves. Config: configs/E11_msmarco1m_cpu.toml. Status: active.
+Addendum (2026-12-01, francesco): E11 adds `numba_taat_exact`, a compiled exact term-at-a-time search over the
+CSRv2 posting lists (src/csrv2_repro/sparse_kernels.py), so exact sparse latency is not Python overhead; its
+rankings must equal the scipy ground truth id for id. New dep numba 0.68.1. Config: configs/E11_msmarco1m_taat.toml.
+Addendum (2026-12-06, francesco): E11 adds `kannolo_hnsw`, kANNolo HNSW over the CSRv2 codes (k=2..64), so CSRv2
+and MRL are also compared under the same index family (graph), not only Seismic vs FAISS HNSW. Same grid as FAISS
+(M=32, efC=200, efS 16..512), graph="permuted"; latency 1 thread. Library control: kANNolo HNSW on MRL d=64/128 vs
+the FAISS HNSW rows. New dep kannolo 0.19.0 (PyPI wheels, Linux + macOS). Config: configs/E11_msmarco1m_kannolo.toml.
+Addendum (2026-12-14, francesco): E11 adds `splade` (naver/splade-v3 @ fdfeceb), the same SPLADE baseline as the GPU
+part, so the CPU Pareto plot has it too. Vectors are the GPU part's unpruned encodings
+(predictions/E10/artifacts/msmarco_1m_spladev3_fp32, same manifest sha256), pruned exactly as on GPU: top-k positive
+weights of queries and passages, ties to the lower vocab id, raw dot product, no normalization, k=2..64, no unpruned
+point. Methods: numba exact TAAT, Seismic brute force + index, kANNolo HNSW, with the grids of msmarco1m_cpu/_kannolo.
+Exact CPU rows must reproduce the GPU MRR@10 (E7 msmarco_1m_spladev3_scoring). SPLADE-v3 is trained on MS MARCO, so
+it is an in-domain reference, not a like-for-like baseline. Config: configs/E11_msmarco1m_splade.toml.
+Addendum (2026-12-14, francesco): E11 adds `faiss_ivf`, FAISS IndexIVFFlat (inner product) on dense d=2560 and MRL
+d=32..1024: the dense counterpart of an inverted index (a literal posting-list index is pointless for dense vectors:
+every list holds every passage). nlist=4096 (~4 sqrt(N)), k-means on a seeded sample of 262,144 passages (64 per
+list), nprobe 1..256; full vectors stored, so scores are exact. Same data, queries, latency subset and node as
+msmarco1m_cpu. Config: configs/E11_msmarco1m_ivf.toml.
+
+Addendum (2026-12-14, francesco): E11 adds `csrv2_linear`, the GPU CSRv2-linear representation on CPU: the selected
+E5 head (E7/artifacts/csrv2_linear_selected, sha256 pinned in config, canaries checked) applied to the cached Qwen
+dense vectors, top-k pre-activations, ReLU, L2 norm, cosine; k=2..64; same methods/grids as CSRv2 (numba exact,
+Seismic, kANNolo HNSW); exact MRR@10 checked against E7 msmarco_1m_linear_scoring. Also fixes `to_csr`, which could
+reorder the caller's value array in place when k == kmax (arrays <= 256 rows only; prior full runs verified
+unaffected: exact CSRv2 MRR = E7 GPU to 1e-12). Config: configs/E11_msmarco1m_linear.toml.

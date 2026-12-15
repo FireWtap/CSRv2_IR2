@@ -1,0 +1,40 @@
+# E11 item B (ledger D-010 addendum): kANNolo HNSW over the CSRv2 sparse codes, k = 2..64, so CSRv2 and MRL are
+# compared under the same index family (graph), not only inverted index (Seismic) vs graph (FAISS HNSW).
+# Same MS MARCO 1M data, queries, latency subset, node type and HNSW grid (M, efC, efS) as E11_msmarco1m_cpu.
+# Library control: kANNolo HNSW also on MRL d=64/128 (vs the FAISS HNSW rows of msmarco1m_cpu). The faiss_flat
+# rows here only provide the exact ground truth for score-recall; the plot takes them from msmarco1m_cpu.
+exp_id = "E11"
+run_name = "msmarco1m_kannolo"
+threads = 96
+top_n = 10
+seed = 42                    # same 1,000 latency queries as msmarco1m_cpu
+latency_queries = 1000
+latency_queries_flat = 200
+warmup_queries = 50
+representations = ["mrl", "csrv2"]
+mrl_dims = [64, 128]
+dense_methods = ["faiss_flat"]   # no FAISS HNSW rebuild: those rows are in msmarco1m_cpu
+kannolo_mrl_dims = [64, 128]
+sparse_methods = ["kannolo_hnsw"]
+sae_path = "/scratch-shared/scur0933/csrv2/hf/hub/models--Y-Research-Group--CSRv2-retrieval/snapshots/af16198ddd83dec2d747756a1fb592378c15c4ac/3_SparseAutoEncoder"
+ks = [2, 4, 8, 16, 32, 64]
+
+[data]
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+
+[hnsw]                       # identical to msmarco1m_cpu
+M = 32
+ef_construction = 200
+ef_search = [16, 32, 64, 128, 256, 512]
+
+[kannolo]
+graph = "permuted"           # node reordering for locality; same results as "standard" (kANNolo docs)
+
+[seismic]                    # unused here
+n_postings = []
+heap_factor = []
+centroid_fraction = 0.1
+min_cluster_size = 2
+summary_energy = 0.4
+max_fraction = 1.5

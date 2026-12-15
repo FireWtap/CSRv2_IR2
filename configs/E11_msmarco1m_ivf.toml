@@ -1,0 +1,34 @@
+# E11 IVF (ledger D-010 addendum): FAISS IndexIVFFlat on dense Qwen3-4B (d=2560) and MRL d=32..1024, the dense
+# counterpart of an inverted index (k-means lists, nprobe lists scanned per query), so dense/MRL also have an
+# inverted-file point next to Seismic. Same MS MARCO 1M data, queries, latency subset and node type as
+# msmarco1m_cpu. The faiss_flat rows only give the exact ground truth for score-recall (they duplicate msmarco1m_cpu).
+exp_id = "E11"
+run_name = "msmarco1m_ivf"
+threads = 96
+top_n = 10
+seed = 42                    # same 1,000 latency queries as msmarco1m_cpu
+latency_queries = 1000
+latency_queries_flat = 200
+warmup_queries = 50
+representations = ["dense", "mrl"]
+mrl_dims = [32, 64, 128, 256, 512, 1024]
+mrl_hnsw_min_dim = 9999      # no HNSW here (those rows are in msmarco1m_cpu)
+dense_methods = ["faiss_flat", "faiss_ivf"]
+
+[data]
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+
+[ivf]                        # FAISS guidance for 1M vectors: nlist ~ 4*sqrt(N) = 4096, 39-256 training points per list
+nlist = 4096
+train_per_list = 64          # 262,144 sampled passages for k-means
+nprobe = [1, 2, 4, 8, 16, 32, 64, 128, 256]
+min_dim = 32                 # MRL dims below this have no index (as for HNSW)
+
+[seismic]                    # unused here
+n_postings = []
+heap_factor = []
+centroid_fraction = 0.1
+min_cluster_size = 2
+summary_energy = 0.4
+max_fraction = 1.5

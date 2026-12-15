@@ -1,0 +1,37 @@
+# E11 (ledger D-010): CPU retrieval benchmark on the E7 MS MARCO 1M subset (6,980 dev/small queries).
+# Dense Qwen3-4B + FAISS (flat, HNSW), MRL truncations + FAISS, released CSRv2-retrieval codes + exact inverted
+# index / Seismic. Every row of results/E11/<run>/points.csv is one point of the quality-vs-latency Pareto plot.
+exp_id = "E11"
+run_name = "msmarco1m_cpu"
+threads = 96                 # batch/throughput passes and index builds; latency is always 1 thread
+top_n = 10
+seed = 42
+latency_queries = 1000       # random subset of queries, timed one at a time
+latency_queries_flat = 200   # exact dense scan is ~1 s/query single-threaded
+warmup_queries = 50
+representations = ["dense", "mrl", "csrv2"]
+# released Y-Research-Group/CSRv2-retrieval @ af16198 (same revision as the E7 artifacts)
+sae_path = "/scratch-shared/scur0933/csrv2/hf/hub/models--Y-Research-Group--CSRv2-retrieval/snapshots/af16198ddd83dec2d747756a1fb592378c15c4ac/3_SparseAutoEncoder"
+ks = [2, 4, 8, 16, 32, 64]
+mrl_dims = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+mrl_hnsw_min_dim = 32        # below that a flat scan is already a few hundred microseconds
+index_cache_dir = "/scratch-shared/scur0933/csrv2/e11_index_cache"   # HNSW graphs, reused across reruns
+
+[data]
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+
+[hnsw]
+M = 32
+ef_construction = 200
+ef_search = [16, 32, 64, 128, 256, 512]
+
+[seismic]                    # defaults of the Seismic papers, n_postings and heap_factor swept
+bruteforce = true
+n_postings = [1000, 3500, 10000]
+centroid_fraction = 0.1
+min_cluster_size = 2
+summary_energy = 0.4
+max_fraction = 1.5
+doc_cut = 15
+heap_factor = [0.5, 0.7, 0.8, 0.9, 1.0]

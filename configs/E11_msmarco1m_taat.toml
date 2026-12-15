@@ -1,0 +1,27 @@
+# E11 item A (ledger D-010 addendum): compiled exact term-at-a-time search (Numba) for CSRv2 codes, k = 2..64,
+# on the same MS MARCO 1M data, queries, latency subset and node type as E11_msmarco1m_cpu. Only the sparse
+# part runs; the dense/MRL/Seismic rows come from results/E11/msmarco1m_cpu. The scipy ground truth is
+# recomputed, and every numba ranking is checked against it id for id (id_mismatch_queries).
+exp_id = "E11"
+run_name = "msmarco1m_taat"
+threads = 96
+top_n = 10
+seed = 42                    # same 1,000 latency queries as msmarco1m_cpu
+latency_queries = 1000
+warmup_queries = 50
+representations = ["csrv2"]
+sparse_methods = ["numba_taat"]
+sae_path = "/scratch-shared/scur0933/csrv2/hf/hub/models--Y-Research-Group--CSRv2-retrieval/snapshots/af16198ddd83dec2d747756a1fb592378c15c4ac/3_SparseAutoEncoder"
+ks = [2, 4, 8, 16, 32, 64]
+
+[data]
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+
+[seismic]                    # unused here (sparse_methods has no Seismic entry)
+n_postings = []
+heap_factor = []
+centroid_fraction = 0.1
+min_cluster_size = 2
+summary_energy = 0.4
+max_fraction = 1.5
