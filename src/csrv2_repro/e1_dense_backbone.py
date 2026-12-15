@@ -19,7 +19,6 @@ import torch
 
 from csrv2_repro.common import (
     OUTPUTS,
-    RESULTS,
     TASK_METRICS,
     TASK_TYPES,
     load_config,
@@ -32,6 +31,7 @@ from csrv2_repro.common import (
     write_json,
 )
 from csrv2_repro.encoders import CachedEncoder
+from csrv2_repro.splits import evaluation_context
 
 
 def cache_root() -> Path:
@@ -83,6 +83,7 @@ def main() -> None:
     parser.add_argument("--dtype", help="float32|bfloat16, for configs without dtype (D-005)")
     parser.add_argument("--task-type", choices=list(TASK_TYPES), help="Table 3 task type (default retrieval)")
     parser.add_argument("--tasks", nargs="+", help="override the task list (debugging)")
+    parser.add_argument("--split-manifest", help="evaluate the saved held-out query partitions")
     parser.add_argument(
         "--overwrite", action="store_true", help="recompute mteb scores (cache is kept)"
     )
@@ -94,17 +95,24 @@ def main() -> None:
     cfg = resolve_task_type(resolve_dtype(load_config(args.config), args.dtype), args.task_type)
     task_type = cfg["task_type"]
     tasks = args.tasks or cfg.get("tasks", TASK_TYPES[task_type])
-    out_dir = RESULTS / cfg["exp_id"] / cfg["run_name"]
+    cfg, manifest, out_dir = evaluation_context(cfg, tasks, args.split_manifest)
     encoder = build_dense_encoder(cfg)
 
     res = run_mteb(
-        encoder, tasks, out_dir / "mteb", args.overwrite, {"batch_size": encoder.batch_size}, task_type
+        encoder,
+        tasks,
+        out_dir / "mteb",
+        args.overwrite,
+        {"batch_size": encoder.batch_size},
+        task_type=task_type,
+        split_manifest=manifest,
     )
     summary = {
         "exp_id": cfg["exp_id"],
         "run_name": cfg["run_name"],
         "task_type": task_type,
-        "metric": f"{TASK_METRICS[task_type][1]}, test split",
+        "metric": f"{TASK_METRICS[task_type][1]}, manifest test queries" if manifest else f"{TASK_METRICS[task_type][1]}, test split",
+        "evaluation": cfg.get("evaluation", {"protocol": "full-test"}),
         **res,
         "paper_target_mean": type_value(cfg.get("paper_target_mean"), task_type),
         "embedding_cache": str(encoder.cache_dir),

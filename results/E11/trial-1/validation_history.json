@@ -1,0 +1,2943 @@
+[
+  {
+    "epoch": 0,
+    "global_step": 0,
+    "selection_score": 19.901637244760277,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 37.565480120402434,
+        "2": 3.113176026823744,
+        "4": 4.575517304215882,
+        "16": 10.390357831513303,
+        "64": 23.55436056298824,
+        "2560": 37.387855230252256
+      },
+      "FiQA2018": {
+        "natural": 52.670102241662974,
+        "2": 2.627018095631781,
+        "4": 4.762282678672531,
+        "16": 19.351501371887895,
+        "64": 40.39852699407861,
+        "2560": 52.855776351538545
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 5106.015625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 5107.20947265625,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 5117.89208984375,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 5116.4384765625,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 8,
+    "global_step": 888,
+    "selection_score": 22.379123424631402,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 33.05035485567032,
+        "2": 6.817253514648301,
+        "4": 8.224041105230834,
+        "16": 17.694039666145436,
+        "64": 29.00621148693563,
+        "2560": 34.48425156919863
+      },
+      "FiQA2018": {
+        "natural": 41.16952765755656,
+        "2": 5.042006232626607,
+        "4": 9.9387066928786,
+        "16": 29.456591494031365,
+        "64": 39.093703427433894,
+        "2560": 44.034429057184695
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 6710.10498046875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 7021.2421875,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 7338.244140625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 7661.5244140625,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 16,
+    "global_step": 1776,
+    "selection_score": 22.876344671868914,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 37.78924400357538,
+        "2": 6.266003048038519,
+        "4": 8.49357586970504,
+        "16": 18.52454081793421,
+        "64": 29.189574300803216,
+        "2560": 38.43077402114434
+      },
+      "FiQA2018": {
+        "natural": 42.02612576666389,
+        "2": 4.299327850429459,
+        "4": 9.725788926426194,
+        "16": 28.589591935948487,
+        "64": 39.535159812064514,
+        "2560": 45.70911013619517
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 5819.06787109375,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 6229.080078125,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 6814.37451171875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 7040.66552734375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 24,
+    "global_step": 2664,
+    "selection_score": 22.345176580285937,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 38.812234605001905,
+        "2": 4.6261503203256575,
+        "4": 7.341812792116334,
+        "16": 15.781855770388564,
+        "64": 30.189229405692807,
+        "2560": 39.54299925877089
+      },
+      "FiQA2018": {
+        "natural": 43.481064457065706,
+        "2": 3.9970186912681687,
+        "4": 9.386353444794205,
+        "16": 26.41675841190157,
+        "64": 39.766480906745926,
+        "2560": 46.40310680085527
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 5370.02490234375,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 5850.81005859375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 6505.18212890625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 6737.2333984375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 32,
+    "global_step": 3552,
+    "selection_score": 22.82708667834329,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 40.026371764642704,
+        "2": 5.909822026665071,
+        "4": 7.374240694575194,
+        "16": 17.13732776971559,
+        "64": 30.47763836237522,
+        "2560": 40.827076976185715
+      },
+      "FiQA2018": {
+        "natural": 44.688543983893005,
+        "2": 3.9791885591023526,
+        "4": 8.851688708382897,
+        "16": 26.413008935166264,
+        "64": 39.65190050530191,
+        "2560": 47.64897424596268
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 5002.72216796875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 5504.11962890625,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 6145.1103515625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 6374.04541015625,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 40,
+    "global_step": 4440,
+    "selection_score": 22.74996367189737,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 41.3539588568412,
+        "2": 5.264701183655541,
+        "4": 8.684806998623765,
+        "16": 16.625177912866725,
+        "64": 29.60745530897234,
+        "2560": 41.7479345973492
+      },
+      "FiQA2018": {
+        "natural": 44.528134713818474,
+        "2": 4.333971200841153,
+        "4": 8.845767523267835,
+        "16": 24.613630243405566,
+        "64": 40.55920142582036,
+        "2560": 47.216990324171206
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4634.66357421875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 5157.431640625,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 5683.396484375,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 5916.1044921875,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 48,
+    "global_step": 5328,
+    "selection_score": 23.03412141977492,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 41.018540769266444,
+        "2": 5.836028303379007,
+        "4": 9.98950100637681,
+        "16": 18.885542757612363,
+        "64": 29.12417982112634,
+        "2560": 41.771520667018606
+      },
+      "FiQA2018": {
+        "natural": 45.601939394344285,
+        "2": 3.7043785147477757,
+        "4": 8.290839502917656,
+        "16": 24.931572751931512,
+        "64": 40.219200675012885,
+        "2560": 47.588450197626244
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4329.8671875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 4865.263671875,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 5261.56005859375,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 5452.86083984375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 56,
+    "global_step": 6216,
+    "selection_score": 23.178479435763474,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 40.916641519104985,
+        "2": 5.7121736157225715,
+        "4": 8.81323960420042,
+        "16": 20.091830840302176,
+        "64": 31.166869369568474,
+        "2560": 41.914239585079024
+      },
+      "FiQA2018": {
+        "natural": 46.08393055195128,
+        "2": 2.7939401891131945,
+        "4": 6.59492994695506,
+        "16": 25.67147320568258,
+        "64": 41.09646405806935,
+        "2560": 47.929633942941884
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4234.904296875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 4775.16015625,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 5072.63232421875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 5242.7666015625,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 64,
+    "global_step": 7104,
+    "selection_score": 23.421459106100176,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 42.30338175929122,
+        "2": 6.559060008771055,
+        "4": 10.237415672304076,
+        "16": 18.45879442602229,
+        "64": 31.324183299799014,
+        "2560": 42.90116707571083
+      },
+      "FiQA2018": {
+        "natural": 45.4833604392865,
+        "2": 3.0884814276979378,
+        "4": 7.047698968924999,
+        "16": 25.30799925727607,
+        "64": 41.497997599732315,
+        "2560": 47.79179332476314
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4005.37646484375,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 4567.5458984375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4814.6083984375,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 5009.66796875,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 72,
+    "global_step": 7992,
+    "selection_score": 23.768577803942854,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 42.35864556229338,
+        "2": 7.065647762419788,
+        "4": 10.417054144885329,
+        "16": 19.547641352678003,
+        "64": 31.792278971911657,
+        "2560": 43.14802858513309
+      },
+      "FiQA2018": {
+        "natural": 45.67143203767285,
+        "2": 2.775269335343389,
+        "4": 7.722870235417142,
+        "16": 25.954669081972607,
+        "64": 41.79174724859084,
+        "2560": 47.470571321076726
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 3795.0185546875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 4361.1708984375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4566.42822265625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 4731.12255859375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 80,
+    "global_step": 8880,
+    "selection_score": 23.438711558412347,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 41.997344186016264,
+        "2": 7.028027119987048,
+        "4": 10.545210916359983,
+        "16": 19.240798781553927,
+        "64": 30.927700771787674,
+        "2560": 42.38464340107948
+      },
+      "FiQA2018": {
+        "natural": 46.41875421059253,
+        "2": 3.1603699338158977,
+        "4": 7.039336866179352,
+        "16": 23.995944517732465,
+        "64": 41.710185413927775,
+        "2560": 48.35489786169991
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 3558.0185546875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 4130.1455078125,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4340.35400390625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 4507.37109375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 88,
+    "global_step": 9768,
+    "selection_score": 23.740456411259295,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 42.84702838935336,
+        "2": 6.230236965623811,
+        "4": 9.81470077769771,
+        "16": 19.722231148501777,
+        "64": 32.17440436376642,
+        "2560": 43.55963087149418
+      },
+      "FiQA2018": {
+        "natural": 46.73796922995422,
+        "2": 3.3210857746824587,
+        "4": 8.643981050126252,
+        "16": 24.38435723528507,
+        "64": 41.224734476828814,
+        "2560": 48.32920144858648
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 3437.830322265625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 4028.885498046875,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4172.66796875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 4323.74365234375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 96,
+    "global_step": 10656,
+    "selection_score": 23.69929242030595,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 43.06122266207299,
+        "2": 6.4242992911258385,
+        "4": 10.503002318010903,
+        "16": 20.27755704405823,
+        "64": 32.002205245134036,
+        "2560": 43.55586982852542
+      },
+      "FiQA2018": {
+        "natural": 46.533814032709735,
+        "2": 3.5500367399845403,
+        "4": 7.663171503062241,
+        "16": 24.405141267404044,
+        "64": 40.487256360680774,
+        "2560": 48.12438460507352
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 3387.438232421875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3963.29248046875,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4037.958251953125,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 4179.07958984375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2559.999267578125,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 104,
+    "global_step": 11544,
+    "selection_score": 23.51250976339943,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 43.67068856934091,
+        "2": 6.403765387742956,
+        "4": 9.909086281337064,
+        "16": 20.26510380940007,
+        "64": 32.95864850690315,
+        "2560": 44.3122952862568
+      },
+      "FiQA2018": {
+        "natural": 46.584493992299215,
+        "2": 2.865509719155251,
+        "4": 7.400041336058294,
+        "16": 23.400516236129725,
+        "64": 39.70327419639288,
+        "2560": 47.90685687461805
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 3248.185302734375,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3825.25048828125,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 3893.34619140625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 4033.656494140625,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 112,
+    "global_step": 12432,
+    "selection_score": 23.569498471331194,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 43.418142605623764,
+        "2": 6.927267655740367,
+        "4": 10.487281436347292,
+        "16": 19.55468193690276,
+        "64": 31.80090542733159,
+        "2560": 44.398340841326686
+      },
+      "FiQA2018": {
+        "natural": 46.73054060068465,
+        "2": 2.2612869562821882,
+        "4": 6.540272027812829,
+        "16": 24.35457513632168,
+        "64": 41.401896389621164,
+        "2560": 47.96847690562539
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 3132.45068359375,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3720.194091796875,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2559.234619140625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 3691.630126953125,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3798.89697265625,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2559.9697265625,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 120,
+    "global_step": 13320,
+    "selection_score": 23.69789085891779,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 43.49813795470902,
+        "2": 7.333915344795043,
+        "4": 10.599735534721464,
+        "16": 21.080206221252045,
+        "64": 32.37889648595386,
+        "2560": 44.33548159688281
+      },
+      "FiQA2018": {
+        "natural": 47.18932816614396,
+        "2": 2.5900604048045652,
+        "4": 5.865683917915557,
+        "16": 22.776916130474703,
+        "64": 41.79939808219263,
+        "2560": 48.21861487018524
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 3082.521728515625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3680.80224609375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2559.073974609375,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 3632.55810546875,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3740.999267578125,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2559.962890625,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  },
+  {
+    "epoch": 128,
+    "global_step": 14208,
+    "selection_score": 23.507135333023438,
+    "per_task": {
+      "NFCorpus": {
+        "natural": 43.825330481990484,
+        "2": 6.5101176784186725,
+        "4": 10.30209204522554,
+        "16": 19.415032144749148,
+        "64": 32.7842055378689,
+        "2560": 44.112054078710216
+      },
+      "FiQA2018": {
+        "natural": 47.40304473581949,
+        "2": 2.441214821553329,
+        "4": 6.17263947733921,
+        "16": 23.475975847052894,
+        "64": 41.49281363226062,
+        "2560": 48.365208067055846
+      }
+    },
+    "sparsity": {
+      "NFCorpus": {
+        "natural": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 3036.0400390625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3613.685302734375,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 324,
+            "mean_nnz": 2557.573974609375,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 3633,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          }
+        }
+      },
+      "FiQA2018": {
+        "natural": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 3568.502197265625,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3680.700439453125,
+            "zero_vectors": 0
+          }
+        },
+        "2": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 1.9999998807907104,
+            "zero_vectors": 0
+          }
+        },
+        "4": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 4.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 3.999999761581421,
+            "zero_vectors": 0
+          }
+        },
+        "16": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 16.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 15.999999046325684,
+            "zero_vectors": 0
+          }
+        },
+        "64": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 64.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 63.999996185302734,
+            "zero_vectors": 0
+          }
+        },
+        "2560": {
+          "query": {
+            "rows": 500,
+            "mean_nnz": 2560.0,
+            "zero_vectors": 0
+          },
+          "document": {
+            "rows": 57638,
+            "mean_nnz": 2559.977783203125,
+            "zero_vectors": 0
+          }
+        }
+      }
+    }
+  }
+]

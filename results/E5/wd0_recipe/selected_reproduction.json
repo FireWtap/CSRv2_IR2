@@ -1,0 +1,71 @@
+{
+  "decision": "D-030",
+  "selected_at_utc": "2026-11-28",
+  "method": "CSRv2-linear",
+  "selection": "one target-k2 head evaluated at every inference k",
+  "selection_rationale": "Prespecified seed1227 and the strongest controlled recipe; no test-based seed selection",
+  "checkpoint_selection": "final epoch128 fixed-budget checkpoint",
+  "training": {
+    "seed": 1227,
+    "initial_k": 64,
+    "target_k": 2,
+    "weight_decay": 0.0,
+    "contrastive_coefficient": 1.0,
+    "batch_size": 256,
+    "epochs": 128,
+    "optimizer_steps": 243456,
+    "config": "configs/E5_control_wd0.toml",
+    "config_sha256": "618d15e4369980418331682cbf6d26d321d950742c447f1a259edbbab63d548b",
+    "checkpoint_sha256": "bfbca36f8c4ae6a2d1685e531fcb9923731a1ca4908f16fae5e17c346c27d8e4",
+    "reviewed_source_commit": "2b764f5",
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b"
+  },
+  "metric": "graded nDCG@10 x100; eight-task macro",
+  "primary_protocol": "full_test for direct comparison with the paper",
+  "secondary_protocol": "D-007 protected heldout",
+  "rows": [
+    {
+      "k": 2,
+      "full_test": 17.891737232827115,
+      "heldout": 15.90331027728918,
+      "paper_csrv2_linear": 18.47,
+      "full_test_minus_paper": -0.5782627671728839,
+      "assessment": "comparable_range"
+    },
+    {
+      "k": 4,
+      "full_test": 25.636899062432875,
+      "heldout": 23.48661361388166,
+      "paper_csrv2_linear": 24.82,
+      "full_test_minus_paper": 0.8168990624328762,
+      "assessment": "comparable_range"
+    },
+    {
+      "k": 16,
+      "full_test": 36.24910790417439,
+      "heldout": 34.93782360596433,
+      "paper_csrv2_linear": 39.09,
+      "full_test_minus_paper": -2.84089209582561,
+      "assessment": "comparable_range"
+    },
+    {
+      "k": 64,
+      "full_test": 44.18962165741929,
+      "heldout": 43.319049310571245,
+      "paper_csrv2_linear": 53.22,
+      "full_test_minus_paper": -9.03037834258071,
+      "assessment": "unresolved_gap"
+    },
+    {
+      "k": 2560,
+      "full_test": 52.92237294099169,
+      "heldout": 52.48158247604008,
+      "paper_csrv2_linear": 58.74,
+      "full_test_minus_paper": -5.81762705900831,
+      "assessment": "unresolved_gap"
+    }
+  ],
+  "source_evaluation": "results/E5/recipe_controls/wd0/evaluation/summary.json",
+  "verification": "results/E5/recipe_controls/wd0/evaluation/verification.json",
+  "separate_target_heads": "Ablations only; see results/E5/wd0_recipe/matched_head_summary.json"
+}

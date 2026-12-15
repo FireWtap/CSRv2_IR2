@@ -210,7 +210,13 @@ def resolve_dtype(cfg: dict, override: str | None) -> dict:
 
 
 def run_mteb(
-    model, tasks: list[str], out: Path, overwrite: bool, encode_kwargs: dict, task_type: str = "retrieval"
+    model,
+    tasks: list[str],
+    out: Path,
+    overwrite: bool,
+    encode_kwargs: dict,
+    task_type: str | dict = "retrieval",
+    split_manifest: dict | None = None,
 ) -> dict:
     """mteb.MTEB.run on the test split; returns per-task scores in the task type's Table 3 metric.
 
@@ -222,11 +228,40 @@ def run_mteb(
 
     import mteb
 
+    from csrv2_repro.splits import configure_mteb_task, validate_manifest
+
+    if isinstance(task_type, dict):
+        if split_manifest is not None:
+            raise TypeError("split_manifest passed twice")
+        split_manifest = task_type
+        task_type = "retrieval"
+
+    if any(t in HF_SUBSETS for t in tasks):
+        selected_tasks = [
+            mteb.get_task(t, languages=["eng"], hf_subsets=HF_SUBSETS.get(t)) for t in tasks
+        ]
+    else:
+        selected_tasks = mteb.get_tasks(tasks=tasks, languages=["eng"])
+    identity = {"protocol": "full-test", "manifest_sha256": None}
+    if split_manifest is not None:
+        validate_manifest(split_manifest)
+        if set(tasks) - split_manifest["tasks"].keys():
+            raise ValueError("Every evaluation task must be present in the split manifest")
+        identity = {
+            "protocol": split_manifest["protocol"],
+            "manifest_sha256": split_manifest["sha256"],
+        }
+        selected_tasks = [configure_mteb_task(t, split_manifest) for t in selected_tasks]
+    marker = out / "evaluation_protocol.json"
+    if marker.exists() and json.loads(marker.read_text()) != identity:
+        raise ValueError(f"Evaluation protocol mismatch in {out}; use a separate output directory")
+    if split_manifest is not None and not marker.exists() and out.exists() and any(out.iterdir()):
+        raise ValueError(f"Unidentified existing results in {out}; use a separate output directory")
     if overwrite and out.exists():
         shutil.rmtree(out)
-    task_objs = [mteb.get_task(t, languages=["eng"], hf_subsets=HF_SUBSETS.get(t)) for t in tasks]
+    write_json(marker, identity)
     extra = {"save_predictions": True, "top_k": 100} if task_type == "retrieval" else {}
-    mteb.MTEB(tasks=task_objs).run(
+    mteb.MTEB(tasks=selected_tasks).run(
         model,
         eval_splits=["test"],
         output_folder=str(out),

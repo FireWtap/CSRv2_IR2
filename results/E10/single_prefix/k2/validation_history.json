@@ -1,0 +1,172 @@
+[
+  {
+    "epoch": 0,
+    "global_step": 0,
+    "selection_score": 1.1309800369862015,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.1309800369862015
+      }
+    }
+  },
+  {
+    "epoch": 8,
+    "global_step": 888,
+    "selection_score": 0.8025909518752983,
+    "per_task": {
+      "NFCorpus": {
+        "2": 0.8025909518752983
+      }
+    }
+  },
+  {
+    "epoch": 16,
+    "global_step": 1776,
+    "selection_score": 1.2882130700912022,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.2882130700912022
+      }
+    }
+  },
+  {
+    "epoch": 24,
+    "global_step": 2664,
+    "selection_score": 1.2074568534270131,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.2074568534270131
+      }
+    }
+  },
+  {
+    "epoch": 32,
+    "global_step": 3552,
+    "selection_score": 1.2893986408265854,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.2893986408265854
+      }
+    }
+  },
+  {
+    "epoch": 40,
+    "global_step": 4440,
+    "selection_score": 1.7241297094983559,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.7241297094983559
+      }
+    }
+  },
+  {
+    "epoch": 48,
+    "global_step": 5328,
+    "selection_score": 1.1882140426504506,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.1882140426504506
+      }
+    }
+  },
+  {
+    "epoch": 56,
+    "global_step": 6216,
+    "selection_score": 1.7041034496969258,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.7041034496969258
+      }
+    }
+  },
+  {
+    "epoch": 64,
+    "global_step": 7104,
+    "selection_score": 1.2730371440945933,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.2730371440945933
+      }
+    }
+  },
+  {
+    "epoch": 72,
+    "global_step": 7992,
+    "selection_score": 1.3041006769540986,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.3041006769540986
+      }
+    }
+  },
+  {
+    "epoch": 80,
+    "global_step": 8880,
+    "selection_score": 1.9782234179387668,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.9782234179387668
+      }
+    }
+  },
+  {
+    "epoch": 88,
+    "global_step": 9768,
+    "selection_score": 1.5467650383322618,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.5467650383322618
+      }
+    }
+  },
+  {
+    "epoch": 96,
+    "global_step": 10656,
+    "selection_score": 1.3927449771369316,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.3927449771369316
+      }
+    }
+  },
+  {
+    "epoch": 104,
+    "global_step": 11544,
+    "selection_score": 1.4986509848126037,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.4986509848126037
+      }
+    }
+  },
+  {
+    "epoch": 112,
+    "global_step": 12432,
+    "selection_score": 1.6226833071708617,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.6226833071708617
+      }
+    }
+  },
+  {
+    "epoch": 120,
+    "global_step": 13320,
+    "selection_score": 1.3361101212953161,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.3361101212953161
+      }
+    }
+  },
+  {
+    "epoch": 128,
+    "global_step": 14208,
+    "selection_score": 1.2273973958586273,
+    "per_task": {
+      "NFCorpus": {
+        "2": 1.2273973958586273
+      }
+    }
+  }
+]

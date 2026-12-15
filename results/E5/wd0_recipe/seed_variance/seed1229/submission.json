@@ -1,0 +1,21 @@
+{
+  "submitted_at_utc": "2026-11-19T21:10:39Z",
+  "job_id": "29489860",
+  "state_at_recording": "PENDING",
+  "reason": "Priority",
+  "reviewed_commit": "c976e53d08282344a187e187e0a180d970b0713a",
+  "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+  "config": "configs/E5_wd0_k2_seed1229.toml",
+  "config_sha256": "84ea0d56642853570dd348a9fb67ab8bc1479a7780e56e4adc8b766001c93ec8",
+  "seed": 1229,
+  "initial_k": 64,
+  "target_k": 2,
+  "weight_decay": 0.0,
+  "contrastive_coefficient": 1.0,
+  "isolated_factor": "seed",
+  "partition": "gpu_h100",
+  "constraint": "scratch-node",
+  "time_limit": "03:06:00",
+  "output": "/scratch-shared/scur0944/csrv2/sae_training/E5-wd0-gamma1-k2-s1229-20261119",
+  "automatic_evaluation": "Eight tasks, full-test and protected heldout; k=2 primary"
+}

@@ -1,0 +1,266 @@
+{
+  "status": "completed",
+  "provenance": {
+    "timestamp_utc": "2026-11-29T09:51:53+00:00",
+    "git_commit": "8c7313fd12e79522a88263c46450124dbc54b47c",
+    "git_dirty": true,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": "29813706",
+    "host": "gcn92.local.snellius.surf.nl",
+    "gpu": "NVIDIA H100",
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E10",
+      "run_name": "linear_single_k2_seed1227",
+      "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+      "seed": 1227,
+      "embedding_dim": 2560,
+      "dimensions": [
+        2
+      ],
+      "learning_rates": [
+        0.0005
+      ],
+      "temperatures": [
+        0.2
+      ],
+      "weight_decay": 0.0,
+      "batch_queries": 128,
+      "epochs": 128,
+      "validate_every": 8,
+      "validation_tasks": [
+        "NFCorpus"
+      ],
+      "selection": "mean_validation_ndcg_across_tasks_and_dimensions"
+    }
+  },
+  "training_provenance": {
+    "timestamp_utc": "2026-11-29T09:48:07+00:00",
+    "git_commit": "8c7313fd12e79522a88263c46450124dbc54b47c",
+    "git_dirty": true,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": "29813706",
+    "host": "gcn92.local.snellius.surf.nl",
+    "gpu": "NVIDIA H100",
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E10",
+      "run_name": "linear_single_k2_seed1227",
+      "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "evaluation_index": "/scratch-shared/scur0944/csrv2/evaluation/E5-author-bs256-dual-20261115/preflight/index.json",
+      "seed": 1227,
+      "embedding_dim": 2560,
+      "dimensions": [
+        2
+      ],
+      "learning_rates": [
+        0.0005
+      ],
+      "temperatures": [
+        0.2
+      ],
+      "weight_decay": 0.0,
+      "batch_queries": 128,
+      "epochs": 128,
+      "validate_every": 8,
+      "validation_tasks": [
+        "NFCorpus"
+      ],
+      "selection": "mean_validation_ndcg_across_tasks_and_dimensions",
+      "trial": 0,
+      "lr": 0.0005,
+      "temperature": 0.2
+    },
+    "reviewed_source_commit": "47f795656b9b02d781bfecbdc0f8fd9528b39fb5",
+    "source_sha256": {
+      "src/csrv2_repro/linear_mrl.py": "eb76c3b3785ca534a98824576e16612c721f3396e3a820e8d1886f65d7a6f928",
+      "src/csrv2_repro/linear_mrl_run.py": "349746c43d922ea7aa8706a66cc115f74fd7280761d1c1df330c596db44ca0a1",
+      "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+      "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8",
+      "configs/E10_single_k2.toml": "0e78951d3e375c843519658f76a90eb53a2ffccdabfa2f00633a14d6c472e7c4",
+      "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678",
+      "src/csrv2_repro/linear_mrl_controls.py": "7f3da7c30439e192061a1d238721478954694f24c5141c645610d96975c042f0"
+    }
+  },
+  "checkpoint_sha256": "125969a4f528917bd7d6270df6d12427373e1a973aabc74d7769005fa0291a02",
+  "selected_trial": 0,
+  "selected_epoch": 80,
+  "checkpoint_choice": "best",
+  "evaluation_dimensions": [
+    2
+  ],
+  "metric": "graded nDCG@10 x100; eight-task macro",
+  "index_sha256": "07aa7cb560d1d4b6f8e054efef239aa48cebe466559bd9acb1fd20b74f6ddb01",
+  "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+  "protocol_notes": {
+    "full_test": "Training-query overlap in five fallback tasks; paper reference only.",
+    "heldout": "D-007 protected evaluation queries; not used for model selection."
+  },
+  "per_task": {
+    "ArguAna": {
+      "per_k": {
+        "2": {
+          "full_test": {
+            "queries": 1406,
+            "ndcg_at_10": 0.00482805230027182,
+            "ndcg_at_10_x100": 0.48280523002718195,
+            "mteb_rounded_ndcg_at_10": 0.00483
+          },
+          "heldout": {
+            "queries": 282,
+            "ndcg_at_10": 0.007020966230917384,
+            "ndcg_at_10_x100": 0.7020966230917384,
+            "mteb_rounded_ndcg_at_10": 0.00702
+          }
+        }
+      }
+    },
+    "NFCorpus": {
+      "per_k": {
+        "2": {
+          "full_test": {
+            "queries": 323,
+            "ndcg_at_10": 0.014666359564522849,
+            "ndcg_at_10_x100": 1.4666359564522848,
+            "mteb_rounded_ndcg_at_10": 0.01467
+          },
+          "heldout": {
+            "queries": 323,
+            "ndcg_at_10": 0.014666359564522844,
+            "ndcg_at_10_x100": 1.4666359564522844,
+            "mteb_rounded_ndcg_at_10": 0.01467
+          }
+        }
+      }
+    },
+    "CQADupstackGamingRetrieval": {
+      "per_k": {
+        "2": {
+          "full_test": {
+            "queries": 1595,
+            "ndcg_at_10": 0.0004279488493430945,
+            "ndcg_at_10_x100": 0.04279488493430945,
+            "mteb_rounded_ndcg_at_10": 0.00043
+          },
+          "heldout": {
+            "queries": 319,
+            "ndcg_at_10": 0.0,
+            "ndcg_at_10_x100": 0.0,
+            "mteb_rounded_ndcg_at_10": 0.0
+          }
+        }
+      }
+    },
+    "CQADupstackUnixRetrieval": {
+      "per_k": {
+        "2": {
+          "full_test": {
+            "queries": 1072,
+            "ndcg_at_10": 0.0001721788216227315,
+            "ndcg_at_10_x100": 0.01721788216227315,
+            "mteb_rounded_ndcg_at_10": 0.00017
+          },
+          "heldout": {
+            "queries": 215,
+            "ndcg_at_10": 0.0,
+            "ndcg_at_10_x100": 0.0,
+            "mteb_rounded_ndcg_at_10": 0.0
+          }
+        }
+      }
+    },
+    "ClimateFEVERHardNegatives": {
+      "per_k": {
+        "2": {
+          "full_test": {
+            "queries": 1000,
+            "ndcg_at_10": 0.0,
+            "ndcg_at_10_x100": 0.0,
+            "mteb_rounded_ndcg_at_10": 0.0
+          },
+          "heldout": {
+            "queries": 200,
+            "ndcg_at_10": 0.0,
+            "ndcg_at_10_x100": 0.0,
+            "mteb_rounded_ndcg_at_10": 0.0
+          }
+        }
+      }
+    },
+    "FiQA2018": {
+      "per_k": {
+        "2": {
+          "full_test": {
+            "queries": 648,
+            "ndcg_at_10": 0.0016204478345439306,
+            "ndcg_at_10_x100": 0.16204478345439305,
+            "mteb_rounded_ndcg_at_10": 0.00162
+          },
+          "heldout": {
+            "queries": 648,
+            "ndcg_at_10": 0.0016204478345439306,
+            "ndcg_at_10_x100": 0.16204478345439305,
+            "mteb_rounded_ndcg_at_10": 0.00162
+          }
+        }
+      }
+    },
+    "SCIDOCS": {
+      "per_k": {
+        "2": {
+          "full_test": {
+            "queries": 1000,
+            "ndcg_at_10": 0.0012724545798471335,
+            "ndcg_at_10_x100": 0.12724545798471334,
+            "mteb_rounded_ndcg_at_10": 0.00127
+          },
+          "heldout": {
+            "queries": 200,
+            "ndcg_at_10": 0.0004901964291567852,
+            "ndcg_at_10_x100": 0.04901964291567852,
+            "mteb_rounded_ndcg_at_10": 0.00049
+          }
+        }
+      }
+    },
+    "SciFact": {
+      "per_k": {
+        "2": {
+          "full_test": {
+            "queries": 300,
+            "ndcg_at_10": 0.006664589089381685,
+            "ndcg_at_10_x100": 0.6664589089381685,
+            "mteb_rounded_ndcg_at_10": 0.00666
+          },
+          "heldout": {
+            "queries": 300,
+            "ndcg_at_10": 0.006664589089381685,
+            "ndcg_at_10_x100": 0.6664589089381685,
+            "mteb_rounded_ndcg_at_10": 0.00666
+          }
+        }
+      }
+    }
+  },
+  "per_k": {
+    "2": {
+      "full_test": 0.3706503879941655,
+      "heldout": 0.38078198935653285
+    }
+  }
+}

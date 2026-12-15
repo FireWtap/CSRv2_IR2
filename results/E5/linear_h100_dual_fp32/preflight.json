@@ -1,0 +1,108 @@
+{
+  "index_sha256": "3382c48dc82d23588c2cee9ce2074ab13e31b94972a82cad6e1b49e8b0f31079",
+  "checkpoint_sha256": "a1299d9b0760e75d265ccf6c5e4265743918cca31d8333b58b64910d0057efe3",
+  "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+  "provenance": {
+    "timestamp_utc": "2026-11-13T19:32:06+00:00",
+    "git_commit": "b674354d3c22a4ab8f491b4121de2c847d1c3a5b",
+    "git_dirty": true,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": null,
+    "host": "int5.local.snellius.surf.nl",
+    "gpu": null,
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E5",
+      "run_name": "linear_h100_dual_fp32",
+      "checkpoint": "/scratch-shared/scur0944/csrv2/sae_training/E5-linear-h100-bs512-20261112/checkpoint.pth",
+      "checkpoint_sha256": "a1299d9b0760e75d265ccf6c5e4265743918cca31d8333b58b64910d0057efe3",
+      "training_dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "split_manifest": "results/E3/split_manifest.json",
+      "cache_root": "/scratch-shared/scur0944/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32",
+      "ks": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "tasks": [
+        "ArguAna",
+        "NFCorpus",
+        "CQADupstackGamingRetrieval",
+        "CQADupstackUnixRetrieval",
+        "ClimateFEVERHardNegatives",
+        "FiQA2018",
+        "SCIDOCS",
+        "SciFact"
+      ],
+      "corpus_chunk_size": 50000,
+      "projection_batch_size": 4096
+    }
+  },
+  "tasks": {
+    "ArguAna": {
+      "full_test_queries": 1406,
+      "heldout_queries": 282,
+      "training_query_overlap": 1124,
+      "corpus_documents": 8674,
+      "missing_judgments": 5
+    },
+    "NFCorpus": {
+      "full_test_queries": 323,
+      "heldout_queries": 323,
+      "training_query_overlap": 0,
+      "corpus_documents": 3633,
+      "missing_judgments": 0
+    },
+    "CQADupstackGamingRetrieval": {
+      "full_test_queries": 1595,
+      "heldout_queries": 319,
+      "training_query_overlap": 1276,
+      "corpus_documents": 45301,
+      "missing_judgments": 0
+    },
+    "CQADupstackUnixRetrieval": {
+      "full_test_queries": 1072,
+      "heldout_queries": 215,
+      "training_query_overlap": 857,
+      "corpus_documents": 47382,
+      "missing_judgments": 0
+    },
+    "ClimateFEVERHardNegatives": {
+      "full_test_queries": 1000,
+      "heldout_queries": 200,
+      "training_query_overlap": 800,
+      "corpus_documents": 47416,
+      "missing_judgments": 0
+    },
+    "FiQA2018": {
+      "full_test_queries": 648,
+      "heldout_queries": 648,
+      "training_query_overlap": 0,
+      "corpus_documents": 57638,
+      "missing_judgments": 0
+    },
+    "SCIDOCS": {
+      "full_test_queries": 1000,
+      "heldout_queries": 200,
+      "training_query_overlap": 800,
+      "corpus_documents": 25657,
+      "missing_judgments": 0
+    },
+    "SciFact": {
+      "full_test_queries": 300,
+      "heldout_queries": 300,
+      "training_query_overlap": 0,
+      "corpus_documents": 5183,
+      "missing_judgments": 0
+    }
+  }
+}

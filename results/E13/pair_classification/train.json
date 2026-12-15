@@ -1,0 +1,29 @@
+{
+  "git_commit": "f66079b1ad962c50bbe0de8fa5df4dfc51086dcd",
+  "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+  "config": "configs/E13_nonretrieval.toml",
+  "config_sha256": "a1396e5bc10981fa8765e73c78f3c873c0cbc42766e15963e10d60a2f3db0100",
+  "family": "pair_classification",
+  "phase": "train",
+  "manifest_sha256": "73700ca06ee244948c4cbcd2614bf475bc0cf6758fed400960eca19e88ddab3a",
+  "afterok": [
+    "30620244"
+  ],
+  "jobs": [
+    {
+      "id": "30620490",
+      "target": "csrv2_linear",
+      "minutes": 65
+    },
+    {
+      "id": "30620493",
+      "target": "linear_mrl",
+      "minutes": 40
+    },
+    {
+      "id": "30620494",
+      "target": "linear_splade",
+      "minutes": 40
+    }
+  ]
+}

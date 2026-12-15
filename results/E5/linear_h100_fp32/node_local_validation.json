@@ -1,0 +1,82 @@
+{
+  "provenance": {
+    "git_commit": "394f490f611a84dd293f12fe9b46efb4edbc1022",
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "config": {
+      "exp_id": "E5",
+      "run_name": "linear_h100_bs512_fp32",
+      "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "seed": 1227,
+      "embedding_dim": 2560,
+      "hidden_dim": 10240,
+      "batch_size": 512,
+      "auxk": 1024,
+      "dead_threshold": 30,
+      "initial_k": 64,
+      "target_k": 2,
+      "evaluation_k": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "epochs": 128,
+      "lr": 2e-05,
+      "weight_decay": 0.0001,
+      "beta": 0.1,
+      "gamma": 1.0,
+      "cpu_threads": 8,
+      "log_every_steps": 100,
+      "checkpoint_every_steps": 1000,
+      "checkpoint_every_seconds": 600
+    },
+    "slurm_job_id": "29194539",
+    "timestamp_utc": "2026-11-12T17:12:52.631503+00:00",
+    "source_sha256": {
+      "src/csrv2_repro/sae_train.py": "5558aa9e9f42c62f9d4559a33ee27e66d8a4b3c6127c9e0a944a59e3409043ce",
+      "src/csrv2_repro/sae_pilot.py": "9f87b6a6d917eed63eabbabb3116e3695d166609a2ab1b125b7677ffb88a2cda",
+      "src/csrv2_repro/sae_sampling.py": "4e9870ba9e881f8dda8967e68ae4ec8a75be430bffab3976282190ed8b72c53a",
+      "src/csrv2_repro/upstream_sae.py": "2b4c5caf7e13de5a76d590a39e4c80466bb0bf9bbb6596350e260415cf9be3d8",
+      "src/csrv2_repro/training_data.py": "d40cca677c535f5d761f15208018f08d77bd6b283932665454833c0b550a38ae",
+      "src/csrv2_repro/splits.py": "dfcff404f7ed00bfc7fb95a8a10f36c5c03824b41b3eb6ba0cfe005e08523f1e",
+      "src/csrv2_repro/common.py": "b25e614f3881b07c97e99f43a0be59f7324701371845a62702efc391ee721a56",
+      "configs/E5_linear_h100.toml": "6ad0352c0de819c4764e9be5a877a5533bcbbaae7d68046728ea84f5a9f643ad",
+      "pyproject.toml": "b80744e0405ceed2ce73576b0f9651888272ca05f3e7a0cca68bd6bea1fb0df2",
+      "uv.lock": "3bb6bb8c7be1b8580b01ad526f60aa884bb40df26d159abfeff8ef2b81d11678",
+      "src/csrv2_repro/staged_training_data.py": "116dd9d898add2181e7f45b9c58af387acda0002fe51e8ff64ba0c3c36917ea8"
+    },
+    "job_script_sha256": "4af7357e0a865fd2bb9774d068819351c57f9dfcddba1e56edda87680aa82d3a"
+  },
+  "tests": {
+    "count": 9,
+    "passed": true,
+    "seconds": 121.82,
+    "files": [
+      "tests/test_staged_training_data.py",
+      "tests/test_sae_train.py"
+    ]
+  },
+  "checks": [
+    "bitwise vector and label parity",
+    "unchanged dataset and manifest identities",
+    "exact optimizer-step output parity",
+    "local-file reuse after shared source removal",
+    "corrupt staged file rejected",
+    "resumed model/optimizer/RNG equivalence",
+    "unchanged training AST and other prior source hashes",
+    "entire real checkpoint except loader identity verified bitwise",
+    "original checkpoint and schedule retained as backups",
+    "launch passes without inherited TRAIN_*",
+    "launch rejects GPFS and scratch-local",
+    "SLURM scratch-node test-only accepted",
+    "ruff and shell syntax passed"
+  ],
+  "local_shell_validation_stubs": [
+    "module",
+    "findmnt",
+    "srun"
+  ],
+  "gpu_performance_after_fix_measured": false,
+  "third_party_modified": false
+}

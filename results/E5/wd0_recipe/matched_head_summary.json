@@ -1,0 +1,123 @@
+{
+  "created_at_utc": "2026-11-28T10:55:22.718772+00:00",
+  "metric": "graded nDCG@10 x100; eight-task macro",
+  "seed": 1227,
+  "recipe": {
+    "weight_decay": 0.0,
+    "contrastive_coefficient": 1.0
+  },
+  "checkpoint_selection": "final epoch128; one matching target-k head per row",
+  "paper_source": "docs/reproduction/targets.md",
+  "rows": [
+    {
+      "k": 2,
+      "protocol": "full_test",
+      "matched_target_head": 17.891737232827115,
+      "target2_head_diagnostic": 17.891737232827115,
+      "matched_minus_target2": 0.0,
+      "paper_recipe_matched_head": 12.130844994202741,
+      "remove_weight_decay_effect": 5.760892238624374,
+      "paper_csrv2_linear": 18.47,
+      "matched_minus_paper": -0.5782627671728839
+    },
+    {
+      "k": 2,
+      "protocol": "heldout",
+      "matched_target_head": 15.90331027728918,
+      "target2_head_diagnostic": 15.90331027728918,
+      "matched_minus_target2": 0.0,
+      "paper_recipe_matched_head": 11.551269610321798,
+      "remove_weight_decay_effect": 4.3520406669673815,
+      "paper_csrv2_linear": 18.47,
+      "matched_minus_paper": -2.5666897227108194
+    },
+    {
+      "k": 4,
+      "protocol": "full_test",
+      "matched_target_head": 23.97226860733415,
+      "target2_head_diagnostic": 25.636899062432875,
+      "matched_minus_target2": -1.6646304550987239,
+      "paper_recipe_matched_head": 17.219122609235562,
+      "remove_weight_decay_effect": 6.753145998098589,
+      "paper_csrv2_linear": 24.82,
+      "matched_minus_paper": -0.8477313926658496
+    },
+    {
+      "k": 4,
+      "protocol": "heldout",
+      "matched_target_head": 21.90331171702168,
+      "target2_head_diagnostic": 23.48661361388166,
+      "matched_minus_target2": -1.5833018968599788,
+      "paper_recipe_matched_head": 16.345600409735418,
+      "remove_weight_decay_effect": 5.557711307286262,
+      "paper_csrv2_linear": 24.82,
+      "matched_minus_paper": -2.9166882829783205
+    },
+    {
+      "k": 16,
+      "protocol": "full_test",
+      "matched_target_head": 35.064064176788996,
+      "target2_head_diagnostic": 36.24910790417439,
+      "matched_minus_target2": -1.1850437273853913,
+      "paper_recipe_matched_head": 29.38491088185945,
+      "remove_weight_decay_effect": 5.679153294929545,
+      "paper_csrv2_linear": 39.09,
+      "matched_minus_paper": -4.025935823211007
+    },
+    {
+      "k": 16,
+      "protocol": "heldout",
+      "matched_target_head": 32.46990926695778,
+      "target2_head_diagnostic": 34.93782360596433,
+      "matched_minus_target2": -2.4679143390065548,
+      "paper_recipe_matched_head": 28.470246772820065,
+      "remove_weight_decay_effect": 3.999662494137713,
+      "paper_csrv2_linear": 39.09,
+      "matched_minus_paper": -6.620090733042225
+    },
+    {
+      "k": 64,
+      "protocol": "full_test",
+      "matched_target_head": 30.15641573657008,
+      "target2_head_diagnostic": 44.18962165741929,
+      "matched_minus_target2": -14.033205920849209,
+      "paper_recipe_matched_head": 29.214592988270898,
+      "remove_weight_decay_effect": 0.941822748299181,
+      "paper_csrv2_linear": 53.22,
+      "matched_minus_paper": -23.06358426342992
+    },
+    {
+      "k": 64,
+      "protocol": "heldout",
+      "matched_target_head": 27.801098427468247,
+      "target2_head_diagnostic": 43.319049310571245,
+      "matched_minus_target2": -15.517950883102998,
+      "paper_recipe_matched_head": 27.786975696424097,
+      "remove_weight_decay_effect": 0.014122731044150072,
+      "paper_csrv2_linear": 53.22,
+      "matched_minus_paper": -25.41890157253175
+    },
+    {
+      "k": 2560,
+      "protocol": "full_test",
+      "matched_target_head": 29.86633277870295,
+      "target2_head_diagnostic": 52.92237294099169,
+      "matched_minus_target2": -23.056040162288742,
+      "paper_recipe_matched_head": 28.78438586958212,
+      "remove_weight_decay_effect": 1.0819469091208305,
+      "paper_csrv2_linear": 58.74,
+      "matched_minus_paper": -28.87366722129705
+    },
+    {
+      "k": 2560,
+      "protocol": "heldout",
+      "matched_target_head": 28.152761451511658,
+      "target2_head_diagnostic": 52.48158247604008,
+      "matched_minus_target2": -24.328821024528423,
+      "paper_recipe_matched_head": 28.098557017987662,
+      "remove_weight_decay_effect": 0.05420443352399573,
+      "paper_csrv2_linear": 58.74,
+      "matched_minus_paper": -30.587238548488344
+    }
+  ]
+}

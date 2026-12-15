@@ -1,0 +1,85 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-11-15T18:06:22+00:00",
+    "git_commit": "870382b21f7f74733ab4efb4af3fee9d90d677f9",
+    "git_dirty": false,
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "slurm_job_id": "29279342",
+    "host": "gcn91.local.snellius.surf.nl",
+    "gpu": "NVIDIA H100",
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.7.0",
+      "transformers": "4.55.0",
+      "sentence-transformers": "5.0.0",
+      "mteb": "1.38.39",
+      "peft": "0.15.2"
+    },
+    "config": {
+      "exp_id": "E5",
+      "run_name": "author_h100_bs256_dual_fp32",
+      "checkpoint": "/scratch-shared/scur0944/csrv2/sae_training/E5-author-h100-bs256-20261115/checkpoint.pth",
+      "checkpoint_sha256": "10cf3a3eafd2ee74580b49370a2fe7f9883c457ed2cacb72eb7ed23b92158703",
+      "training_dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "split_manifest": "results/E3/split_manifest.json",
+      "cache_root": "/scratch-shared/scur0944/csrv2/emb_cache/qwen3_4b_dense_prompt_both_fp32",
+      "ks": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "tasks": [
+        "ArguAna",
+        "NFCorpus",
+        "CQADupstackGamingRetrieval",
+        "CQADupstackUnixRetrieval",
+        "ClimateFEVERHardNegatives",
+        "FiQA2018",
+        "SCIDOCS",
+        "SciFact"
+      ],
+      "corpus_chunk_size": 50000,
+      "projection_batch_size": 4096
+    }
+  },
+  "paper_source": "docs/reproduction/targets.md Table3 Qwen retrieval",
+  "rows": [
+    {
+      "k": 2,
+      "previous_heldout": 0.8511870365121988,
+      "new_heldout": 11.551269610321798,
+      "new_full_test": 12.130844994202741,
+      "paper_csrv2_linear": 18.47
+    },
+    {
+      "k": 4,
+      "previous_heldout": 1.9987965869930884,
+      "new_heldout": 16.483520674766645,
+      "new_full_test": 17.384349362122236,
+      "paper_csrv2_linear": 24.82
+    },
+    {
+      "k": 16,
+      "previous_heldout": 5.8732277015916905,
+      "new_heldout": 26.315516395083588,
+      "new_full_test": 26.818139304957064,
+      "paper_csrv2_linear": 39.09
+    },
+    {
+      "k": 64,
+      "previous_heldout": 18.045560371536723,
+      "new_heldout": 30.924962419932346,
+      "new_full_test": 31.283651833641475,
+      "paper_csrv2_linear": 53.22
+    },
+    {
+      "k": 2560,
+      "previous_heldout": 18.043983473220663,
+      "new_heldout": 43.01717629222794,
+      "new_full_test": 43.46976421554395,
+      "paper_csrv2_linear": 58.74
+    }
+  ]
+}

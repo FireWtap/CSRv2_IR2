@@ -1,0 +1,26 @@
+{
+  "epoch": 128,
+  "global_step": 243456,
+  "task": "NFCorpus",
+  "partition": "official validation",
+  "queries": 324,
+  "corpus_documents": 3633,
+  "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+  "dense_ndcg_at_10_x100": 37.882570016991295,
+  "checkpoint_selection": "fixed budget",
+  "counter_active_features": 10193,
+  "counter_window": "30 training forwards, not 30 optimizer steps",
+  "probe_rows": 256,
+  "per_k": {
+    "16": {
+      "ndcg_at_10_x100": 3.8543086423921067,
+      "probe_effective_features": 2823,
+      "mean_norm": 0.21459677815437317,
+      "zero_vectors": 1,
+      "reconstruction_mse": 0.0002904942666646093,
+      "mse_over_zero_baseline": 0.7436653115799231,
+      "mean_offdiagonal_cosine": 0.001766654556872798
+    }
+  },
+  "warnings": []
+}

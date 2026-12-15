@@ -1,0 +1,8 @@
+{
+  "archive": "/scratch-shared/scur0944/csrv2/handoffs/selected-three-models-20261205.tar",
+  "bytes": 682311680,
+  "sha256": "6964b97df1ae04883601cfb2ac3cda757f158dc75007724d80e36ca88c3eb5be",
+  "files_verified": 15,
+  "portable_selfcheck": "passed for all three models and all 12 budgets",
+  "includes_original_checkpoints": true
+}

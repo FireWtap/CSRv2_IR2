@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "bundle": "/scratch-shared/scur0944/csrv2/handoffs/selected-three-models-20261205",
+  "all_source_shards_verified": 17,
+  "real_vectors": 136,
+  "models": 3,
+  "tested_ks": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    2560
+  ],
+  "exact_cpu_export_parity": true,
+  "original_checkpoint_hashes_verified": true,
+  "bundle_sha256sums": "855c6dcce69e9e56717b8b6cf1b10612b90090d931c16e94a975cb1a170b3d7f"
+}

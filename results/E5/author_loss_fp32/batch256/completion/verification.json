@@ -1,0 +1,52 @@
+{
+  "checkpoint_sha256": "10cf3a3eafd2ee74580b49370a2fe7f9883c457ed2cacb72eb7ed23b92158703",
+  "slurm_accounting": "JobID|State|ExitCode|Elapsed|Start|End|NodeList\n29272943|COMPLETED|0:0|02:16:36|2026-11-15T12:32:20|2026-11-15T14:48:56|gcn91\n29272943.batch|COMPLETED|0:0|02:16:36|2026-11-15T12:32:20|2026-11-15T14:48:56|gcn91\n29272943.extern|COMPLETED|0:0|02:16:36|2026-11-15T12:32:20|2026-11-15T14:48:56|gcn91\n29272943.0|COMPLETED|0:0|02:16:24|2026-11-15T12:32:32|2026-11-15T14:48:56|gcn91\n",
+  "source_hashes_match": true,
+  "config_matches": true,
+  "weights_and_optimizer_finite": true,
+  "inference_parity_max_absolute_error_32_seeded_vectors": {
+    "2": 0.0,
+    "4": 0.0,
+    "16": 0.0,
+    "64": 0.0,
+    "2560": 0.0
+  },
+  "monitor_records": 129,
+  "warning_epochs": [],
+  "best_observed_k2_validation": {
+    "epoch": 4,
+    "global_step": 7608,
+    "task": "NFCorpus",
+    "partition": "official validation",
+    "queries": 324,
+    "corpus_documents": 3633,
+    "manifest_sha256": "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5",
+    "dense_ndcg_at_10_x100": 37.882570016991295,
+    "checkpoint_selection": "fixed budget",
+    "counter_active_features": 10220,
+    "counter_window": "30 training forwards, not 30 optimizer steps",
+    "probe_rows": 256,
+    "per_k": {
+      "2": {
+        "ndcg_at_10_x100": 6.066964998215679,
+        "probe_effective_features": 477,
+        "mean_norm": 0.02214256301522255,
+        "zero_vectors": 0,
+        "reconstruction_mse": 0.0003383711155038327,
+        "mse_over_zero_baseline": 0.8662300427819782,
+        "mean_offdiagonal_cosine": 0.0006761525191512762
+      },
+      "61": {
+        "ndcg_at_10_x100": 10.64648559087478,
+        "probe_effective_features": 6902,
+        "mean_norm": 0.06468284875154495,
+        "zero_vectors": 0,
+        "reconstruction_mse": 0.0003337730886414647,
+        "mse_over_zero_baseline": 0.854459094189717,
+        "mean_offdiagonal_cosine": 0.007884070452521829
+      }
+    },
+    "warnings": []
+  },
+  "selected_checkpoint": "final epoch128; best observed validation is diagnostic only; earlier weights not saved"
+}

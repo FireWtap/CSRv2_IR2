@@ -1,0 +1,177 @@
+{
+  "trials": [
+    {
+      "trial": 0,
+      "job_id": "29822775",
+      "lambda_q": 0.0001,
+      "lambda_d": 0.0001,
+      "best_epoch": 16,
+      "best_validation_score": 22.67038099871828,
+      "first": {
+        "epoch": 1,
+        "steps": 111,
+        "queries": 13751,
+        "loss": 2.747314779604663,
+        "contrastive_loss": 2.747314303357006,
+        "query_flops": 9.693789281339509,
+        "document_flops": 10.829261404134154,
+        "query_mean_nnz": 8555.708093956802,
+        "document_mean_nnz": 8748.248971347348,
+        "query_zero_fraction": 0.0,
+        "document_zero_fraction": 0.0,
+        "regularization_scale": 0.00054931640625
+      },
+      "last": {
+        "epoch": 128,
+        "steps": 111,
+        "queries": 13751,
+        "loss": 0.30085610584031813,
+        "contrastive_loss": 0.2972074479048944,
+        "query_flops": 16.653318039660594,
+        "document_flops": 19.83324326512493,
+        "query_mean_nnz": 4150.745691222456,
+        "document_mean_nnz": 4462.579411984739,
+        "query_zero_fraction": 0.0,
+        "document_zero_fraction": 0.0,
+        "regularization_scale": 1.0
+      }
+    },
+    {
+      "trial": 1,
+      "job_id": "29822776",
+      "lambda_q": 0.001,
+      "lambda_d": 0.001,
+      "best_epoch": 72,
+      "best_validation_score": 23.768577803942854,
+      "first": {
+        "epoch": 1,
+        "steps": 111,
+        "queries": 13751,
+        "loss": 2.747319036505888,
+        "contrastive_loss": 2.747314054665501,
+        "query_flops": 9.693719607007763,
+        "document_flops": 10.829184593577686,
+        "query_mean_nnz": 8555.708384844738,
+        "document_mean_nnz": 8748.247624747513,
+        "query_zero_fraction": 0.0,
+        "document_zero_fraction": 0.0,
+        "regularization_scale": 0.00054931640625
+      },
+      "last": {
+        "epoch": 128,
+        "steps": 111,
+        "queries": 13751,
+        "loss": 0.3093193495947778,
+        "contrastive_loss": 0.2904113904352968,
+        "query_flops": 8.732374440469826,
+        "document_flops": 10.175585214341478,
+        "query_mean_nnz": 3373.770198531016,
+        "document_mean_nnz": 3568.5480661330143,
+        "query_zero_fraction": 0.0,
+        "document_zero_fraction": 0.0,
+        "regularization_scale": 1.0
+      }
+    },
+    {
+      "trial": 2,
+      "job_id": "29822777",
+      "lambda_q": 0.01,
+      "lambda_d": 0.01,
+      "best_epoch": 128,
+      "best_validation_score": 25.545758238536166,
+      "first": {
+        "epoch": 1,
+        "steps": 111,
+        "queries": 13751,
+        "loss": 2.747361477648386,
+        "contrastive_loss": 2.7473117134179406,
+        "query_flops": 9.692965186506555,
+        "document_flops": 10.828342644416344,
+        "query_mean_nnz": 8555.594356774052,
+        "document_mean_nnz": 8748.131368295055,
+        "query_zero_fraction": 0.0,
+        "document_zero_fraction": 0.0,
+        "regularization_scale": 0.00054931640625
+      },
+      "last": {
+        "epoch": 128,
+        "steps": 111,
+        "queries": 13751,
+        "loss": 0.34496051220287105,
+        "contrastive_loss": 0.28546683430701425,
+        "query_flops": 2.9761464949842193,
+        "document_flops": 2.9732213229944415,
+        "query_mean_nnz": 1909.6506435895571,
+        "document_mean_nnz": 1903.1538116256452,
+        "query_zero_fraction": 0.0,
+        "document_zero_fraction": 0.0,
+        "regularization_scale": 1.0
+      }
+    }
+  ],
+  "selected_trial": 2,
+  "selected_epoch": 128,
+  "rows": [
+    {
+      "k": 2,
+      "splade_full": 9.838931595571843,
+      "splade_heldout": 8.102034898736214,
+      "csr_full": 17.891737232827115,
+      "csr_heldout": 15.90331027728918,
+      "mrl_full": 0.3799167529315948,
+      "mrl_heldout": 0.35558002775914593
+    },
+    {
+      "k": 4,
+      "splade_full": 16.785606633499448,
+      "splade_heldout": 14.574571215013314,
+      "csr_full": 25.636899062432875,
+      "csr_heldout": 23.48661361388166,
+      "mrl_full": 2.407104153583422,
+      "mrl_heldout": 1.7973944196766485
+    },
+    {
+      "k": 16,
+      "splade_full": 40.32465669270621,
+      "splade_heldout": 33.491011900839524,
+      "csr_full": 36.24910790417439,
+      "csr_heldout": 34.93782360596433,
+      "mrl_full": 38.82091384834596,
+      "mrl_heldout": 30.155100204461732
+    },
+    {
+      "k": 64,
+      "splade_full": 59.25997381007204,
+      "splade_heldout": 47.45127285519973,
+      "csr_full": 44.18962165741929,
+      "csr_heldout": 43.319049310571245,
+      "mrl_full": 59.52251058226527,
+      "mrl_heldout": 48.17701745707788
+    },
+    {
+      "k": 2560,
+      "splade_full": 67.91351432012405,
+      "splade_heldout": 50.808101815160285,
+      "csr_full": 52.92237294099169,
+      "csr_heldout": 52.48158247604008,
+      "mrl_full": 63.30390637961165,
+      "mrl_heldout": 51.28858149406011
+    }
+  ],
+  "natural": {
+    "full_test": 67.9103795531224,
+    "heldout": 50.806421999540845
+  },
+  "natural_sparsity": {
+    "query": {
+      "rows": 7344,
+      "mean_nnz": 1900.6687091503268
+    },
+    "document": {
+      "rows": 240884,
+      "mean_nnz": 1977.603630793245
+    }
+  },
+  "best_equals_final_weights": true,
+  "comparison_notes": "Original MRL validation-best epoch40 selected on NFCorpus only; E11 epoch128 selected on NFCorpus+FiQA; CSR final128 has different sampler/update budget. k denotes at-most-k inference pruning for E11, no training-time TopK."
+}

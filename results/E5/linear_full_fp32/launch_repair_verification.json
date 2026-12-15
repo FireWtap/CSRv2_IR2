@@ -1,0 +1,61 @@
+{
+  "provenance": {
+    "git_commit": "77f4230060e2abce80588deb8717dc0d52869c64",
+    "upstream_commit": "3b2d4d27ec1f9d70af943806ece8dfd665b8d28b",
+    "config": {
+      "exp_id": "E5",
+      "run_name": "linear_full_fp32",
+      "dataset": "/scratch-shared/scur0944/csrv2/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json",
+      "seed": 1227,
+      "embedding_dim": 2560,
+      "hidden_dim": 10240,
+      "batch_size": 256,
+      "auxk": 1024,
+      "dead_threshold": 30,
+      "initial_k": 64,
+      "target_k": 2,
+      "evaluation_k": [
+        2,
+        4,
+        16,
+        64,
+        2560
+      ],
+      "epochs": 128,
+      "lr": 2e-05,
+      "weight_decay": 0.0001,
+      "beta": 0.1,
+      "gamma": 1.0,
+      "cpu_threads": 8,
+      "log_every_steps": 100,
+      "checkpoint_every_steps": 1000,
+      "checkpoint_every_seconds": 600
+    },
+    "slurm_job_id": "29175659",
+    "timestamp_utc": "2026-11-12T12:41:11.034814+00:00",
+    "source_sha256": {
+      "src/csrv2_repro/sae_train.py": "86c92d21e7cd2ba52dd31af09da6086536a003065dfc3890fd188a8335aeef12",
+      "src/csrv2_repro/sae_pilot.py": "9f87b6a6d917eed63eabbabb3116e3695d166609a2ab1b125b7677ffb88a2cda",
+      "src/csrv2_repro/sae_sampling.py": "4e9870ba9e881f8dda8967e68ae4ec8a75be430bffab3976282190ed8b72c53a",
+      "src/csrv2_repro/upstream_sae.py": "2b4c5caf7e13de5a76d590a39e4c80466bb0bf9bbb6596350e260415cf9be3d8",
+      "tests/test_sae_train.py": "403b27c45d2663cccdd99aa401b2acd571f849e893d05125bf362433b8f1533d",
+      "configs/E5_linear_full.toml": "90c24f323417154ff6eb5a59bdadee7caa7c35653bb6ef6ace5ad7d35cdd4952",
+      "jobs/snellius/E5_linear_calibrate.job": "4839292a76263773b1e4b8f6019f5750e0f6417f3ba76afe3d3ac725579b0043",
+      "jobs/snellius/E5_linear_full.job": "92fc146567789febffcf78bd490d3eb497dad3157c7adf8b4a33de419cd8bd22"
+    }
+  },
+  "failed_job_accounting": "JobID|State|Submit|Start|End|Elapsed|ExitCode|MaxRSS\n29105891|FAILED|2026-11-11T09:38:03|2026-11-12T06:12:22|2026-11-12T06:12:33|00:00:11|1:0|\n29105891.batch|FAILED|2026-11-12T06:12:22|2026-11-12T06:12:22|2026-11-12T06:12:33|00:00:11|1:0|1667K\n29105891.extern|COMPLETED|2026-11-12T06:12:22|2026-11-12T06:12:22|2026-11-12T06:12:33|00:00:11|0:0|\n",
+  "failed_job_error": "/var/spool/slurm/slurmd/job29105891/slurm_script: line 13: TRAIN_COMMIT: Set TRAIN_COMMIT to the reviewed source commit\n",
+  "local_launch_checks": {
+    "fresh_without_inherited_TRAIN_variables": "passed",
+    "resume_without_inherited_TRAIN_variables": "passed",
+    "real_git_source_guard": "passed",
+    "trainer_command_and_exported_identity": "passed",
+    "module_function_and_srun": "stubbed; no GPU execution",
+    "shell_syntax": "passed",
+    "slurm_test_only": "accepted; no job allocation"
+  },
+  "replacement_time_limit": "06:00:00",
+  "training_code_or_recipe_changed": false,
+  "third_party_modified": false
+}

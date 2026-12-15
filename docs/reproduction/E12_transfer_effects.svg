@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="670" viewBox="0 0 1160 670" role="img">
+<title>Index size, search time and MRR changes from masking 100 frequent features</title>
+<desc>Changes are relative to the unmasked model and budget. Negative values mean smaller indexes, shorter times or lower quality.</desc>
+<rect width="1160" height="670" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="24" y="36" text-anchor="start" font-size="24" fill="#182737" font-weight="700">Masking the 100 most frequent features</text>
+<text x="24" y="63" text-anchor="start" font-size="16" fill="#42596B" font-weight="400">MS MARCO 1M  ·  Change from the unmasked index at each budget</text>
+<rect x="733" y="29" width="10" height="10" fill="#BA501B"/>
+<text x="751" y="39" text-anchor="start" font-size="15" fill="#BA501B" font-weight="700">Drop after TopK</text>
+<circle cx="929" cy="34" r="5.6" fill="#007369"/>
+<text x="942" y="39" text-anchor="start" font-size="15" fill="#007369" font-weight="700">Replace before TopK</text>
+<rect x="14" y="146" width="1132" height="147" rx="3" fill="#F2F6F8"/>
+<rect x="14" y="440" width="1132" height="147" rx="3" fill="#F2F6F8"/>
+<text x="24" y="110" text-anchor="start" font-size="16" fill="#182737" font-weight="700">Model</text>
+<text x="198" y="110" text-anchor="end" font-size="16" fill="#182737" font-weight="700">k</text>
+<text x="198" y="176" text-anchor="end" font-size="15" fill="#42596B" font-weight="500">2</text>
+<text x="24" y="225" text-anchor="start" font-size="15" fill="#182737" font-weight="700">Released CSRv2</text>
+<text x="198" y="225" text-anchor="end" font-size="15" fill="#42596B" font-weight="500">16</text>
+<text x="198" y="274" text-anchor="end" font-size="15" fill="#42596B" font-weight="500">64</text>
+<text x="198" y="323" text-anchor="end" font-size="15" fill="#42596B" font-weight="500">2</text>
+<text x="24" y="372" text-anchor="start" font-size="15" fill="#182737" font-weight="700">CSRv2-linear</text>
+<text x="198" y="372" text-anchor="end" font-size="15" fill="#42596B" font-weight="500">16</text>
+<text x="198" y="421" text-anchor="end" font-size="15" fill="#42596B" font-weight="500">64</text>
+<text x="198" y="470" text-anchor="end" font-size="15" fill="#42596B" font-weight="500">2</text>
+<text x="24" y="519" text-anchor="start" font-size="15" fill="#182737" font-weight="700">Latent SPLADE</text>
+<text x="198" y="519" text-anchor="end" font-size="15" fill="#42596B" font-weight="500">16</text>
+<text x="198" y="568" text-anchor="end" font-size="15" fill="#42596B" font-weight="500">64</text>
+<text x="357.0" y="110" text-anchor="middle" font-size="16" fill="#182737" font-weight="700">Index size</text>
+<line x1="236.0" y1="146" x2="236.0" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="236.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">−20%</text>
+<line x1="296.5" y1="146" x2="296.5" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="296.5" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">−15%</text>
+<line x1="357.0" y1="146" x2="357.0" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="357.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">−10%</text>
+<line x1="417.5" y1="146" x2="417.5" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="417.5" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">−5%</text>
+<line x1="478.0" y1="146" x2="478.0" y2="587" stroke="#657B8B" stroke-width="1.6"/>
+<text x="478.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">0%</text>
+<line x1="478.0" y1="163" x2="242.0180953427972" y2="163" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="237.0180953427972" y="158" width="10" height="10" fill="#BA501B"/>
+<line x1="478.0" y1="179" x2="478.0" y2="179" stroke="#007369" stroke-width="2.2"/>
+<circle cx="478.0" cy="179" r="5.6" fill="#007369"/>
+<line x1="478.0" y1="212" x2="245.64510415552147" y2="212" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="240.64510415552147" y="207" width="10" height="10" fill="#BA501B"/>
+<line x1="478.0" y1="228" x2="478.0" y2="228" stroke="#007369" stroke-width="2.2"/>
+<circle cx="478.0" cy="228" r="5.6" fill="#007369"/>
+<line x1="478.0" y1="261" x2="312.183914258345" y2="261" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="307.183914258345" y="256" width="10" height="10" fill="#BA501B"/>
+<line x1="478.0" y1="277" x2="478.0" y2="277" stroke="#007369" stroke-width="2.2"/>
+<circle cx="478.0" cy="277" r="5.6" fill="#007369"/>
+<line x1="478.0" y1="310" x2="342.4878201170904" y2="310" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="337.4878201170904" y="305" width="10" height="10" fill="#BA501B"/>
+<line x1="478.0" y1="326" x2="478.0" y2="326" stroke="#007369" stroke-width="2.2"/>
+<circle cx="478.0" cy="326" r="5.6" fill="#007369"/>
+<line x1="478.0" y1="359" x2="398.7792955771247" y2="359" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="393.7792955771247" y="354" width="10" height="10" fill="#BA501B"/>
+<line x1="478.0" y1="375" x2="478.0" y2="375" stroke="#007369" stroke-width="2.2"/>
+<circle cx="478.0" cy="375" r="5.6" fill="#007369"/>
+<line x1="478.0" y1="408" x2="420.2486433069358" y2="408" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="415.2486433069358" y="403" width="10" height="10" fill="#BA501B"/>
+<line x1="478.0" y1="424" x2="478.0" y2="424" stroke="#007369" stroke-width="2.2"/>
+<circle cx="478.0" cy="424" r="5.6" fill="#007369"/>
+<line x1="478.0" y1="457" x2="268.11424500843435" y2="457" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="263.11424500843435" y="452" width="10" height="10" fill="#BA501B"/>
+<line x1="478.0" y1="473" x2="478.0" y2="473" stroke="#007369" stroke-width="2.2"/>
+<circle cx="478.0" cy="473" r="5.6" fill="#007369"/>
+<line x1="478.0" y1="506" x2="352.2527373572952" y2="506" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="347.2527373572952" y="501" width="10" height="10" fill="#BA501B"/>
+<line x1="478.0" y1="522" x2="478.0" y2="522" stroke="#007369" stroke-width="2.2"/>
+<circle cx="478.0" cy="522" r="5.6" fill="#007369"/>
+<line x1="478.0" y1="555" x2="394.37950402342653" y2="555" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="389.37950402342653" y="550" width="10" height="10" fill="#BA501B"/>
+<line x1="478.0" y1="571" x2="478.0" y2="571" stroke="#007369" stroke-width="2.2"/>
+<circle cx="478.0" cy="571" r="5.6" fill="#007369"/>
+<text x="681.0" y="110" text-anchor="middle" font-size="16" fill="#182737" font-weight="700">Median search time</text>
+<line x1="547.0" y1="146" x2="547.0" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="547.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">−80%</text>
+<line x1="614.0" y1="146" x2="614.0" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="614.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">−60%</text>
+<line x1="681.0" y1="146" x2="681.0" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="681.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">−40%</text>
+<line x1="748.0" y1="146" x2="748.0" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="748.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">−20%</text>
+<line x1="815.0" y1="146" x2="815.0" y2="587" stroke="#657B8B" stroke-width="1.6"/>
+<text x="815.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">0%</text>
+<line x1="815.0" y1="163" x2="710.4975376104702" y2="163" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="705.4975376104702" y="158" width="10" height="10" fill="#BA501B"/>
+<line x1="815.0" y1="179" x2="788.6257842541995" y2="179" stroke="#007369" stroke-width="2.2"/>
+<circle cx="788.6257842541995" cy="179" r="5.6" fill="#007369"/>
+<line x1="815.0" y1="212" x2="559.4773267867705" y2="212" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="554.4773267867705" y="207" width="10" height="10" fill="#BA501B"/>
+<line x1="815.0" y1="228" x2="607.7411753331444" y2="228" stroke="#007369" stroke-width="2.2"/>
+<circle cx="607.7411753331444" cy="228" r="5.6" fill="#007369"/>
+<line x1="815.0" y1="261" x2="636.7624135794509" y2="261" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="631.7624135794509" y="256" width="10" height="10" fill="#BA501B"/>
+<line x1="815.0" y1="277" x2="663.9415032757488" y2="277" stroke="#007369" stroke-width="2.2"/>
+<circle cx="663.9415032757488" cy="277" r="5.6" fill="#007369"/>
+<line x1="815.0" y1="310" x2="768.6683804627249" y2="310" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="763.6683804627249" y="305" width="10" height="10" fill="#BA501B"/>
+<line x1="815.0" y1="326" x2="808.8733015056922" y2="326" stroke="#007369" stroke-width="2.2"/>
+<circle cx="808.8733015056922" cy="326" r="5.6" fill="#007369"/>
+<line x1="815.0" y1="359" x2="744.9458088677973" y2="359" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="739.9458088677973" y="354" width="10" height="10" fill="#BA501B"/>
+<line x1="815.0" y1="375" x2="786.468646817038" y2="375" stroke="#007369" stroke-width="2.2"/>
+<circle cx="786.468646817038" cy="375" r="5.6" fill="#007369"/>
+<line x1="815.0" y1="408" x2="796.5570780780496" y2="408" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="791.5570780780496" y="403" width="10" height="10" fill="#BA501B"/>
+<line x1="815.0" y1="424" x2="809.753557453286" y2="424" stroke="#007369" stroke-width="2.2"/>
+<circle cx="809.753557453286" cy="424" r="5.6" fill="#007369"/>
+<line x1="815.0" y1="457" x2="711.8257631385712" y2="457" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="706.8257631385712" y="452" width="10" height="10" fill="#BA501B"/>
+<line x1="815.0" y1="473" x2="785.9558900660862" y2="473" stroke="#007369" stroke-width="2.2"/>
+<circle cx="785.9558900660862" cy="473" r="5.6" fill="#007369"/>
+<line x1="815.0" y1="506" x2="728.6122139457337" y2="506" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="723.6122139457337" y="501" width="10" height="10" fill="#BA501B"/>
+<line x1="815.0" y1="522" x2="782.9055099900503" y2="522" stroke="#007369" stroke-width="2.2"/>
+<circle cx="782.9055099900503" cy="522" r="5.6" fill="#007369"/>
+<line x1="815.0" y1="555" x2="792.5278657601307" y2="555" stroke="#BA501B" stroke-width="2.2"/>
+<rect x="787.5278657601307" y="550" width="10" height="10" fill="#BA501B"/>
+<line x1="815.0" y1="571" x2="808.657211936632" y2="571" stroke="#007369" stroke-width="2.2"/>
+<circle cx="808.657211936632" cy="571" r="5.6" fill="#007369"/>
+<text x="1005.0" y="110" text-anchor="middle" font-size="16" fill="#182737" font-weight="700">MRR@10 points</text>
+<line x1="885.0" y1="146" x2="885.0" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="885.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">−6</text>
+<line x1="945.0" y1="146" x2="945.0" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="945.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">−4</text>
+<line x1="1005.0" y1="146" x2="1005.0" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="1005.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">−2</text>
+<line x1="1065.0" y1="146" x2="1065.0" y2="587" stroke="#657B8B" stroke-width="1.6"/>
+<text x="1065.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">0</text>
+<line x1="1125.0" y1="146" x2="1125.0" y2="587" stroke="#BCCAD3" stroke-width="0.9"/>
+<text x="1125.0" y="135" text-anchor="middle" font-size="13" fill="#42596B" font-weight="400">2</text>
+<line x1="978.9966784349843" y1="163" x2="997.4775463910493" y2="163" stroke="#BA501B" stroke-width="1.7"/>
+<line x1="978.9966784349843" y1="160" x2="978.9966784349843" y2="166" stroke="#BA501B" stroke-width="1.5"/>
+<line x1="997.4775463910493" y1="160" x2="997.4775463910493" y2="166" stroke="#BA501B" stroke-width="1.5"/>
+<rect x="983.7046322827125" y="158" width="10" height="10" fill="#BA501B"/>
+<line x1="1066.736329990449" y1="179" x2="1096.0943426797653" y2="179" stroke="#007369" stroke-width="1.7"/>
+<line x1="1066.736329990449" y1="176" x2="1066.736329990449" y2="182" stroke="#007369" stroke-width="1.5"/>
+<line x1="1096.0943426797653" y1="176" x2="1096.0943426797653" y2="182" stroke="#007369" stroke-width="1.5"/>
+<circle cx="1081.5058329922226" cy="179" r="5.6" fill="#007369"/>
+<line x1="905.3103808500477" y1="212" x2="936.8997774252967" y2="212" stroke="#BA501B" stroke-width="1.7"/>
+<line x1="905.3103808500477" y1="209" x2="905.3103808500477" y2="215" stroke="#BA501B" stroke-width="1.5"/>
+<line x1="936.8997774252967" y1="209" x2="936.8997774252967" y2="215" stroke="#BA501B" stroke-width="1.5"/>
+<rect x="916.5848001091556" y="207" width="10" height="10" fill="#BA501B"/>
+<line x1="1034.509380543048" y1="228" x2="1070.882807170146" y2="228" stroke="#007369" stroke-width="1.7"/>
+<line x1="1034.509380543048" y1="225" x2="1034.509380543048" y2="231" stroke="#007369" stroke-width="1.5"/>
+<line x1="1070.882807170146" y1="225" x2="1070.882807170146" y2="231" stroke="#007369" stroke-width="1.5"/>
+<circle cx="1051.9985673352435" cy="228" r="5.6" fill="#007369"/>
+<line x1="1005.2105803997817" y1="261" x2="1026.9536217423934" y2="261" stroke="#BA501B" stroke-width="1.7"/>
+<line x1="1005.2105803997817" y1="258" x2="1005.2105803997817" y2="264" stroke="#BA501B" stroke-width="1.5"/>
+<line x1="1026.9536217423934" y1="258" x2="1026.9536217423934" y2="264" stroke="#BA501B" stroke-width="1.5"/>
+<rect x="1011.0359530631737" y="256" width="10" height="10" fill="#BA501B"/>
+<line x1="1036.8816388661483" y1="277" x2="1059.7681385591486" y2="277" stroke="#007369" stroke-width="1.7"/>
+<line x1="1036.8816388661483" y1="274" x2="1036.8816388661483" y2="280" stroke="#007369" stroke-width="1.5"/>
+<line x1="1059.7681385591486" y1="274" x2="1059.7681385591486" y2="280" stroke="#007369" stroke-width="1.5"/>
+<circle cx="1048.478134806931" cy="277" r="5.6" fill="#007369"/>
+<line x1="1022.8827730590804" y1="310" x2="1035.9044549051712" y2="310" stroke="#BA501B" stroke-width="1.7"/>
+<line x1="1022.8827730590804" y1="307" x2="1022.8827730590804" y2="313" stroke="#BA501B" stroke-width="1.5"/>
+<line x1="1035.9044549051712" y1="307" x2="1035.9044549051712" y2="313" stroke="#BA501B" stroke-width="1.5"/>
+<rect x="1024.3599058534587" y="305" width="10" height="10" fill="#BA501B"/>
+<line x1="1061.560385113931" y1="326" x2="1078.6970724177922" y2="326" stroke="#007369" stroke-width="1.7"/>
+<line x1="1061.560385113931" y1="323" x2="1061.560385113931" y2="329" stroke="#007369" stroke-width="1.5"/>
+<line x1="1078.6970724177922" y1="323" x2="1078.6970724177922" y2="329" stroke="#007369" stroke-width="1.5"/>
+<circle cx="1070.2483285577841" cy="326" r="5.6" fill="#007369"/>
+<line x1="1026.5724817505798" y1="359" x2="1045.8768718447263" y2="359" stroke="#BA501B" stroke-width="1.7"/>
+<line x1="1026.5724817505798" y1="356" x2="1026.5724817505798" y2="362" stroke="#BA501B" stroke-width="1.5"/>
+<line x1="1045.8768718447263" y1="356" x2="1045.8768718447263" y2="362" stroke="#BA501B" stroke-width="1.5"/>
+<rect x="1031.0344180652205" y="354" width="10" height="10" fill="#BA501B"/>
+<line x1="1062.4065442079411" y1="375" x2="1086.7027988129348" y2="375" stroke="#007369" stroke-width="1.7"/>
+<line x1="1062.4065442079411" y1="372" x2="1062.4065442079411" y2="378" stroke="#007369" stroke-width="1.5"/>
+<line x1="1086.7027988129348" y1="372" x2="1086.7027988129348" y2="378" stroke="#007369" stroke-width="1.5"/>
+<circle cx="1074.870207395279" cy="375" r="5.6" fill="#007369"/>
+<line x1="1049.2821326238231" y1="408" x2="1061.99912164006" y2="408" stroke="#BA501B" stroke-width="1.7"/>
+<line x1="1049.2821326238231" y1="405" x2="1049.2821326238231" y2="411" stroke="#BA501B" stroke-width="1.5"/>
+<line x1="1061.99912164006" y1="405" x2="1061.99912164006" y2="411" stroke="#BA501B" stroke-width="1.5"/>
+<rect x="1050.4441260744986" y="403" width="10" height="10" fill="#BA501B"/>
+<line x1="1062.2428324123346" y1="424" x2="1080.4141978782918" y2="424" stroke="#007369" stroke-width="1.7"/>
+<line x1="1062.2428324123346" y1="421" x2="1062.2428324123346" y2="427" stroke="#007369" stroke-width="1.5"/>
+<line x1="1080.4141978782918" y1="421" x2="1080.4141978782918" y2="427" stroke="#007369" stroke-width="1.5"/>
+<circle cx="1071.2082139446036" cy="424" r="5.6" fill="#007369"/>
+<line x1="1047.3671373993723" y1="457" x2="1055.7197818597353" y2="457" stroke="#BA501B" stroke-width="1.7"/>
+<line x1="1047.3671373993723" y1="454" x2="1047.3671373993723" y2="460" stroke="#BA501B" stroke-width="1.5"/>
+<line x1="1055.7197818597353" y1="454" x2="1055.7197818597353" y2="460" stroke="#BA501B" stroke-width="1.5"/>
+<rect x="1046.83585755219" y="452" width="10" height="10" fill="#BA501B"/>
+<line x1="1060.5990798540047" y1="473" x2="1073.7203532200847" y2="473" stroke="#007369" stroke-width="1.7"/>
+<line x1="1060.5990798540047" y1="470" x2="1060.5990798540047" y2="476" stroke="#007369" stroke-width="1.5"/>
+<line x1="1073.7203532200847" y1="470" x2="1073.7203532200847" y2="476" stroke="#007369" stroke-width="1.5"/>
+<circle cx="1067.3696957292946" cy="473" r="5.6" fill="#007369"/>
+<line x1="990.6756421408105" y1="506" x2="1012.914850252422" y2="506" stroke="#BA501B" stroke-width="1.7"/>
+<line x1="990.6756421408105" y1="503" x2="990.6756421408105" y2="509" stroke="#BA501B" stroke-width="1.5"/>
+<line x1="1012.914850252422" y1="503" x2="1012.914850252422" y2="509" stroke="#BA501B" stroke-width="1.5"/>
+<rect x="996.9057852367308" y="501" width="10" height="10" fill="#BA501B"/>
+<line x1="1053.4169310274253" y1="522" x2="1080.2715240824123" y2="522" stroke="#007369" stroke-width="1.7"/>
+<line x1="1053.4169310274253" y1="519" x2="1053.4169310274253" y2="525" stroke="#007369" stroke-width="1.5"/>
+<line x1="1080.2715240824123" y1="519" x2="1080.2715240824123" y2="525" stroke="#007369" stroke-width="1.5"/>
+<circle cx="1067.2982330468003" cy="522" r="5.6" fill="#007369"/>
+<line x1="1039.9632666462" y1="555" x2="1056.9855752831218" y2="555" stroke="#BA501B" stroke-width="1.7"/>
+<line x1="1039.9632666462" y1="552" x2="1039.9632666462" y2="558" stroke="#BA501B" stroke-width="1.5"/>
+<line x1="1056.9855752831218" y1="552" x2="1056.9855752831218" y2="558" stroke="#BA501B" stroke-width="1.5"/>
+<rect x="1043.6981511802426" y="550" width="10" height="10" fill="#BA501B"/>
+<line x1="1063.2568819074909" y1="571" x2="1083.5555754536772" y2="571" stroke="#007369" stroke-width="1.7"/>
+<line x1="1063.2568819074909" y1="568" x2="1063.2568819074909" y2="574" stroke="#007369" stroke-width="1.5"/>
+<line x1="1083.5555754536772" y1="568" x2="1083.5555754536772" y2="574" stroke="#007369" stroke-width="1.5"/>
+<circle cx="1072.9695388183927" cy="571" r="5.6" fill="#007369"/>
+<text x="24" y="618" text-anchor="start" font-size="14" fill="#42596B" font-weight="400">Left of zero means a smaller index, faster search or lower retrieval quality. Whiskers show paired 95% query bootstrap intervals.</text>
+<text x="24" y="644" text-anchor="start" font-size="14" fill="#42596B" font-weight="400">Exact CPU search  ·  512 timed queries, three passes  ·  Quality on all 6,980 queries  ·  No encoder time</text>
+</g></svg>
