@@ -1,0 +1,27 @@
+#!/bin/bash
+#SBATCH --partition=gpu_h100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --output=outputs/slurm/%x-%j.out
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export E13="$SCRATCH_ROOT/E13" HF_HOME="$SCRATCH_ROOT/E13/hf"
+export TRAIN_COMMIT="$1" UPSTREAM_COMMIT="$(git rev-parse "$1:third_party/CSRv2")"
+export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONHASHSEED=0
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
+export SLURM_EXPORT_ENV=ALL
+test "$(git -C third_party/CSRv2 rev-parse HEAD)" = "$UPSTREAM_COMMIT"
+git diff --quiet "$TRAIN_COMMIT" -- third_party/CSRv2 pyproject.toml uv.lock jobs/snellius/env.sh
+# Jobs may start after other branches are checked out. Use the submitted tree.
+run="$TMPDIR/e13-$SLURM_JOB_ID"
+mkdir -p "$run/third_party"
+git archive "$TRAIN_COMMIT" src configs/E13_nonretrieval.toml results/E10/targeted/recovery_inputs.json | tar -xf - -C "$run"
+ln -s "$PWD/third_party/CSRv2" "$run/third_party/CSRv2"
+export PYTHONPATH="$run/src" PYTHONDONTWRITEBYTECODE=1
+cd "$run"
+case "$2" in
+  encode|train|evaluate) module="csrv2_repro.e13_$2";;
+  *) exit 2;;
+esac
+srun --export=ALL uv run --project "$SLURM_SUBMIT_DIR" --frozen --no-sync python -u -m "$module" "$3" "$4" "$5"

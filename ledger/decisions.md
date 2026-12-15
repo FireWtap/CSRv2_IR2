@@ -557,3 +557,37 @@ partition (two CPU cores, shared Rome nodes), bounded-memory projection from the
 D-035 portable weights and D-036 released weights, and single-thread timing on one pinned
 CPU. Randomize timing order, report dispersion and avoid comparisons to dedicated nodes.
 Supersedes D-037's Genoa choice only. No GPU or new dependency. Status active.
+
+## D-039 (2026-12-15, Samu / codex) E13 non-retrieval Table 1 extension
+User requests the five non-retrieval families in Overleaf 73d8897. Extend D-001 for these
+15 new family-level adapters. Preserve retrieval and native E9 MRL. Use the E9 English
+task list, MTEB 1.38.39 transformations and pinned datasets, Qwen3-Embedding-4B 5cf2132
+fp32, length 512, left padding, batch 16 and task prompts except on reranking candidates.
+Rebuild expired caches with checked input hashes. Use official train only in families
+where available (classification, STS, reranking). Other tasks in those families contribute
+test scores only. Never pool validation with training. Keep every official test row there.
+Clustering and pair classification have no native training split. Adapt D-007 by reserving
+20% of unique groups (ceil, sorted, RandomState 42) in the transformed test data. Group
+clustering by normalized titles with aligned Bio/Med title and abstract IDs, Twitter pairs
+by connected component and Sprint by first sentence (one giant candidate component).
+Keep entire held-out pairs. Remove boundary rows from training, including reversed pairs
+and any overlap with normalized held-out text across tasks of a family. Exclude validation
+example identities and remove test queries and candidates even inside reranking lists.
+Freeze IDs, prompts, checksums and counts before fitting. No full-test accuracy claims on
+fallback families. Their held-out means cannot directly fill the existing E9 comparison.
+Same splits for all three heads. Report the E9 metrics at 2/4/16/64/2560, unweighted by task.
+Status active.
+
+## D-040 (2026-12-15, codex) Fixed-budget family training for E13
+Fresh 128 epochs, seed 1227, no tuning, final epoch for all three methods. Reuse D-030
+CSRv2-linear author objective, shuffled rows, 256 batch, 64 to 2, Adam 2e-5, wd0, gamma1.
+Use task-specific class labels and full hierarchical label paths, STS raw score >=3 as
+upstream, pair label 1 and reranking positive lists. Unpaired items retain self views.
+Transfer E10 and E11 selected learning rate 5e-4, temperature .2 for linear MRL, FLOPS
+.01 for latent linear SPLADE with quadratic one-third warmup, task-local 128-anchor
+batches with one sampled positive and all known batch positives. No retrieval weights
+or checkpoint search. Use in-batch negatives. Distinguish E13 fixed-final selection
+from E10's original epoch-40 winner. Use E9 metric definitions including cosine for
+pair AP, STS Spearman and reranking MAP for every model. E13 extends the retrieval
+study and does not create published paper targets. Keep all raw data on private scratch.
+Status active.
