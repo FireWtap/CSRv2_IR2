@@ -1,0 +1,21 @@
+#!/bin/bash
+# Small real-data pilot: CPU head projection, then single-threaded indexed search.
+#SBATCH --job-name=E10_scifact_pilot
+#SBATCH --partition=rome
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=00:20:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export E10_ROOT="${E10_ROOT:-/scratch-shared/scur0933/csrv2/predictions/E10/artifacts}"
+config="${1:-configs/performance/extensions/scifact_seismic.toml}"
+# Use the CPU allocation for the SAE projection. The search wrapper resets
+# thread counts to the config, which specifies one thread for this pilot.
+export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK"
+export OPENBLAS_NUM_THREADS="$SLURM_CPUS_PER_TASK"
+export MKL_NUM_THREADS="$SLURM_CPUS_PER_TASK"
+uv run --frozen python -m csrv2_repro.e10_seismic export --config "$config" --device cpu
+bash jobs/snellius/E10_seismic.job "$config"

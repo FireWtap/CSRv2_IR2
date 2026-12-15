@@ -1,0 +1,10 @@
+{
+  "source": "Original CSRv2 corpus-preparation script supplied by Lixuan Guo in email correspondence; user-provided attachment",
+  "file": "build_corpus_1m.py",
+  "sha256": "bab6aa7bc0f07c9a36e2b027e394c3442c10123d3d1d2f200d09e0d39b5aec2c",
+  "modified": false,
+  "defaults": {
+    "size": 1000000,
+    "seed": 42
+  }
+}

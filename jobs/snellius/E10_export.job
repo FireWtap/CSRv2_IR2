@@ -1,0 +1,15 @@
+#!/bin/bash
+# Prepare sparse vectors from existing caches; no backbone encoding or training.
+#SBATCH --job-name=E10_export
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=18
+#SBATCH --time=00:15:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+export E10_ROOT="${E10_ROOT:-/scratch-shared/scur0933/csrv2/predictions/E10/artifacts}"
+uv run --frozen python -m csrv2_repro.e10_seismic export \
+    --config "${1:-configs/performance/extensions/scifact_seismic.toml}" --device cuda

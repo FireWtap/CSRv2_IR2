@@ -1,0 +1,25 @@
+{
+  "repository": "https://github.com/seanmacavaney/flash-retr",
+  "revision": "09c57dbaf3277adbf543a9d6883993f1b75d551e",
+  "files": {
+    "__init__.py": "6365124d03f32ec50935bbd0c507bbb9644e60376f89d292445bde3cf78a4fba",
+    "_backend.py": "97d6c79d5b8202105933f8650b0eb9ecf1807b6dc63767f13aee680d6458efd4",
+    "bp.py": "5d087872d719ce70a4e3c33edd5e70528e927e2d27b71e121eb97a6893da6dfc",
+    "consts.py": "97840923af597744bc5d4eaf0c440dceb1c98d7b4476a4000a9b16266d42c3d1",
+    "cuda/__init__.py": "72f2400bacb7404725d1e3c790d3e349b15d51c5b03c27699145401527e28fce",
+    "cuda/hip_compat.h": "9e9b520c29f320dfa21850492f873755da1109dbe5e96d567b2405a794f2f430",
+    "cuda/kernels.cu": "c00a12bbe14e99b0f2de5f7e77b518153d79665a2aeb6c13fa2f6df7068e1342",
+    "forward.py": "602da44faf72659bb8901f097878a21208ee8460d30157135d919d849da269fa",
+    "gpu.py": "db1febe38b6575ca4576ff83f018a5ea662ab2cffe8e45ee3035367971f93599",
+    "index.py": "ff20c0ab6a9f7a6eec73ed61489482e030d269852ccc61d7d30213df52bcdfe3",
+    "metal/__init__.py": "9f49d23549d4973e250028f080fce778b93ccc4644473770b664831eb3e880d3",
+    "metal/kernels.metal": "1397b2c86df8f38a95aa5b7868ed3f48eb3d6a09ae241e8bc24e34b31aa96888",
+    "migrate.py": "74bc8d907156e51662f2aeb7d5ce6a285f2bd923709e4023fd989394018c93e7",
+    "multidevice.py": "ee8d6507a17761013113e136ad4d59b5f2c1306ad483d141cd1e34b45a5b90fb",
+    "opencl/__init__.py": "420022df701ed9c98f220faba482a1ea033ae261e1f9de09dfc89be6b35cb21e",
+    "opencl/kernels.cl": "b2565c61fefc6553600d39d45989c1d2626348b637f6d305345743bb9b4e0150",
+    "skip.py": "0b2270f78c2f04ee4b1b7eed14bbc9becfc6188bf140a8df3d70e6accbbef7b8",
+    "tiled.py": "16eec89fc62e645dc2384888d96c7cb3c290297677fbe7fac2825dc14a786412",
+    "vocab.py": "4d0cdd595f46cefd8f09eff19b4df6137035e9333d82d60add9273c9ec0e9c72"
+  }
+}

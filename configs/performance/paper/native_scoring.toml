@@ -1,0 +1,50 @@
+# D-061: original mixed corpus, unchanged builder size1M/seed42.
+# Encoding prompts/FP32/batch8/512tokens are documented assumptions.
+run_name = "paper_1m_native_scoring"
+manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/paper_1m/inputs/manifest.jsonl"
+manifest_sha256 = "b1fe4031bb2795843ef8a20ef3310d7e5c593809aae89252e63c1de4aedf24b7"
+expected_documents = 1000000
+expected_queries = 47235
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/paper_1m/embeddings_fp32_merged"
+embedding_source = "encoded"
+embedding_dim = 2560
+dtype = "float32"
+device = "cuda"
+padding_side = "left"
+max_seq_length = 512
+prompt_mode = "query"
+document_prompt = ""
+merge_lora = true
+encoding_order = "manifest"
+ks = [2, 4, 8, 16, 64]
+corpus_block_sizes = [1000000]
+scope = "scoring"
+query_batch_size = 512
+search_warmup = 100
+search_rounds = 2000
+prepare_batch_size = 16384
+top_n = 10
+preflight_batches = 3
+marker_pairs = 10
+marker_overhead_limit = 0.02
+profile_rounds = 20
+always_mark = true
+max_seconds = 14100
+require_a100_40gb = true
+selection_methods = ["dense_topk"]
+methods = ["native_spmm", "native_spgemm"]
+allow_case_failures = true
+
+[dense]
+model = "Qwen/Qwen3-Embedding-4B"
+revision = "5cf2132abc99cad020ac570b19d031efec650f2b"
+cache_run = "qwen3_4b_dense_prompt_both_fp32"
+
+[csrv2]
+model = "Y-Research-Group/CSRv2-retrieval"
+revision = "af16198ddd83dec2d747756a1fb592378c15c4ac"
+cache_run = "released_ckpt_fp32"
+
+[prompt_tasks]
+CQADupstackGaming = "CQADupstackGamingRetrieval"
+CQADupstackUnix = "CQADupstackUnixRetrieval"

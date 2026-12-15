@@ -1,0 +1,39 @@
+# D-060: official GPUSparse, unchanged kernel; existing cached embeddings only.
+# Use --preflight-only: endpoint correctness/memory checks, no timing sweep.
+run_name = "msmarco_1m_spladev3_gpusparse_check"
+representation = "spladev3"
+include_unpruned = false
+manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E10/artifacts/msmarco_1m_spladev3_fp32"
+embedding_source = "encoded"
+methods = ["gpusparse"]
+ks = [2, 64]
+corpus_block_sizes = [1000000]
+scope = "search"
+query_batch_size = 512
+search_warmup = 100
+search_rounds = 2000
+prepare_batch_size = 16384
+top_n = 10
+preflight_batches = 3
+marker_pairs = 10
+marker_overhead_limit = 0.02
+profile_rounds = 20
+always_mark = false
+allow_case_failures = false
+max_seconds = 1140
+require_a100_40gb = true
+selection_methods = ["dense_topk"]
+embedding_dim = 30522
+dtype = "float32"
+device = "cuda"
+padding_side = "right"
+max_seq_length = 512
+prompt_mode = "none"
+query_prompt = ""
+document_prompt = ""
+
+[splade]
+model = "naver/splade-v3"
+revision = "fdfeceb91d7b9de7985b38addd3ba9f53a59a355"

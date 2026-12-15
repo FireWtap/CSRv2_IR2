@@ -1,0 +1,53 @@
+{
+  "models": {
+    "Qwen": "#30343B",
+    "MRL": "#2366A2",
+    "CSRv2": "#B63D45",
+    "SPLADEv3": "#B89A16",
+    "CSRv2-linear": "#933B70",
+    "SPLADE-linear": "#C65D16"
+  },
+  "model_markers": {
+    "Qwen": "*",
+    "MRL": "o",
+    "CSRv2": "^",
+    "SPLADEv3": "v",
+    "CSRv2-linear": "s",
+    "SPLADE-linear": "D"
+  },
+  "method_models": {
+    "qwen_dense": "Qwen",
+    "mrl": "MRL",
+    "native_spmm": "CSRv2",
+    "native_spgemm": "CSRv2",
+    "csrv2_kernel": "CSRv2",
+    "gpu_gather": "CSRv2",
+    "gpu_blocked": "CSRv2",
+    "gpusparse": "CSRv2",
+    "flashretrieve": "CSRv2",
+    "splade": "SPLADEv3",
+    "spladev3": "SPLADEv3",
+    "splade_spgemm": "SPLADEv3",
+    "csrv2_linear": "CSRv2-linear",
+    "csrv2_linear_spgemm": "CSRv2-linear",
+    "linear_splade": "SPLADE-linear",
+    "linear_splade_spgemm": "SPLADE-linear",
+    "flash_csrv2_linear": "CSRv2-linear",
+    "flash_splade_linear": "SPLADE-linear",
+    "flash_spladev3": "SPLADEv3"
+  },
+  "phases": {
+    "scoring": "#6D8798",
+    "preparation": "#9EABB7",
+    "selection": "#D9A55B",
+    "collection": "#D8E0E7",
+    "other": "#C7CCD1"
+  },
+  "implementations": {
+    "native_spmm": "#C64B4B",
+    "native_spgemm": "#7E1F35",
+    "csrv2_kernel": "#A83246",
+    "csrv2_kernel_with_preparation": "#E2948A",
+    "gpu_gather": "#BC7180"
+  }
+}

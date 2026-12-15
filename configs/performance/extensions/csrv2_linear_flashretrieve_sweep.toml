@@ -1,0 +1,50 @@
+# D-072: full frozen linear-head FlashRetrieve sweep: one GPU-resident 1M-document index per k.
+representation = "csrv2_linear"
+run_name = "msmarco_1m_csrv2_linear_flashretrieve_sweep"
+manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
+artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+embedding_source = "encoded"
+ks = [2, 4, 8, 16, 32, 64]
+scope = "search"
+query_batch_size = 512
+search_warmup = 100
+search_rounds = 2000
+prepare_batch_size = 16384
+top_n = 10
+marker_pairs = 10
+marker_overhead_limit = 0.02
+profile_rounds = 20
+embedding_dim = 2560
+dtype = "float32"
+device = "cuda"
+padding_side = "left"
+max_seq_length = 512
+prompt_mode = "query"
+query_prompt = "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: "
+document_prompt = ""
+
+documents = 1000000
+algorithm = "bm"
+index_root = "/scratch-shared/scur0933/csrv2/predictions/E10/flashretrieve_indexes/msmarco_1m_csrv2_linear"
+
+qrels = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/qrels.json"
+qrels_sha256 = "8f0be4860f8353f687b44105d025ba9c602f28ff769a824772d8904d114e4958"
+
+[dense]
+model = "Qwen/Qwen3-Embedding-4B"
+revision = "5cf2132abc99cad020ac570b19d031efec650f2b"
+cache_run = "qwen3_4b_dense_prompt_both_fp32"
+
+[csrv2]
+model = "Y-Research-Group/CSRv2-retrieval"
+revision = "af16198ddd83dec2d747756a1fb592378c15c4ac"
+cache_run = "released_ckpt_fp32"
+
+[linear]
+head_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/csrv2_linear_selected"
+hidden_dim = 10240
+sha256 = "7839a724036edbc69060d2e669304d1ac811419d1afadd77319739049d155d21"
+metadata_sha256 = "6d3f9a4d806e5201c555ef4904e7c058e939faa867a33dfa31b582fd426eb307"
+canaries_sha256 = "92bec72e0ede47a35bb82f4390ab451e1b30c7799e131779923e2702926b5f3d"
+original_checkpoint_sha256 = "bfbca36f8c4ae6a2d1685e531fcb9923731a1ca4908f16fae5e17c346c27d8e4"

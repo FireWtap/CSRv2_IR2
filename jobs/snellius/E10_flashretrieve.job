@@ -1,0 +1,49 @@
+#!/bin/bash
+# One complete corpus index; optional immutable runtime snapshot for pending jobs.
+#SBATCH --job-name=E10_flashretrieve_check
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=18
+#SBATCH --time=01:00:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+export SCRATCH_ROOT=/scratch-shared/scur0911/csrv2
+runtime="${FLASH_RETR_RUNTIME:-$PWD}"
+source "$runtime/jobs/snellius/env.sh"
+module load CUDA/12.6.0
+config="${1:-configs/performance/extensions/flashretrieve_check.toml}"
+export UV_PROJECT_ENVIRONMENT="$PWD/outputs/experiments/flashretrieve/.venv"
+export PYTHONPATH="$runtime/src"
+export FLASH_RETR_BACKEND=cuda
+export FLASH_RETR_CUDA_CACHE="$SCRATCH_ROOT/flashretrieve/cuda-cache"
+export NUMBA_CACHE_DIR="$SCRATCH_ROOT/flashretrieve/numba-cache"
+export NUMBA_NUM_THREADS="${SLURM_CPUS_PER_TASK:-18}"
+export OMP_NUM_THREADS="$NUMBA_NUM_THREADS"
+mkdir -p "$FLASH_RETR_CUDA_CACHE" "$NUMBA_CACHE_DIR"
+if [[ -f "$runtime/SHA256SUMS" ]]; then
+    (cd "$runtime" && sha256sum --quiet -c SHA256SUMS)
+fi
+run_name=$(uv run --project "$runtime" --frozen --no-sync python -c \
+    'import sys,tomllib; print(tomllib.load(open(sys.argv[1],"rb"))["run_name"])' "$runtime/$config")
+share_results() {
+    local source="$PWD/results/E10/$run_name"
+    local target="/scratch-shared/scur0933/csrv2/predictions/E10/$run_name"
+    if [[ -d "$source" ]]; then
+        mkdir -p "$target"
+        cp -r "$source/." "$target/"
+    fi
+}
+trap share_results EXIT
+if [[ -n "${SLURM_JOB_END_TIME:-}" ]]; then
+    export PERFORMANCE_DEADLINE=$(( SLURM_JOB_END_TIME - 60 ))
+fi
+uv run --project "$runtime" --frozen --no-sync python -m \
+    csrv2_repro.performance.flash_retrieve --config "$runtime/$config"
+# Relevance is CPU-only and uses rankings already collected by the timed sweep.
+if uv run --project "$runtime" --frozen --no-sync python -c \
+    'import sys,tomllib; sys.exit(0 if "qrels" in tomllib.load(open(sys.argv[1],"rb")) else 1)' "$runtime/$config"; then
+    uv run --project "$runtime" --frozen --no-sync python -m \
+        csrv2_repro.performance.flash_retrieve.quality --config "$runtime/$config"
+fi

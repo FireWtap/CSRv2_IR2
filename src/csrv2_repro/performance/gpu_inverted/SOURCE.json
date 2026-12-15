@@ -1,0 +1,11 @@
+{
+  "implementation": "Document-only blocked posting accumulator with shared query-packing utilities; no global operator overrides",
+  "algorithm_reference": "GPUSparse, exact posting-list accumulation",
+  "paper": "https://arxiv.org/abs/2606.26441v2",
+  "reference_code": "https://github.com/ashutoshuiuc/gpu-sparse/blob/main/src/triton_kernel.py",
+  "differences": [
+    "Fixed document tiles with exact shared-memory accumulation",
+    "No query-dependent document preparation or pruning",
+    "Output allocation and accumulation included in scoring"
+  ]
+}
