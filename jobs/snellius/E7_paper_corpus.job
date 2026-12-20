@@ -11,10 +11,10 @@ set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 source jobs/snellius/env.sh
 export UV_PROJECT_ENVIRONMENT="${UV_PROJECT_ENVIRONMENT:-$PWD/.venv}"
-export PAPER_ROOT=/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/paper_1m
+export PAPER_ROOT=${SCRATCH_ROOT}/predictions/E7/artifacts/paper_1m
 mkdir -p "$PAPER_ROOT"
 test -w "$PAPER_ROOT"
 uv run --frozen --no-sync python scripts/prepare_paper_corpus.py --output "$PAPER_ROOT"
-mkdir -p results/E7/paper_1m_corpus /scratch-shared/scur0933/csrv2/predictions/E7/paper_1m_corpus
+mkdir -p results/E7/paper_1m_corpus ${SCRATCH_ROOT}/predictions/E7/paper_1m_corpus
 cp "$PAPER_ROOT/inputs/verification.json" results/E7/paper_1m_corpus/verification.json
-cp results/E7/paper_1m_corpus/verification.json /scratch-shared/scur0933/csrv2/predictions/E7/paper_1m_corpus/
+cp results/E7/paper_1m_corpus/verification.json ${SCRATCH_ROOT}/predictions/E7/paper_1m_corpus/

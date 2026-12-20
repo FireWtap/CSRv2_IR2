@@ -13,5 +13,5 @@ export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 uv run --frozen --no-sync python scripts/combine_paper_encoding.py \
   --config configs/performance/paper/encoding.toml \
   --parts configs/performance/paper/encoding_dense.toml configs/performance/paper/encoding_csrv2.toml
-mkdir -p /scratch-shared/scur0933/csrv2/predictions/E7/paper_1m_encoding
-cp results/E7/paper_1m_encoding/encoding.json /scratch-shared/scur0933/csrv2/predictions/E7/paper_1m_encoding/
+mkdir -p ${SCRATCH_ROOT}/predictions/E7/paper_1m_encoding
+cp results/E7/paper_1m_encoding/encoding.json ${SCRATCH_ROOT}/predictions/E7/paper_1m_encoding/

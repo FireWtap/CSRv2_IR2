@@ -1,4 +1,4 @@
-"""Query-disjoint retrieval splits shared by training and evaluation (D-007).
+"""Query-disjoint retrieval splits shared by training and evaluation.
 
 Only qrels are needed to build the manifest; corpora remain intact. Never split qrel rows.
 """
@@ -140,7 +140,7 @@ def seal_manifest(tasks: dict, seed=42, test_fraction=0.2, validation_fraction=0
     manifest = {
         "schema_version": 1,
         "protocol": PROTOCOL,
-        "decision": "D-007",
+        "decision": "D-007",  # Preserve the version 1 manifest checksum.
         "seed": seed,
         "test_fraction": test_fraction,
         "validation_fraction": validation_fraction,

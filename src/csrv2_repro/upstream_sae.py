@@ -1,4 +1,4 @@
-"""Verified upstream SAE components with local repairs (see sae_audit.md).
+"""Verified upstream SAE components with local repairs.
 
 This is the single-device CSRv2-linear training core, not a full-run recipe.
 Only cached frozen backbone vectors enter it. No backbone or adapter is loaded.
@@ -120,7 +120,7 @@ def supervised_contrastive(
     Eligible nonpositive off-diagonal items are in-batch negatives, not asserted
     ground-truth negatives. Ineligible items participate in neither numerator nor
     denominator and receive no gradient. Eligible anchors lacking in-batch positives
-    contribute zero; divide by the whole batch under D-011/D-012. A wholly
+    contribute zero; divide by the whole batch. A wholly
     unsupervised batch is rejected so supervision cannot silently disappear.
     """
     size = len(z)

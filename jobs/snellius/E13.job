@@ -16,7 +16,7 @@ git diff --quiet "$TRAIN_COMMIT" -- third_party/CSRv2 pyproject.toml uv.lock job
 # Jobs may start after other branches are checked out. Use the submitted tree.
 run="$TMPDIR/e13-$SLURM_JOB_ID"
 mkdir -p "$run/third_party"
-git archive "$TRAIN_COMMIT" src configs/E13_nonretrieval.toml results/E10/targeted/recovery_inputs.json | tar -xf - -C "$run"
+git archive "$TRAIN_COMMIT" src configs/E13_nonretrieval.toml configs/qwen3_4b_checksums.json | tar -xf - -C "$run"
 ln -s "$PWD/third_party/CSRv2" "$run/third_party/CSRv2"
 export PYTHONPATH="$run/src" PYTHONDONTWRITEBYTECODE=1
 cd "$run"

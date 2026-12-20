@@ -1,0 +1,45 @@
+run_name = "rq2_id18_csrv2_linear_quality"
+representation = "csrv2_linear"
+manifest = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
+embedding_source = "encoded"
+ks = [2, 4, 8, 16, 32, 64]
+corpus_block_sizes = [1000000]
+scope = "quality"
+query_batch_size = 512
+prepare_batch_size = 16384
+top_n = 10
+allow_case_failures = false
+max_seconds = 5340
+require_a100_40gb = true
+embedding_dim = 2560
+dtype = "float32"
+device = "cuda"
+padding_side = "left"
+max_seq_length = 512
+prompt_mode = "query"
+query_prompt = "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: "
+document_prompt = ""
+rq2_in_domain = true
+reference_protocol = "${SCRATCH_ROOT}/predictions/E7/msmarco_1m_mrl_linear_search/summary.json"
+reference_sha256 = "ac184c2dc5248e3ac2a084a6f5272de23604a3a5356374aa16d861338b9738ff"
+quality_batch_size = 32
+qrels = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/qrels.json"
+qrels_sha256 = "8f0be4860f8353f687b44105d025ba9c602f28ff769a824772d8904d114e4958"
+rankings_dir = "${SCRATCH_ROOT}/predictions/E7/rq2_id18_csrv2_linear_quality/rankings"
+[dense]
+model = "Qwen/Qwen3-Embedding-4B"
+revision = "5cf2132abc99cad020ac570b19d031efec650f2b"
+cache_run = "qwen3_4b_dense_prompt_both_fp32"
+[csrv2]
+model = "Y-Research-Group/CSRv2-retrieval"
+revision = "af16198ddd83dec2d747756a1fb592378c15c4ac"
+cache_run = "released_ckpt_fp32"
+[linear]
+head_dir = "${SCRATCH_ROOT}/rq2/heads/csrv2_linear_rowshuffle_bs256_pat50"
+metadata = "${SCRATCH_ROOT}/predictions/E11/msmarco_in_domain_das6_20261217/runs/csrv2_linear_rowshuffle_bs256_pat50/metadata.json"
+metadata_sha256 = "2031f66a9e7d38f0a56b61803c26da5d0fb7a284fad18c8f87611fc2f3ecdf3c"
+sha256 = "681b2de390d49c0716c4b75d2573e90bc4449fb751dcb4d0479f85a1e67b90a8"
+epoch = 23
+hidden_dim = 10240

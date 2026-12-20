@@ -1,8 +1,9 @@
 # E3 indexed embeddings and supervision
 
 The builder audits existing dense fp32 vectors against the pinned source texts, then produces a
-training dataset without copying/re-encoding embeddings. Configuration: `configs/E3_training_data.toml`.
-Run from the isolated `CSRv2_IR2-E3` checkout, whose `.venv` reuses the frozen parent environment:
+training dataset without copying/re-encoding embeddings. The settings are in `configs/E3_training_data.toml`.
+After completing E1 and the missing query extraction, run the builder from the repository root.
+The combined E3 preparation job already includes this step.
 
 ```bash
 source jobs/snellius/env.sh
@@ -17,7 +18,7 @@ generating commit, config, source code hashes, corpus/query counts, grades and p
 
 The completed audit (2026-11-10) covers all eight tasks: 240,884 corpus documents, 13,756 training
 queries, 824 validation queries, and 136,307 available training positive pairs. The materialized
-loader views passed the checks recorded in `results/E3/training_data_fp32/verification.json`.
+loader views passed the partition, vector and supervision checks described below.
 No backbone inference or SAE training was needed for this build.
 
 ## Cache audit
@@ -32,9 +33,8 @@ No backbone inference or SAE training was needed for this build.
   indices from the existing full-test query arrays. The training view exposes only manifest train IDs;
   it never loops over every row of those source arrays or adds held-out queries as singleton examples.
 
-This establishes a content match for the reused vectors even if the friend's cached HF repository
-revision differs from the pinned revision. It verifies the cache contract and content fingerprints,
-not an independent rerun of the backbone model. Embedding files stay unchanged in shared scratch.
+This verifies the content fingerprints of reused vectors. The builder leaves the embedding files
+unchanged. An independent measurement of the backbone requires a separate E1 run.
 
 ## Loader and batches
 
@@ -47,7 +47,7 @@ validation = RetrievalTrainingDataset("/path/printed/by/builder/dataset.json", "
 
 # Each item has a (task, kind, ID) key, its embedding, and all positive query-group memberships.
 item = train[0]
-# Illustrative only: the E4/E5 sampling and batch-size decisions are still open.
+# This small example illustrates the batch format. See E5 configs for the training settings.
 loader = DataLoader(train, batch_size=16, collate_fn=collate_training_items)
 batch = next(iter(loader))
 # batch['embeddings']: [B, 2560]; batch['positive_mask']: [B, B], bool, diagonal false.
@@ -74,19 +74,18 @@ For SAE batches, each query defines one group. A document can be in several grou
 items are positive if they share a group. Sharing a document does not merge two query groups.
 Repeated copies of the same item and diagonal entries are excluded. Unrelated documents have no
 supervised group. Task namespaces prevent identical IDs from different datasets becoming positives.
-This fixes the scalar-label information loss described in the upstream audit (D-009).
+This fixes the scalar-label information loss described in the upstream audit.
 
-The pinned ArguAna corpus lacks positive documents for five training queries (D-010). Their
+The pinned ArguAna corpus lacks positive documents for five training queries. Their
 query vectors and original judgments are retained, with the unavailable document IDs listed in
 `missing_corpus_judgments` and the affected queries in `queries_without_available_positives`.
 They remain reconstruction examples but have empty supervised memberships. No substitute vectors
 are created and no frozen query assignments change. The audit distinguishes positive judgments
 from available positive pairs. Other tasks and evaluation/validation queries had no such gaps.
 
-The collator preserves available positives; it does not guarantee that a uniformly sampled batch
-contains a positive pair. A sampler that includes meaningful positive pairs, the SAE losses,
-hyperparameters and pilot runs remain the next E4/E5 deliverables. Raw grades remain available for
-auditing; the membership mask uses positive/nonpositive membership, without introducing grade weights.
+A uniformly sampled batch can contain zero positive pairs. E5 shuffles the training rows
+with the selected seed. The sampler preserves raw grades for audit and uses a binary
+membership mask for contrastive supervision.
 
 ## Checks
 

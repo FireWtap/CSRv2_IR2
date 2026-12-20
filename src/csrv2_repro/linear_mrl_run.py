@@ -262,7 +262,7 @@ def final_evaluation(cfg, root, output, stage, *, checkpoint_choice='best', dime
         metric='graded nDCG@10 x100; eight-task macro',
         index_sha256=index['sha256'], manifest_sha256=index['manifest_sha256'],
         protocol_notes={'full_test': 'Training-query overlap in five fallback tasks; paper reference only.',
-                        'heldout': 'D-007 protected evaluation queries; not used for model selection.'},
+                        'heldout': 'Protected evaluation queries; not used for model selection.'},
         per_task={}, per_k={})
     evaluate_retrieval(model, cfg, index, output, stage, summary, dimensions)
 

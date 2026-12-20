@@ -45,7 +45,7 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawTextHelpFormatter
     )
     parser.add_argument("--config", required=True)
-    parser.add_argument("--dtype", help="float32|bfloat16, for configs without dtype (D-005)")
+    parser.add_argument("--dtype", help="float32|bfloat16, for configs without dtype")
     parser.add_argument("--task-type", choices=list(TASK_TYPES), help="Table 3 task type (default retrieval)")
     parser.add_argument("--tasks", nargs="+", help="override the task list (debugging)")
     parser.add_argument("--ks", nargs="+", type=int, help="override the k list (debugging)")
@@ -70,7 +70,7 @@ def main() -> None:
     cfg["ks"] = ks
     cfg, manifest, out_dir = evaluation_context(cfg, tasks, args.split_manifest)
     cache_root = Path(os.environ.get("SCRATCH_ROOT", OUTPUTS)) / "emb_cache"
-    # "both" = upstream eval_all() (prompt on queries and docs); "query" = Qwen3 protocol (D-004).
+    # "both" = upstream eval_all() (prompt on queries and docs); "query" = Qwen3 protocol.
     prompt_mode = cfg.get("prompt_mode", "both")
     if prompt_mode != "both" and faithful_ks:
         raise ValueError("faithful path uses SparseEncoder.prompts on both sides; needs prompt_mode=both")

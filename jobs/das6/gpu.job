@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --partition=defq
+#SBATCH -C A6000
+#SBATCH --gres=gpu:A6000:1
+#SBATCH --cpus-per-task=6
+#SBATCH --mem=32G
+#SBATCH --time=02:00:00
+#SBATCH --output=logs/%x-%j.out
+set -eu
+source ./tools/env.sh
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+task=$1
+cfg="configs/$task.toml"
+sha256sum "$cfg"
+case $task in
+  *_quality) runpy -m csrv2_repro.performance.rq2 --config "$cfg";;
+  *_flash_*) export PYTHONPATH="$ROOT/src:$ROOT/flash"
+    runpy -m csrv2_repro.performance.flash_retrieve --config "$cfg"
+    runpy -m csrv2_repro.performance.flash_retrieve.quality --config "$cfg";;
+  *) runpy -m csrv2_repro.performance.benchmark --config "$cfg";;
+esac

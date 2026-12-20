@@ -1,8 +1,7 @@
 exp_id = "E13"
-overleaf = "73d8897"
 model = "Qwen/Qwen3-Embedding-4B"
 revision = "5cf2132abc99cad020ac570b19d031efec650f2b"
-model_checksums = "results/E10/targeted/recovery_inputs.json"
+model_checksums = "configs/qwen3_4b_checksums.json"
 mteb = "1.38.39"
 max_seq_length = 512
 encode_batch = 16

@@ -17,22 +17,18 @@ from csrv2_repro.training_data import RetrievalTrainingDataset
 def main():
     torch.set_num_threads(4)
     cfg = load_config("configs/E11_splade_adapter.toml")
-    reference = json.loads(Path("results/E10/targeted/preflight.json").read_text())
     data = RetrievalTrainingDataset(cfg["dataset"])
     pool = training_queries(data)
-    assert data.dataset_sha256 == reference["dataset_sha256"]
-    assert data.manifest_sha256 == reference["manifest_sha256"]
+    assert (
+        data.manifest_sha256 == "ec414bd788251a8dfd2f4444adef9991a49430e3cc890a95183d55fc124b3db5"
+    )
     validation = Validation(data, cfg)
     assert {t: len(v["qids"]) for t, v in validation.tasks.items()} == {
         "NFCorpus": 324,
         "FiQA2018": 500,
     }
     index = json.loads(Path(cfg["evaluation_index"]).read_text())
-    assert (
-        index["sha256"]
-        == reference["evaluation_index_sha256"]
-        == digest({k: v for k, v in index.items() if k != "sha256"})
-    )
+    assert index["sha256"] == digest({k: v for k, v in index.items() if k != "sha256"})
     assert index["training_dataset_sha256"] == data.dataset_sha256
     assert index["manifest_sha256"] == data.manifest_sha256
     checked = {}
@@ -49,8 +45,8 @@ def main():
         plan = epoch_batches(pool, cfg["batch_queries"], cfg["seed"], epoch)
         assert len(plan) == 111 and sum(len(q) for _, q, _ in plan) == 13751
         hashes.append(digest(plan))
-    assert digest(hashes) == reference["original_sampling_sha256"]
-    assert 111 * cfg["epochs"] == reference["optimizer_steps"] == 14208
+    assert digest(hashes) == "f1520b5083f32f41c8004fed4d70c8fd93b058fe84d09158f97f4ce1405c8025"
+    assert 111 * cfg["epochs"] == 14208
     assert cfg["regularization_warmup_steps"] == 14208 // 3
     task, qs, ds = epoch_batches(pool, cfg["batch_queries"], cfg["seed"], 0)[0]
     q, d, mask = batch_vectors(data, task, qs, ds, "cpu")
@@ -105,7 +101,7 @@ def main():
     write_json(
         Path("results/E11/preflight.json"),
         dict(
-            decision="D-034",
+            decision="splade-linear",
             provenance=provenance(cfg),
             dataset_sha256=data.dataset_sha256,
             manifest_sha256=data.manifest_sha256,
@@ -118,7 +114,9 @@ def main():
             validation_queries={t: len(v["qids"]) for t, v in validation.tasks.items()},
             initialization_sha256=initial_digest,
             projection_parameters=2560 * 10240 + 10240,
-            validation_overrides_sha256=file_sha256(Path(cfg["validation_overrides"])),
+            validation_overrides_sha256=file_sha256(Path(cfg["validation_overrides"]))
+            if cfg.get("validation_overrides")
+            else None,
             source_sha256={p: file_sha256(Path(p)) for p in files},
             trials=records,
             optimizer_updates=0,

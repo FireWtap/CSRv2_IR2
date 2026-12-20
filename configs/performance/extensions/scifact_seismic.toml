@@ -2,7 +2,7 @@
 run_name = "scifact_seismic_k16"
 task = "SciFact"
 split = "test"
-cache_root = "/scratch-shared/scur0933/csrv2"
+cache_root = "${SCRATCH_ROOT}"
 dtype = "float32"
 padding_side = "left"
 max_seq_length = 512

@@ -1,4 +1,4 @@
-"""D-013: preserve positive-pair row frequencies while packing distinct-ID batches."""
+"""preserve positive-pair row frequencies while packing distinct-ID batches."""
 
 from __future__ import annotations
 

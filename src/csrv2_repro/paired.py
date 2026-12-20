@@ -1,4 +1,4 @@
-"""Per-query paired comparison of two retrieval runs on the same queries (used by E1p, ledger D-005).
+"""Per-query paired comparison of two retrieval runs on the same queries (used by E1p).
 
 Per-query nDCG@10 is recomputed with pytrec_eval (the same library and call mteb uses) from the
 `<Task>_default_predictions.json` files that mteb writes with save_predictions=True, so the per-query mean

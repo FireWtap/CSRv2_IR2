@@ -25,7 +25,7 @@ wandb/
 # SLURM logs
 slurm-*.out
 
-# mteb per-query rankings (MBs); the per-query nDCG CSVs derived from them are committed instead
-# D-009: results never go to git; shared copy on /scratch-shared/scur0933/csrv2/predictions/
+# Generated evaluation outputs and experiment records
 results/*
 !results/.gitkeep
+dist/

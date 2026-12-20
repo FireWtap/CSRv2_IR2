@@ -13,7 +13,7 @@ import os
 import random
 import sys
 import time
-import tomllib
+from csrv2_repro.common import load_config
 from collections import Counter, defaultdict
 from fractions import Fraction
 from itertools import zip_longest
@@ -245,7 +245,7 @@ def audit(root: Path) -> dict:
     manifest_hash = digest(root / "inputs/manifest.jsonl")
     require(manifest_hash == receipt["manifest_sha256"], "Manifest identity mismatch")
     for name in ("encoding", "reproduce", "native_scoring"):
-        cfg = tomllib.loads((REPO / f"configs/performance/paper/{name}.toml").read_text())
+        cfg = load_config((REPO / f"configs/performance/paper/{name}.toml"))
         require(cfg["manifest_sha256"] == manifest_hash, f"Config input mismatch: {name}")
         require(
             cfg["expected_documents"] == receipt["documents"]

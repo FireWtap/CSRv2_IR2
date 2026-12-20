@@ -1,5 +1,4 @@
-"""CPU-only data, schedule and identity checks for D-032; no optimizer updates."""
-import hashlib
+"""CPU-only data, schedule and identity checks for prefix-controls; no optimizer updates."""
 import json
 from pathlib import Path
 
@@ -81,7 +80,7 @@ def main():
         'src/csrv2_repro/staged_training_data.py','jobs/snellius/E10_single_prefix.job',
         'tests/test_linear_mrl.py','scripts/preflight_e10_controls.py','uv.lock']
     write_json(Path('results/E10/single_prefix/preflight.json'),dict(
-        decision='D-032', dataset_sha256=data.dataset_sha256,manifest_sha256=data.manifest_sha256,
+        decision='prefix-controls', dataset_sha256=data.dataset_sha256,manifest_sha256=data.manifest_sha256,
         evaluation_index_sha256=index['sha256'], evaluation_shards_verified=len(checked),
         train_queries={t:len(q) for t,q in pool.items()},validation_queries={'NFCorpus':324},
         source_sha256={p:file_sha256(Path(p)) for p in files}, controls=records,

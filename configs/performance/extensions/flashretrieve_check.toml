@@ -1,8 +1,8 @@
 # Integration only: k=2/64, one whole corpus; no full k sweep.
 run_name = "msmarco_1m_csrv2_flashretrieve_check"
-manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
 manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
 embedding_source = "encoded"
 ks = [2, 64]
 scope = "search"
@@ -25,7 +25,7 @@ document_prompt = ""
 
 documents = 1000000
 algorithm = "bm"
-index_root = "/scratch-shared/scur0933/csrv2/predictions/E10/flashretrieve_indexes/msmarco_1m_csrv2"
+index_root = "${SCRATCH_ROOT}/predictions/E10/flashretrieve_indexes/msmarco_1m_csrv2"
 
 [dense]
 model = "Qwen/Qwen3-Embedding-4B"

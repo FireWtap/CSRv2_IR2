@@ -1,0 +1,60 @@
+#!/bin/bash
+#SBATCH --partition=gpu_a100
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=18
+#SBATCH --output=outputs/slurm/%x-%j.out
+#SBATCH --time=01:30:00
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+runtime=${1:?frozen runtime}
+task=${2:?model_method}
+config="$runtime/configs/$task.toml"
+source "$runtime/jobs/snellius/env.sh"
+module load CUDA/12.6.0
+export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
+export PYTHONPATH="$runtime/src"
+export TORCH_CUDA_ARCH_LIST=8.0
+export MAX_JOBS=2
+export TRITON_CACHE_DIR="$SCRATCH_ROOT/triton-cache/rq2-$SLURM_JOB_ID"
+if [[ -n "${SLURM_JOB_END_TIME:-}" ]]; then export PERFORMANCE_DEADLINE=$((SLURM_JOB_END_TIME - 60)); fi
+mkdir -p "$TRITON_CACHE_DIR"
+(cd "$runtime" && sha256sum --quiet -c SHA256SUMS)
+run=$(sed -n 's/^run_name = "\([^"]*\)"/\1/p' "$config")
+[[ "$run" == rq2_*_"$task" ]]
+exp=E7
+case "$task" in
+    *_quality) module_name=rq2 ;;
+    *_flash)
+        exp=E10
+        module_name=flash_retrieve
+        flash="$PWD/outputs/experiments/flashretrieve"
+        export UV_PROJECT_ENVIRONMENT="$flash/.venv"
+        export PYTHONPATH="$runtime/src:$flash/source"
+        export FLASH_RETR_BACKEND=cuda
+        export FLASH_RETR_CUDA_CACHE="$SCRATCH_ROOT/flashretrieve/cuda-$SLURM_JOB_ID"
+        export NUMBA_CACHE_DIR="$SCRATCH_ROOT/flashretrieve/numba-$SLURM_JOB_ID"
+        export NUMBA_NUM_THREADS="$SLURM_CPUS_PER_TASK" OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK"
+        mkdir -p "$FLASH_RETR_CUDA_CACHE" "$NUMBA_CACHE_DIR"
+        ;;
+    *_gemm|*_spgemm|*_gpusparse) module_name=benchmark ;;
+    *) exit 2 ;;
+esac
+out="$PWD/results/$exp/$run"
+shared="$SCRATCH_ROOT/predictions/$exp/$run"
+test ! -e "$out"
+test ! -e "$shared"
+share_results() {
+    if [[ -d "$out" ]]; then
+        mkdir -p "$shared"
+        cp -R "$out/." "$shared/"
+    fi
+}
+trap share_results EXIT
+execute_module() {
+    uv run --project "$runtime" --frozen --no-sync python -m "csrv2_repro.performance.$1" --config "$config"
+}
+execute_module "$module_name"
+if [[ "$module_name" == flash_retrieve ]]; then
+    execute_module flash_retrieve.quality
+fi
+uv run --project "$runtime" --frozen --no-sync python -c 'import json,sys; assert json.load(open(sys.argv[1]))["status"]=="complete"' "$out/summary.json"

@@ -1,4 +1,4 @@
-# E11 SPLADE (ledger D-010 addendum): naver/splade-v3 on the CPU stack, k = 2..64, so the CPU Pareto plot has the
+# E11 SPLADE: naver/splade-v3 on the CPU stack, k = 2..64, so the CPU Pareto plot has the
 # same SPLADE baseline as the GPU part (E7). Vectors are the GPU part's unpruned SPLADE encodings, pruned here exactly
 # as there: top-k positive weights of queries and passages, ties to the lower vocab id, raw dot product, no
 # normalization, no unpruned point (the GPU search runs have include_unpruned = false).
@@ -14,11 +14,11 @@ representations = ["splade"]
 sparse_methods = ["numba_taat", "seismic_bruteforce", "seismic", "kannolo_hnsw"]
 
 [data]
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
-inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs"
 
 [splade]
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E10/artifacts/msmarco_1m_spladev3_fp32"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E10/artifacts/msmarco_1m_spladev3_fp32"
 model = "naver/splade-v3"
 revision = "fdfeceb91d7b9de7985b38addd3ba9f53a59a355"
 manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"

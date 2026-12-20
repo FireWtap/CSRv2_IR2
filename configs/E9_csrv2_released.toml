@@ -1,10 +1,10 @@
-# E9: released Y-Research-Group/CSRv2-<type> checkpoints on the five non-retrieval Table 3 task types (D-006,
-# D-008), all k, fp32, cached path (backbone+LoRA embeddings once, SAE TopK per k; E0 validated it against
-# upstream's SparseEncoder path). Prompt protocol as E9_dense (D-004); for symmetric tasks it equals upstream's.
+# E9: released Y-Research-Group/CSRv2-<type> checkpoints on the five non-retrieval Table 3 task types,
+# all k, fp32, cached path (backbone+LoRA embeddings once, SAE TopK per k; E0 validated it against
+# upstream's SparseEncoder path). Prompt protocol as E9_dense; for symmetric tasks it equals upstream's.
 exp_id = "E9"
 run_name = "csrv2_released_fp32"
-dtype = "float32"          # D-007
-batch_size = 16            # upstream uses 2; only affects padding (D-004)
+dtype = "float32"
+batch_size = 16            # upstream uses 2; only affects padding
 prompt_mode = "query"
 ks = [2, 4, 16, 64, 2560]
 faithful_ks = []

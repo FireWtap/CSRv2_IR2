@@ -1,4 +1,4 @@
-"""Evaluate one frozen linear head on full-test and protected query sets (D-020).
+"""Evaluate one frozen linear head on full-test and protected query sets.
 
 Prepare an audited ID-to-cache index on CPU, then reuse MTEB's exact search and
 pytrec_eval's graded nDCG on GPU. No backbone is instantiated or encoded.
@@ -41,7 +41,8 @@ def prepare(cfg, output):
         raise ValueError("Training dataset checksum mismatch")
     if bundle["manifest_sha256"] != manifest["sha256"]:
         raise ValueError("Training and evaluation manifests differ")
-    if file_sha256(Path(cfg["checkpoint"])) != cfg["checkpoint_sha256"]:
+    # A reusable evaluation index may be prepared before training a head.
+    if cfg.get("checkpoint") and file_sha256(Path(cfg["checkpoint"])) != cfg["checkpoint_sha256"]:
         raise ValueError("Checkpoint checksum mismatch")
     cache = Path(cfg["cache_root"])
     prompts = upstream_prompts()
@@ -113,7 +114,7 @@ def prepare(cfg, output):
         output / "preflight.json",
         dict(
             index_sha256=index["sha256"],
-            checkpoint_sha256=cfg["checkpoint_sha256"],
+            checkpoint_sha256=cfg.get("checkpoint_sha256"),
             manifest_sha256=manifest["sha256"],
             provenance=provenance(cfg),
             tasks={
@@ -251,7 +252,7 @@ def evaluate(cfg, index_path, output, stage):
         per_k={},
         protocol_notes={
             "full_test": "Original full test; training-query overlap in five fallback tasks.",
-            "heldout": "D-007 held-out 20% for fallback tasks, official test for other tasks.",
+            "heldout": "held-out 20% for fallback tasks, official test for other tasks.",
             "shared": "Full corpus, same checkpoint/rankings, graded qrels; MTEB task ID exclusions.",
         },
     )

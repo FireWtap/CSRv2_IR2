@@ -1,6 +1,6 @@
 """E1: dense Qwen3-Embedding-4B (Table 3, backbone row) + embedding cache.
 
-Retrieval by default (E1); --task-type runs any other Table 3 task type (E9, ledger D-008).
+Retrieval by default (E1); --task-type runs any other Table 3 task type (E9).
 
     uv run python -m csrv2_repro.e1_dense_backbone --config configs/E1_dense_both.toml --dtype bfloat16
     uv run python -m csrv2_repro.e1_dense_backbone --config configs/E9_dense.toml --task-type sts
@@ -80,7 +80,7 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawTextHelpFormatter
     )
     parser.add_argument("--config", required=True)
-    parser.add_argument("--dtype", help="float32|bfloat16, for configs without dtype (D-005)")
+    parser.add_argument("--dtype", help="float32|bfloat16, for configs without dtype")
     parser.add_argument("--task-type", choices=list(TASK_TYPES), help="Table 3 task type (default retrieval)")
     parser.add_argument("--tasks", nargs="+", help="override the task list (debugging)")
     parser.add_argument("--split-manifest", help="evaluate the saved held-out query partitions")

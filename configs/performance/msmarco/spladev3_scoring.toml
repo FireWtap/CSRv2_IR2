@@ -1,14 +1,14 @@
-# D-045: add SPLADEv3 to D-039's same-dataset scoring/quality Pareto.
+# add SPLADEv3 to the same-dataset scoring/quality Pareto.
 run_name = "msmarco_1m_spladev3_scoring"
 representation = "spladev3"
 include_unpruned = true
-manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
 manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E10/artifacts/msmarco_1m_spladev3_fp32"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E10/artifacts/msmarco_1m_spladev3_fp32"
 embedding_source = "encoded"
-qrels = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/qrels.json"
+qrels = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/qrels.json"
 qrels_sha256 = "8f0be4860f8353f687b44105d025ba9c602f28ff769a824772d8904d114e4958"
-rankings_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/msmarco_1m_spladev3_scoring/rankings"
+rankings_dir = "${SCRATCH_ROOT}/predictions/E7/msmarco_1m_spladev3_scoring/rankings"
 quality_batch_size = 32
 methods = ["native_spmm"]
 ks = [2, 4, 8, 16, 32, 64]

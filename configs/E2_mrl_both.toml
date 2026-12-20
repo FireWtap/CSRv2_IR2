@@ -1,5 +1,5 @@
 # E2: MRL baseline = E1 (both-prompt protocol) embeddings truncated to the first k dims (Table 3, MRL column).
-# dtype: none on purpose (ledger D-005). Pass the same --dtype as E1; run_name gets a _fp32/_bf16 suffix.
+# dtype: none on purpose. Pass the same --dtype as E1; run_name gets a _fp32/_bf16 suffix.
 exp_id = "E2"
 run_name = "qwen3_4b_mrl_prompt_both"
 dense_config = "configs/E1_dense_both.toml"

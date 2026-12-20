@@ -44,7 +44,7 @@ fi
 
 share_results() {
     local source="results/E7/$run_name"
-    local target="/scratch-shared/scur0933/csrv2/predictions/E7/$run_name"
+    local target="${SCRATCH_ROOT}/predictions/E7/$run_name"
     if [[ -d "$source" ]]; then
         mkdir -p "$target"
         cp -r "$source/." "$target/"

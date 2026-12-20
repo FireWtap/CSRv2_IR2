@@ -1,0 +1,27 @@
+# Judged MS MARCO training rows. Encode queries and documents in manifest order.
+run_name = "msmarco_train_qwen_shard1"
+manifest = "${SCRATCH_ROOT}/msmarco_train_linear/inputs/manifest_1.jsonl"
+expected_documents = 258236
+expected_queries = 251469
+manifest_sha256 = "dd831b9af2518c4f5ea2bfb499c457b2f4c2dada0afe334b8a5b564a3025233b"
+artifact_dir = "${SCRATCH_ROOT}/msmarco_train_linear/embeddings/shards/1"
+encoding_models = ["dense"]
+check_resume_on_start = true
+embedding_dim = 2560
+dtype = "float32"
+device = "cuda"
+padding_side = "left"
+max_seq_length = 512
+prompt_mode = "query"
+query_prompt = "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: "
+document_prompt = ""
+encoding_batch_size = 8
+encoding_warmup = 2
+encoding_k = 2
+marker_pairs = 10
+marker_overhead_limit = 0.02
+
+[dense]
+model = "Qwen/Qwen3-Embedding-4B"
+revision = "5cf2132abc99cad020ac570b19d031efec650f2b"
+cache_run = "qwen3_4b_dense_prompt_both_fp32"

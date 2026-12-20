@@ -1,5 +1,5 @@
 #!/bin/bash
-# E1p + E0: bf16 vs fp32 inference on NFCorpus + SciFact (ledger D-005), then the comparison report.
+# E1p + E0: bf16 vs fp32 inference on NFCorpus + SciFact, then the comparison report.
 # Submit from the repo root:  sbatch jobs/snellius/E1p_precision.job
 # Resumable: embedding caches and finished mteb results are reused on resubmission.
 #SBATCH --job-name=E1p_precision

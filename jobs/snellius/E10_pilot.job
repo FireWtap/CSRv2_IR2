@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
 source jobs/snellius/env.sh
-export E10_ROOT="${E10_ROOT:-/scratch-shared/scur0933/csrv2/predictions/E10/artifacts}"
+export E10_ROOT="${E10_ROOT:-${SCRATCH_ROOT}/predictions/E10/artifacts}"
 config="${1:-configs/performance/extensions/scifact_seismic.toml}"
 # Use the CPU allocation for the SAE projection. The search wrapper resets
 # thread counts to the config, which specifies one thread for this pilot.

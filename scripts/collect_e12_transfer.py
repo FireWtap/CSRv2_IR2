@@ -3,7 +3,7 @@
 import argparse
 import csv
 import json
-import tomllib
+from csrv2_repro.common import load_config
 from pathlib import Path
 
 import numpy as np
@@ -256,4 +256,4 @@ if __name__ == "__main__":
     parser.add_argument("--experiment", type=Path, required=True)
     parser.add_argument("--dest", type=Path, required=True)
     a = parser.parse_args()
-    collect(a.projection, a.experiment, a.dest, tomllib.loads(a.config.read_text()))
+    collect(a.projection, a.experiment, a.dest, load_config(a.config))

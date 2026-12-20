@@ -1,7 +1,7 @@
 #!/bin/bash
-# E9 backbone pass for one non-retrieval Table 3 task type (ledger D-008), fp32, full A100:
+# E9 backbone pass for one non-retrieval Table 3 task type, fp32, full A100:
 #   PART=dense  -> E9 dense Qwen3-4B (Table 3 Backbone row); fills the cache E9_mrl.job scores from
-#   PART=csrv2  -> released CSRv2-<type> ckpt, all k (Table 3 CSRv2 row, D-006)
+#   PART=csrv2  -> released CSRv2-<type> ckpt, all k (Table 3 CSRv2 row)
 #   sbatch --export=ALL,PART=dense,TASK_TYPE=sts jobs/snellius/E9_pass.job   (or use scripts/submit_E9.sh)
 # Resumable: embedding caches and finished mteb tasks are reused on resubmission.
 # EXTRA_ARGS (e.g. --overwrite) is appended to the python command; --overwrite re-scores finished tasks.

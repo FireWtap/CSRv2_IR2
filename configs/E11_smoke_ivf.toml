@@ -16,8 +16,8 @@ mrl_hnsw_min_dim = 9999      # no HNSW here (those rows are in msmarco1m_cpu)
 dense_methods = ["faiss_flat", "faiss_ivf"]
 
 [data]
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
-inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs"
 max_queries = 300
 max_docs = 20000
 

@@ -7,7 +7,7 @@ import os
 import platform
 import subprocess
 import time
-import tomllib
+from csrv2_repro.common import load_config
 from pathlib import Path
 
 import numpy as np
@@ -44,7 +44,7 @@ def arguments():
     ap.add_argument("--root", type=Path, required=True)
     ap.add_argument("--source", type=Path)
     args = ap.parse_args()
-    cfg = tomllib.loads(args.config.read_text())
+    cfg = load_config(args.config)
     return cfg, args
 
 
@@ -72,7 +72,7 @@ def provenance(cfg):
 
 def indices(cfg):
     pre = read(cfg["phase1_preflight"])
-    original = tomllib.loads(Path(cfg["phase1"]).read_text())
+    original = load_config(Path(cfg["phase1"]))
     indices = []
     for path, expected in [
         (original["evaluation_index"], pre["frozen_index_sha256"]),
@@ -170,7 +170,7 @@ def main():
         meta["complete"] and meta["manifest_sha256"] == inp["outputs"]["manifest.jsonl"], "manifest"
     )
     qwen, lora = indices(cfg)
-    specs = tomllib.loads(Path(cfg["phase1"]).read_text())["models"][:3]
+    specs = load_config(Path(cfg["phase1"]))["models"][:3]
     check([s["name"] for s in specs] == cfg["models"], "model roster")
     info = dict(
         provenance=p,

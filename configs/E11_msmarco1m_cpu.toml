@@ -1,4 +1,4 @@
-# E11 (ledger D-010): CPU retrieval benchmark on the E7 MS MARCO 1M subset (6,980 dev/small queries).
+# E11: CPU retrieval benchmark on the E7 MS MARCO 1M subset (6,980 dev/small queries).
 # Dense Qwen3-4B + FAISS (flat, HNSW), MRL truncations + FAISS, released CSRv2-retrieval codes + exact inverted
 # index / Seismic. Every row of results/E11/<run>/points.csv is one point of the quality-vs-latency Pareto plot.
 exp_id = "E11"
@@ -11,15 +11,15 @@ latency_queries_flat = 200   # exact dense scan is ~1 s/query single-threaded
 warmup_queries = 50
 representations = ["dense", "mrl", "csrv2"]
 # released Y-Research-Group/CSRv2-retrieval @ af16198 (same revision as the E7 artifacts)
-sae_path = "/scratch-shared/scur0933/csrv2/hf/hub/models--Y-Research-Group--CSRv2-retrieval/snapshots/af16198ddd83dec2d747756a1fb592378c15c4ac/3_SparseAutoEncoder"
+sae_path = "${SCRATCH_ROOT}/hf/hub/models--Y-Research-Group--CSRv2-retrieval/snapshots/af16198ddd83dec2d747756a1fb592378c15c4ac/3_SparseAutoEncoder"
 ks = [2, 4, 8, 16, 32, 64]
 mrl_dims = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
 mrl_hnsw_min_dim = 32        # below that a flat scan is already a few hundred microseconds
-index_cache_dir = "/scratch-shared/scur0933/csrv2/e11_index_cache"   # HNSW graphs, reused across reruns
+index_cache_dir = "${SCRATCH_ROOT}/e11_index_cache"   # HNSW graphs, reused across reruns
 
 [data]
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
-inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs"
 
 [hnsw]
 M = 32

@@ -43,7 +43,7 @@ def provenance(cfg: dict) -> dict:
     ).strip()
     result["git_dirty"] = bool(
         subprocess.check_output(
-            ["git", "status", "--porcelain", "--", ".", ":!ledger"], cwd=checkout, text=True
+            ["git", "status", "--porcelain", "--", "."], cwd=checkout, text=True
         ).strip()
     )
     guard = root / "SHA256SUMS"
@@ -75,7 +75,11 @@ def prepare(cfg: dict, rows: list[dict], k: int) -> tuple:
         # SPLADE weights are raw dot-product features: no SAE, L2 norm or dense query copy.
         vectors, paths, _ = splade.load_vectors(cfg, rows, k)
         return checked_csr(vectors["query"]), checked_csr(vectors["document"]), paths
-    if cfg.get("representation") == "linear_splade":
+    if cfg.get("rq2_in_domain"):
+        from .. import rq2
+
+        queries, blocks, paths, _ = rq2.prepare(cfg, rows, k, torch.device("cuda"))
+    elif cfg.get("representation") == "linear_splade":
         from .. import splade_linear
 
         queries, blocks, paths, _ = splade_linear.representation(cfg, rows, k, torch.device("cuda"))

@@ -1,0 +1,30 @@
+#!/bin/bash
+#SBATCH --partition=defq
+#SBATCH -C A6000
+#SBATCH --gres=gpu:A6000:1
+#SBATCH --cpus-per-task=6
+#SBATCH --mem=24G
+#SBATCH --time=00:20:00
+#SBATCH --output=logs/%x-%j.out
+set -eu
+source ./tools/env.sh
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+runpy - <<'PY'
+import torch
+from csrv2_repro.performance import gpusparse, checks
+device = torch.device("cuda")
+assert 'RTX A6000' in torch.cuda.get_device_name()
+for kernel, selection in [('native_spgemm','padded_row'), ('native_spmm','contiguous_topk')]:
+    print(kernel, checks.native_search_fixtures(kernel, selection, device))
+print(gpusparse.fixtures(device))
+PY
+export PYTHONPATH="$ROOT/src:$ROOT/flash"
+runpy - <<'PY'
+import os
+from pathlib import Path
+from csrv2_repro.performance.flash_retrieve import source_info
+from csrv2_repro.performance.flash_retrieve.__main__ import fixtures
+source_info()
+print(fixtures(Path("indexes") / ("fixtures_" + os.environ["SLURM_JOB_ID"])))
+PY
+echo 'Smoke passed'

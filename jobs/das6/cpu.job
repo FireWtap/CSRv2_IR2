@@ -1,0 +1,16 @@
+#!/bin/bash
+#SBATCH --partition=defq
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=48
+#SBATCH --mem=120G
+#SBATCH --exclusive
+#SBATCH --time=08:00:00
+#SBATCH --output=logs/%x-%j.out
+set -eu
+source ./tools/env.sh
+export CUDA_VISIBLE_DEVICES=""
+export OMP_NUM_THREADS=24 MKL_NUM_THREADS=24 RAYON_NUM_THREADS=24 NUMBA_NUM_THREADS=24
+export OMP_WAIT_POLICY=PASSIVE
+lscpu | head -30 || true
+runpy tools/cpu.py "$@"

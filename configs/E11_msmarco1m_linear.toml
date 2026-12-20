@@ -1,4 +1,4 @@
-# E11 CSRv2-linear (ledger D-010 addendum): the GPU part's selected CSRv2-linear head (E5, D-030) on the CPU stack,
+# E11 CSRv2-linear: the GPU part's selected CSRv2-linear head (E5) on the CPU stack,
 # k = 2..64, so the CPU plots have the same CSRv2-linear curve as the GPU part (E7 msmarco_1m_linear_scoring).
 # Codes exactly as there: the head on the cached fp32 Qwen vectors (queries prompted, passages raw), top-k
 # pre-activations, ReLU, L2-normalized (cosine). Head files and canary scores are checked before use.
@@ -14,11 +14,11 @@ representations = ["csrv2_linear"]
 sparse_methods = ["numba_taat", "seismic_bruteforce", "seismic", "kannolo_hnsw"]
 
 [data]
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
-inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs"
 
 [csrv2_linear]
-head_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/csrv2_linear_selected"
+head_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/csrv2_linear_selected"
 sha256 = "7839a724036edbc69060d2e669304d1ac811419d1afadd77319739049d155d21"
 metadata_sha256 = "6d3f9a4d806e5201c555ef4904e7c058e939faa867a33dfa31b582fd426eb307"
 canaries_sha256 = "92bec72e0ede47a35bb82f4390ab451e1b30c7799e131779923e2702926b5f3d"

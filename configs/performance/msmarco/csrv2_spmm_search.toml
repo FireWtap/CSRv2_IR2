@@ -1,8 +1,8 @@
-# D-056: native exact search, including query formatting, top10 and merge.
+# native exact search, including query formatting, top10 and merge.
 run_name = "msmarco_1m_csrv2_spmm_search_retry"
-manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
 manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
 embedding_source = "encoded"
 methods = ["native_spmm"]
 ks = [2, 4, 8, 16, 32, 64]

@@ -1,8 +1,8 @@
-# D-055: complete exact search on the existing real MS MARCO 1M vectors.
+# complete exact search on the existing real MS MARCO 1M vectors.
 run_name = "msmarco_1m_dense_search_sweep"
-manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
 manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
 embedding_source = "encoded"
 
 methods = ["qwen_dense", "mrl"]

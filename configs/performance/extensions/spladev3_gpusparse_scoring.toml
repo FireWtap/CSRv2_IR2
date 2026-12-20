@@ -1,10 +1,10 @@
-# D-060: official GPUSparse, unchanged kernel; existing cached embeddings only.
+# official GPUSparse, unchanged kernel; existing cached embeddings only.
 run_name = "msmarco_1m_spladev3_gpusparse_scoring"
 representation = "spladev3"
 include_unpruned = false
-manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
 manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E10/artifacts/msmarco_1m_spladev3_fp32"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E10/artifacts/msmarco_1m_spladev3_fp32"
 embedding_source = "encoded"
 methods = ["gpusparse"]
 ks = [2, 4, 8, 16, 32, 64]

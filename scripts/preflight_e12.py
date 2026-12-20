@@ -1,4 +1,4 @@
-"""CPU preflight for E12 (D-036): verify all 6 sparse heads and all 17 released cache shards."""
+"""CPU preflight for E12: verify all 6 sparse heads and all 17 released cache shards."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import json
 import logging
 import os
 from pathlib import Path
+from csrv2_repro.paths import scratch_root
 
 from csrv2_repro.build_training_data import text_map
 from csrv2_repro.common import load_config, provenance, write_json
@@ -26,21 +27,21 @@ def main() -> None:
     parser.add_argument(
         "--released-index-out",
         type=Path,
-        default=Path("/scratch-shared/scur0944/csrv2/evaluation/E12-preflight-20261208/released_index.json"),
+        default=scratch_root() / "evaluation/E12-preflight-20261208/released_index.json",
     )
     parser.add_argument(
         "--task-texts-out",
         type=Path,
-        default=Path("/scratch-shared/scur0944/csrv2/evaluation/E12-preflight-20261208/task_texts.json.gz"),
+        default=scratch_root() / "evaluation/E12-preflight-20261208/task_texts.json.gz",
     )
     parser.add_argument("--reuse-released-index", action="store_true")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
     cfg = load_config(args.config)
-    scratch_root = Path(cfg["released_cache_root"]).parent.parent
-    os.environ.setdefault("SCRATCH_ROOT", str(scratch_root))
-    os.environ.setdefault("HF_HOME", str(scratch_root / "hf"))
+    cache_base = Path(cfg["released_cache_root"]).parent.parent
+    os.environ.setdefault("SCRATCH_ROOT", str(cache_base))
+    os.environ.setdefault("HF_HOME", str(cache_base / "hf"))
     frozen_index = checked_index(cfg)
 
     if args.reuse_released_index and args.released_index_out.is_file():

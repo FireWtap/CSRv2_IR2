@@ -1,4 +1,4 @@
-"""Prepare the fixed MS MARCO v1 dev/small 1M passage subset (D-036).
+"""Prepare the fixed MS MARCO v1 dev/small 1M passage subset.
 
 Keep every positively judged passage, uniformly sample the remaining IDs
 without replacement, and preserve original text/IDs. This performs no encoding.

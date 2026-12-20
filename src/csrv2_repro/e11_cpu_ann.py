@@ -1,4 +1,4 @@
-"""E11: CPU retrieval benchmark on MS MARCO 1M: CSRv2 codes + Seismic vs dense / MRL + FAISS (ledger D-010).
+"""E11: CPU retrieval benchmark on MS MARCO 1M: CSRv2 codes + Seismic vs dense / MRL + FAISS.
 
 Extension beyond the paper. The paper times retrieval on GPU with batched sparse matmul (Tab. 2, E7); here
 every method runs on the same CPU node, as search is usually served. Inputs are the E7 MS MARCO 1M
@@ -15,7 +15,7 @@ Representations, each with an exact search (ground truth for ANN fidelity) and a
   splade  k nonzeros    naver/splade-v3 vectors encoded by the GPU part (E7/E10 artifacts), pruned exactly as there
                         (top-k positive weights of queries AND passages, ties to the lower vocab id, raw dot
                         product, no normalization); same sparse methods as csrv2 (numba exact, Seismic, kANNolo)
-  csrv2_linear k nonzeros the GPU part's selected CSRv2-linear head (E5, D-030; one linear 2560->10240 sparse layer on
+  csrv2_linear k nonzeros the GPU part's selected CSRv2-linear head (E5; one linear 2560->10240 sparse layer on
                         the cached fp32 Qwen vectors, no adapter): top-k pre-activations, ReLU, L2-normalized (cosine),
                         exactly as on GPU (E7 linear.py); same sparse methods as csrv2
   kANNolo HNSW is also run on chosen MRL dims (`kannolo_mrl_dims`) as a library control: if it matches FAISS

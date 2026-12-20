@@ -1,4 +1,4 @@
-# Shared query partitions (D-007)
+# Shared query partitions
 
 `results/E3/split_manifest.json` is the common data contract for LoRA, SAE and held-out
 evaluation. It records source repositories/revisions, qrel hashes and sorted query IDs.
@@ -43,7 +43,7 @@ zero and graded relevance. Shared documents and multiple positives are retained.
 Reruns reproduce the same manifest; replacing it with a different assignment requires
 an explicit different `--output` path. `--export-dir` can choose another artifact location.
 
-Future LoRA and SAE preparation must use these exports or the common API:
+Use these exports or the common API when preparing a training run.
 
 ```python
 from csrv2_repro.splits import load_manifest, training_qrels
@@ -58,7 +58,7 @@ qrels = training_qrels(manifest, "ArguAna", partition="train")
 Apply caps/sampling **after** selecting the manifest partition. Never pass the original
 full test qrels into the authors' preparation scripts, or add the held-out query texts back
 as unsupervised singleton rows. Missing official training/validation query embeddings can
-now be extracted with the E3 helper below; SAE training remains E4/E5 work.
+be extracted with the E3 helper below.
 
 Query separation is by ID within each task. It does not enforce document disjointness,
 cross-task semantic deduplication, or absence of pretraining exposure. The full corpus is
@@ -75,8 +75,8 @@ uv run --frozen python -m csrv2_repro.e2_mrl --config configs/E2_mrl_both.toml -
 uv run --frozen python -m csrv2_repro.e0_released_ckpt --config configs/E6b_released_ckpt.toml --dtype float32 --split-manifest results/E3/split_manifest.json
 ```
 
-`jobs/snellius/E3_heldout_eval.job` runs these three paths with a required `DTYPE` setting;
-it has not been submitted. Select the agreed precision per D-005 before launching.
+`jobs/snellius/E3_heldout_eval.job` runs these three paths with a required `DTYPE` setting.
+Use `float32` for the report protocol.
 
 The loader checks dataset identities and qrel hashes, filters queries and qrels before
 MTEB evaluation, and keeps **every corpus document**. MTEB 1.38.39's ordinary retrieval
@@ -93,7 +93,7 @@ The embedding cache retains its original identity: matching full-corpus embeddin
 be reused, while held-out query batches get distinct content-based cache keys.
 
 Without the flag/config field, existing entry points still run the original full-test
-reference protocol required by D-006. These results must not be mixed with held-out
+reference protocol for released checkpoints. These results must not be mixed with held-out
 retraining comparisons. New trained-head evaluators should pass the loaded manifest to
 `common.run_mteb(..., split_manifest=manifest)` and use `evaluation_context` for output paths.
 The released checkpoint remains an artifact reference: selecting our held-out IDs does
@@ -101,9 +101,9 @@ not establish that those queries were absent from its unknown training data.
 
 ## Verification
 
-### Completing the dense query cache (D-008)
+### Completing the dense query cache
 
-The shared E1 fp32 cache already contains every test query and the full corpus for all eight
+After E1 finishes, the FP32 cache contains every test query and the full corpus for all eight
 tasks. For the five fallback tasks those query embeddings cover both manifest partitions.
 Only NFCorpus (2,590 train + 324 validation), FiQA2018 (5,500 + 500), and SciFact (809 + 0)
 need additional query encoding: 9,723 queries total. The E3 helper loads pinned query texts,
@@ -119,7 +119,6 @@ PREPARED_QUERIES=/path/to/prepared-inputs.json sbatch --export=ALL jobs/snellius
 ```
 
 Preparation downloads data on the login node; the GPU job uses those frozen inputs offline.
-The isolated checkout reuses the parent frozen venv with `--no-sync` and an explicit source path.
 In a fresh checkout first run `uv sync --frozen`. Existing valid embedding files are reused.
 `results/E3/missing_queries_fp32/summary.json` records the generating commit, config, SLURM job,
 file checksums and paths to the ordered-ID indices under `$SCRATCH_ROOT/training_queries/`.

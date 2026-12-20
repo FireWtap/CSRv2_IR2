@@ -23,5 +23,5 @@ scratch_fs=$(findmnt -n -T "$TMPDIR" -o FSTYPE)
 srun --export=ALL uv run --frozen --no-sync python -m csrv2_repro.sparse_analysis \
     --config "$CONFIG" --root "$RUN_ROOT" --stage "$TMPDIR/e12-stage" \
     --results-dir results/E12 \
-    --released-index /scratch-shared/scur0944/csrv2/evaluation/E12-preflight-20261208/released_index.json \
-    --task-texts /scratch-shared/scur0944/csrv2/evaluation/E12-preflight-20261208/task_texts.json.gz
+    --released-index ${SCRATCH_ROOT}/evaluation/E12-preflight-20261208/released_index.json \
+    --task-texts ${SCRATCH_ROOT}/evaluation/E12-preflight-20261208/task_texts.json.gz

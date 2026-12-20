@@ -1,12 +1,12 @@
-# D-072: complete native search plus untimed canonical relevance; no retraining.
+# complete native search plus untimed canonical relevance; no retraining.
 run_name = "msmarco_1m_splade_linear_search"
 representation = "linear_splade"
-manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
 manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
 embedding_source = "encoded"
-qrels = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/qrels.json"
-rankings_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/msmarco_1m_splade_linear_search/rankings"
+qrels = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/qrels.json"
+rankings_dir = "${SCRATCH_ROOT}/predictions/E7/msmarco_1m_splade_linear_search/rankings"
 qrels_sha256 = "8f0be4860f8353f687b44105d025ba9c602f28ff769a824772d8904d114e4958"
 quality_batch_size = 32
 methods = ["native_spmm"]
@@ -47,7 +47,7 @@ revision = "af16198ddd83dec2d747756a1fb592378c15c4ac"
 cache_run = "released_ckpt_fp32"
 
 [linear]
-archive = "/scratch-shared/scur0933/csrv2/predictions/Niccolo handoff/selected-three-models-20261205.tar"
+archive = "${SCRATCH_ROOT}/handoffs/selected-three-models-20261205.tar"
 archive_sha256 = "6964b97df1ae04883601cfb2ac3cda757f158dc75007724d80e36ca88c3eb5be"
 hidden_dim = 10240
 sha256 = "06d1532d006d6fba6026e276a502ba582235dc4e2cd610167c42a8d51f1c604e"

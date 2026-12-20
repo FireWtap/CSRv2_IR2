@@ -1,4 +1,4 @@
-"""Compiled exact sparse retrieval (E11, ledger D-010): term-at-a-time over CSC posting lists, in Numba.
+"""Compiled exact sparse retrieval (E11): term-at-a-time over CSC posting lists, in Numba.
 
 Same scores and the same tie-break as the scipy ground truth in e11_cpu_ann (higher score first, then lower
 document index; zero-score documents fill a short list in index order), so results can be compared id for id.

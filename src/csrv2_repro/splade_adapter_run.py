@@ -139,7 +139,9 @@ def train(cfg, output, stage, config_path):
             "uv.lock",
         ]
     }
-    source["validation_overrides_sha256"] = file_sha256(Path(cfg["validation_overrides"]))
+    source["validation_overrides_sha256"] = (
+        file_sha256(Path(cfg["validation_overrides"])) if cfg.get("validation_overrides") else None
+    )
     identity = dict(dataset_sha256=data.dataset_sha256, manifest_sha256=data.manifest_sha256)
     history, global_step, best, best_epoch = [], 0, -math.inf, None
 
@@ -168,13 +170,16 @@ def train(cfg, output, stage, config_path):
         )
 
     validate(0)
+    max_steps = cfg.get("max_steps")
     for epoch in range(cfg["epochs"]):
         plan = epoch_batches(pool, cfg["batch_queries"], cfg["seed"], epoch)
         if not plan:
             raise ValueError("no usable batches")
         totals = np.zeros(4)
-        query_count = doc_count = q_nonzero = d_nonzero = q_zero = d_zero = 0
+        query_count = doc_count = q_nonzero = d_nonzero = q_zero = d_zero = epoch_steps = 0
         for task, qids, dids in plan:
+            if max_steps is not None and global_step >= max_steps:
+                break
             q, d, positives = batch_vectors(data, task, qids, dids, "cuda")
             optimizer.zero_grad(set_to_none=True)
             qz, dz = model(q), model(d)
@@ -196,10 +201,12 @@ def train(cfg, output, stage, config_path):
             d_zero += int((dn == 0).sum())
             query_count += len(qids)
             doc_count += len(dids)
+            epoch_steps += 1
             global_step += 1
+        reached_max = max_steps is not None and global_step >= max_steps
         entry = dict(
             epoch=epoch + 1,
-            steps=len(plan),
+            steps=epoch_steps,
             queries=query_count,
             **dict(
                 zip(
@@ -215,7 +222,8 @@ def train(cfg, output, stage, config_path):
         )
         history.append(entry)
         print(f"Epoch {epoch + 1}: {entry}", flush=True)
-        if (epoch + 1) % cfg["validate_every"] == 0 or epoch + 1 == cfg["epochs"]:
+        is_final = reached_max or epoch + 1 == cfg["epochs"]
+        if (epoch + 1) % cfg["validate_every"] == 0 or is_final:
             validate(epoch + 1)
             save_checkpoint(
                 output / "last.pth", checkpoint(epoch=epoch + 1, optimizer=optimizer.state_dict())
@@ -231,6 +239,8 @@ def train(cfg, output, stage, config_path):
                 elapsed_seconds=time.monotonic() - started,
             ),
         )
+        if reached_max:
+            break
     write_json(
         output / "summary.json",
         dict(
@@ -238,7 +248,7 @@ def train(cfg, output, stage, config_path):
             config=cfg,
             provenance=source,
             identity=identity,
-            completed_epochs=cfg["epochs"],
+            completed_epochs=len(history),
             global_step=global_step,
             best_epoch=best_epoch,
             best_validation_score=best,
@@ -259,10 +269,15 @@ def select(cfg, root):
     for trial in range(len(cfg["lambdas"])):
         directory = root / f"trial-{trial}"
         summary = read(directory / "summary.json")
+        budget_ok = (
+            summary["global_step"] == cfg["max_steps"]
+            if cfg.get("max_steps") is not None
+            else summary["completed_epochs"] == cfg["epochs"]
+        )
         if (
             summary["status"] != "completed"
             or summary["config"] != trial_config(cfg, trial)
-            or summary["completed_epochs"] != cfg["epochs"]
+            or not budget_ok
             or not math.isfinite(summary["best_validation_score"])
         ):
             raise ValueError("invalid or incomplete trial")
@@ -287,6 +302,7 @@ def select(cfg, root):
                 for k in [
                     "config",
                     "best_epoch",
+                    "completed_epochs",
                     "best_validation_score",
                     "checkpoint_sha256",
                     "provenance",
@@ -313,7 +329,7 @@ def evaluate(cfg, root, stage):
     for choice in ["best", "last"]:
         checkpoint_path = root / f"trial-{record['winner']}" / f"{choice}.pth"
         saved = torch.load(checkpoint_path, weights_only=True, map_location="cpu")
-        expected_epoch = trial["best_epoch"] if choice == "best" else cfg["epochs"]
+        expected_epoch = trial["best_epoch"] if choice == "best" else trial["completed_epochs"]
         if (
             saved["config"] != trial["config"]
             or saved["epoch"] != expected_epoch
@@ -344,7 +360,7 @@ def evaluate(cfg, root, stage):
             pruning="at most k positive coordinates, no renormalization; natural = no pruning",
             protocol_notes={
                 "full_test": "Training overlap in five fallback tasks; paper reference only.",
-                "heldout": "D-007 protected queries; never used for selection.",
+                "heldout": "Protected queries; never used for selection.",
             },
             per_task={},
             per_k={},

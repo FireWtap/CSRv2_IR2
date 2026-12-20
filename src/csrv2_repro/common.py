@@ -12,6 +12,8 @@ from datetime import datetime, timezone
 from importlib.metadata import version
 from pathlib import Path
 
+from .paths import resolve_paths
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 UPSTREAM_TEXT = REPO_ROOT / "third_party" / "CSRv2" / "text"
 OUTPUTS = REPO_ROOT / "outputs"
@@ -71,7 +73,7 @@ TASK_TYPES: dict[str, list[str]] = {
     "pair_classification": ["TwitterURLCorpus", "SprintDuplicateQuestions"],
 }
 
-# English subsets of multilingual tasks (ledger D-008). Upstream asks mteb for hf_subsets=["en"]; STS17 has no
+# English subsets of multilingual tasks. Upstream asks mteb for hf_subsets=["en"]; STS17 has no
 # "en" subset (that filter would leave it empty), so we take its monolingual "en-en" pair.
 HF_SUBSETS: dict[str, list[str]] = {
     "AmazonCounterfactualClassification": ["en"],
@@ -132,8 +134,9 @@ def upstream_prompts() -> dict[str, str]:
 
 
 def load_config(path: str | Path) -> dict:
+    """Parse TOML and resolve portable scratch paths after parsing."""
     with open(path, "rb") as f:
-        return tomllib.load(f)
+        return resolve_paths(tomllib.load(f))
 
 
 def _git(*args: str, cwd: Path = REPO_ROOT) -> str:
@@ -150,7 +153,7 @@ def provenance(config: dict) -> dict:
     return {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "git_commit": _git("rev-parse", "HEAD"),
-        "git_dirty": bool(_git("status", "--porcelain", "--", ".", ":!ledger")),
+        "git_dirty": bool(_git("status", "--porcelain", "--", ".")),
         "upstream_commit": _git("rev-parse", "HEAD", cwd=UPSTREAM_TEXT),
         "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
         "host": socket.gethostname(),
@@ -189,9 +192,9 @@ DTYPE_TAGS = {"float32": "fp32", "bfloat16": "bf16"}
 
 
 def resolve_dtype(cfg: dict, override: str | None) -> dict:
-    """Set cfg["dtype"] from the config or the --dtype CLI flag (ledger D-005).
+    """Set cfg["dtype"] from the config or the --dtype CLI flag.
 
-    Configs that leave dtype out (the 8-task runs, pending D-005) must get it from --dtype, and their
+    Configs that leave dtype out (the eight retrieval tasks) must get it from --dtype, and their
     run_name gets a _fp32/_bf16 suffix so results and embedding caches of different dtypes never mix.
     A config that pins dtype cannot be overridden (its run_name already names the dtype).
     """
@@ -201,7 +204,7 @@ def resolve_dtype(cfg: dict, override: str | None) -> dict:
             raise ValueError(f"config pins dtype={cfg['dtype']}, refusing --dtype {override}")
         return cfg
     if not override:
-        raise ValueError("this config has no dtype (pending ledger D-005): pass --dtype float32|bfloat16")
+        raise ValueError("this config has no dtype: pass --dtype float32|bfloat16")
     if override not in DTYPE_TAGS:
         raise ValueError(f"--dtype must be one of {list(DTYPE_TAGS)}")
     cfg["dtype"] = override

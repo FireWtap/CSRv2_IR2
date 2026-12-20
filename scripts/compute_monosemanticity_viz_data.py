@@ -21,6 +21,7 @@ import os
 import time
 from collections import Counter
 from pathlib import Path
+from csrv2_repro.paths import scratch_root
 
 import numpy as np
 import torch
@@ -263,7 +264,6 @@ def build_within_task_block_matrix(
     else:
         # Compute exact k=2 activations on this single task (FiQA has 57,638 docs -> ~2s on CPU).
         df = np.zeros(head.hidden_dim, dtype=np.int64)
-        top_v_store: dict[int, list[tuple[float, int]]] = {}
         with torch.inference_mode():
             for s in range(0, n_docs, 4096):
                 x = torch.from_numpy(d_arr[s : s + 4096]).float()
@@ -383,9 +383,9 @@ def main() -> None:
 
     frozen_index = checked_index(cfg)
     released_index = json.loads(
-        Path("/scratch-shared/scur0944/csrv2/evaluation/E12-preflight-20261208/released_index.json").read_text()
+        (scratch_root() / "evaluation/E12-preflight-20261208/released_index.json").read_text()
     )
-    with gzip.open("/scratch-shared/scur0944/csrv2/evaluation/E12-preflight-20261208/task_texts.json.gz", "rt", encoding="utf-8") as gz:
+    with gzip.open(str(scratch_root() / "evaluation/E12-preflight-20261208/task_texts.json.gz"), "rt", encoding="utf-8") as gz:
         task_texts = json.load(gz)
 
     task_names = list(frozen_index["tasks"].keys())
@@ -495,7 +495,6 @@ def main() -> None:
         pool = [int(j) for j in eligible.tolist() if j not in set(top30 + mid30 + low30)]
         rand60 = rng_m.choice(pool, size=min(60, len(pool)), replace=False).tolist()
         sample_150 = sorted(set(top30 + mid30 + low30 + rand60))
-        modal_150 = [int(np.argmax(rates_task[:, j])) for j in sample_150]
 
         # (b) Balanced 24 neurons (3 cleanest neurons per task across ALL 8 tasks, df >= 30).
         balanced_24 = []

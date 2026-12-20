@@ -1,11 +1,11 @@
 [project]
 name = "csrv2-repro"
 version = "0.1.0"
-description = "Reproduction study of CSRv2 (ICLR 2026) on retrieval with Qwen3-Embedding-4B"
-readme = "AGENTS.md"
+description = "Reproduction study of CSRv2 (ICLR 2026) with Qwen3-Embedding-4B"
+readme = "README.md"
 requires-python = ">=3.11,<3.12"
 # Pins mirror third_party/CSRv2/requirements.txt for every package the upstream
-# text pipeline imports. Do not bump without a decision entry in ledger/decisions.md.
+# text pipeline imports.
 dependencies = [
     "torch==2.7.0",
     "transformers==4.55.0",

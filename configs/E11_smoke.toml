@@ -11,14 +11,14 @@ warmup_queries = 10
 representations = ["dense", "mrl", "csrv2"]
 sparse_methods = ["python_taat", "numba_taat", "seismic_bruteforce", "seismic", "kannolo_hnsw"]
 kannolo_mrl_dims = [64]
-sae_path = "/scratch-shared/scur0933/csrv2/hf/hub/models--Y-Research-Group--CSRv2-retrieval/snapshots/af16198ddd83dec2d747756a1fb592378c15c4ac/3_SparseAutoEncoder"
+sae_path = "${SCRATCH_ROOT}/hf/hub/models--Y-Research-Group--CSRv2-retrieval/snapshots/af16198ddd83dec2d747756a1fb592378c15c4ac/3_SparseAutoEncoder"
 ks = [2, 16, 64]
 mrl_dims = [16, 64]
 mrl_hnsw_min_dim = 64
 
 [data]
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
-inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs"
 max_docs = 20000
 max_queries = 300
 

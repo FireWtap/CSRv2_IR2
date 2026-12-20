@@ -1,5 +1,5 @@
 #!/bin/bash
-# Matched dense/MRL/released-reference evaluation for D-007. No training is launched.
+# Matched dense/MRL/released-reference evaluation on disjoint query partitions. No training is launched.
 # sbatch --export=ALL,DTYPE=float32 jobs/snellius/E3_heldout_eval.job
 # Runtime is an allocation estimate; caches and completed tasks allow resuming.
 #SBATCH --job-name=heldout8
@@ -10,7 +10,7 @@
 #SBATCH --output=outputs/slurm/%x-%j.out
 
 set -euo pipefail
-: "${DTYPE:?Set DTYPE=float32 or bfloat16 per D-005}"
+: "${DTYPE:?Set DTYPE=float32 or bfloat16}"
 case "$DTYPE" in float32|bfloat16) ;; *) echo "Invalid DTYPE" >&2; exit 2;; esac
 cd "$SLURM_SUBMIT_DIR"
 source jobs/snellius/env.sh

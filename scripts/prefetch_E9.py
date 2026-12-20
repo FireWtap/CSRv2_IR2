@@ -1,4 +1,4 @@
-"""Pre-download E9's datasets and released checkpoints into $HF_HOME on a login node (ledger D-008).
+"""Pre-download E9's datasets and released checkpoints into $HF_HOME on a login node.
 
 E9 jobs run with HF_HUB_OFFLINE=1: many parallel jobs calling the HF API anonymously get HTTP 429.
 Retries with backoff, since the login node gets rate-limited too. Safe to rerun (all cached).

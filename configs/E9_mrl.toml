@@ -1,8 +1,8 @@
-# E9: MRL = E9 dense embeddings truncated to the first k dims, five non-retrieval Table 3 task types (D-008).
+# E9: MRL = E9 dense embeddings truncated to the first k dims, five non-retrieval Table 3 task types.
 # Run after E9_dense with the same --task-type; --cache-only scores from its cache on a MIG slice.
 exp_id = "E9"
 run_name = "qwen3_4b_mrl_fp32"
-dtype = "float32"          # D-007, must match E9_dense
+dtype = "float32" # Must match E9_dense
 dense_config = "configs/E9_dense.toml"
 ks = [2, 4, 16, 64, 2560]   # 2560 = full embedding: must equal the E9 dense score (sanity check)
 

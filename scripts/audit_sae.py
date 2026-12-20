@@ -94,7 +94,7 @@ def main():
         "weight_decay": 1e-4,
         "aux_coefficient": 0.1,
         "cl_coefficient": 1.0,
-        "loss_protocol": "printed_equations_D-011_D-012",
+        "loss_protocol": "printed_equations",
     }
     model = VerifiedCSR(n_inputs=dataset.embedding_dim, n_latents=128, topk=2, auxk=16)
     optimizer = make_optimizer(model, lr=2e-5, weight_decay=1e-4)

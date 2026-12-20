@@ -7,7 +7,7 @@ config and dtype, so run it after E1 with the same --dtype; on a cache miss it e
     uv run python -m csrv2_repro.e2_mrl --config configs/E2_mrl_both.toml --dtype bfloat16
     uv run python -m csrv2_repro.e2_mrl --config configs/E9_mrl.toml --task-type sts --cache-only
 
---task-type runs another Table 3 task type (E9, ledger D-008); --cache-only keeps the backbone on CPU and
+--task-type runs another Table 3 task type (E9); --cache-only keeps the backbone on CPU and
 fails on a cache miss, so the job needs no big GPU (MIG slice) once E1 has filled the cache.
 """
 
@@ -32,11 +32,12 @@ from csrv2_repro.common import (
 )
 from csrv2_repro.e1_dense_backbone import build_dense_encoder
 from csrv2_repro.splits import evaluation_context
+from csrv2_repro.retrieval import prefix
 
 
 def truncate(k: int):
     def transform(x: np.ndarray) -> np.ndarray:
-        return np.ascontiguousarray(x[:, :k])
+        return prefix(x, k)
 
     return transform
 
@@ -46,7 +47,7 @@ def main() -> None:
         description=__doc__, formatter_class=argparse.RawTextHelpFormatter
     )
     parser.add_argument("--config", required=True)
-    parser.add_argument("--dtype", help="float32|bfloat16, must match the E1 run (D-005)")
+    parser.add_argument("--dtype", help="float32|bfloat16, must match the E1 run")
     parser.add_argument("--task-type", choices=list(TASK_TYPES), help="Table 3 task type (default retrieval)")
     parser.add_argument("--cache-only", action="store_true", help="score from the E1 cache, never encode")
     parser.add_argument("--tasks", nargs="+", help="override the task list (debugging)")

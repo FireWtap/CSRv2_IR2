@@ -1,0 +1,47 @@
+#!/bin/bash
+# SPLADE-linear trained to 243,456 updates (matching CSRv2-linear), then dual-checkpoint eval.
+#SBATCH --job-name=E11-splade-243k
+#SBATCH --partition=gpu_h100
+#SBATCH --constraint=scratch-node
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=03:00:00
+#SBATCH --output=outputs/slurm/%x-%j.out
+
+set -euo pipefail
+cd "$SLURM_SUBMIT_DIR"
+source jobs/snellius/env.sh
+RUN_ROOT="${1:?Fresh scratch run root required}"
+
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+export OMP_NUM_THREADS=8
+export SLURM_EXPORT_ENV=ALL
+
+case "${TMPDIR:-}" in /scratch-node/*) ;; *) echo "TMPDIR not on scratch-node: ${TMPDIR:-}"; exit 1 ;; esac
+scratch_fs=$(findmnt -n -T "$TMPDIR" -o FSTYPE)
+[[ -n "$scratch_fs" && "$scratch_fs" != gpfs ]]
+
+echo "=== Training SPLADE-linear to 243,456 steps ==="
+srun --export=ALL uv run --frozen --no-sync python -m csrv2_repro.splade_adapter_run \
+    --config configs/E11_splade_adapter_matched243k.toml \
+    --root "$RUN_ROOT" \
+    --stage "$TMPDIR/splade-243k" \
+    --trial 0
+
+echo "=== Evaluating best and last checkpoints ==="
+srun --export=ALL uv run --frozen --no-sync python -m csrv2_repro.splade_adapter_run \
+    --config configs/E11_splade_adapter_matched243k.toml \
+    --root "$RUN_ROOT" \
+    --stage "$TMPDIR/splade-243k-eval" \
+    --evaluate
+
+echo "=== Copying summary results ==="
+mkdir -p results/E11/matched243k "$SCRATCH_ROOT/predictions/E11/matched243k"
+cp "$RUN_ROOT/trial-0/summary.json" results/E11/matched243k/train_summary.json
+cp "$RUN_ROOT/evaluation/best/summary.json" results/E11/matched243k/eval_best_summary.json
+cp "$RUN_ROOT/evaluation/last/summary.json" results/E11/matched243k/eval_last_summary.json
+cp -r results/E11/matched243k/. "$SCRATCH_ROOT/predictions/E11/matched243k/"
+echo "=== Done ==="

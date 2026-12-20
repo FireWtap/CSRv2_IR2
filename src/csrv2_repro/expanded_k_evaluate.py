@@ -1,4 +1,4 @@
-"""D-035: evaluate frozen selected checkpoints at a denser inference-budget grid."""
+"""evaluate frozen selected checkpoints at a denser inference-budget grid."""
 
 import argparse
 import os
@@ -53,7 +53,7 @@ def evaluate(cfg, root, stage):
             similarity="dot_product" if spec["name"] == "linear_splade" else "cosine",
             protocol_notes={
                 "full_test": "Training-query overlap in five fallback tasks.",
-                "heldout": "D-007 protected queries; no checkpoint reselection.",
+                "heldout": "Protected queries; no checkpoint reselection.",
             },
             per_task={},
             per_k={},

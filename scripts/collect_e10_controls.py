@@ -1,4 +1,4 @@
-"""Verify D-032 checkpoints and independently rescore every saved ranking."""
+"""Verify checkpoints and independently rescore every saved ranking."""
 import json
 import math
 import shutil
@@ -129,7 +129,7 @@ def main():
         r=next(x for x in records if x['job_id']==job['job_id'])
         assert r['state']=='COMPLETED' and r['exit_code']=='0:0'
     write_json(out/'accounting.json',dict(timezone='Europe/Amsterdam',records=records))
-    write_json(out/'comparison.json',dict(decision='D-032',source_submission='results/E10/single_prefix/submission.json',
+    write_json(out/'comparison.json',dict(decision='prefix-controls',source_submission='results/E10/single_prefix/submission.json',
         metric='graded nDCG@10 x100; eight-task macro',primary='fixed epoch128 matching-k comparison',rows=rows,
         training=trainings,limitation='One seed and fixed joint-selected hyperparameters; best checkpoints use NFCorpus-only validation.'))
     write_json(out/'verification.json',dict(verified_at_utc=datetime.now(timezone.utc).isoformat(),

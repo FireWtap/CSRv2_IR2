@@ -1,6 +1,6 @@
 # Reproduction targets (transcribed from arXiv 2602.05735, `main.tex`)
 
-Read this instead of the PDF. Retrieval metric = mean nDCG@10 over the 8 retrieval tasks below.
+Retrieval metric = mean nDCG@10 over the 8 retrieval tasks below.
 "Active dim" = k (number of non-zeros) for CSR-family; truncation length for MRL.
 
 ## Retrieval tasks (paper App. A; upstream `text/task_list.json` names)
@@ -20,7 +20,7 @@ FiQA2018 (`fiqa`), SCIDOCS (`scidocs`), SciFact (`scifact`). Test splits, Englis
 Claim under test: CSRv2 > CSRv2-linear > CSR > MRL at equal k, gap largest at k<=4;
 "CSRv2 at k=16 rivals MRL at k=64, CSRv2 at k=2 rivals MRL at k=16" (all-task average; check for retrieval).
 
-## PRIMARY (D-008) — Table 3, other task types, Backbone / MRL / CSRv2 rows (E9)
+## PRIMARY — Table 3, other task types, Backbone / MRL / CSRv2 rows (E9)
 Metrics: Classif. accuracy, Clust. V-measure, STS cosine Spearman, PairClassifi. cosine AP, Rerank. MAP (all x100).
 Task lists: `src/csrv2_repro/common.py` TASK_TYPES (10 / 8 / 10 / 2 / 3 tasks). Same numbers are in configs/E9_*.toml.
 | k    | Method   | Classif. | Clust. | STS   | PairCl. | Rerank. |
@@ -37,7 +37,7 @@ Task lists: `src/csrv2_repro/common.py` TASK_TYPES (10 / 8 / 10 / 2 / 3 tasks). 
 | 2    | MRL      | 26.47    | 24.20  | 30.22 | 18.46   | 32.43   |
 | 2    | CSRv2    | 76.22    | 46.02  | 74.88 | 75.24   | 59.52   |
 
-## SECONDARY — Table 2 (e5-Mistral-7B; we port to Qwen3-4B, see ledger D-001)
+## SECONDARY — Table 2 (e5-Mistral-7B; we port to Qwen3-4B)
 Retrieval nDCG@10 and retrieval time relative to CSRv2@k=2 (1M-doc database built from all
 retrieval + reranking corpora; queries = all retrieval + reranking queries; App. B.1).
 | k    | Method       | Ret. time | nDCG@10 |
@@ -79,7 +79,7 @@ CSR < +anneal (small gain) < +supervise < CSRv2-linear (anneal+supervise) < CSRv
 | CSRv2        | yes    | yes       | yes      | 68.08 | 66.70 | 65.22 | 63.76 | 61.01 | 58.34 |
 
 ## Hyperparameters for Qwen3-Embedding-4B (paper Tables 6-7, App. B.3)
-- CSRv2 SAE: d=2560, h=10240, lr=2e-5, **epoch=128 (as printed; selected for E5 in D-014)**,
+- CSRv2 SAE: d=2560, h=10240, lr=2e-5, **epoch=128 (as printed; selected for E5)**,
   batch=256, k_aux=1024, beta(aux)=0.1, gamma(SpSCL)=1, K trained = {2,4,16,64,4096}, weight decay 1e-4, Adam.
 - Loss: L(k_t) + 1/8 L(4k_t) + beta L_aux + gamma L_SpSCL(k_t). Tied encoder/decoder.
 - k-annealing: k_init = 64 if k < 64 else 4k; linear decay reaching target k at 70% of steps.

@@ -1,4 +1,4 @@
-"""D-022: released text-loss semantics with safe TopK and many-to-many labels.
+"""released text-loss semantics with safe TopK and many-to-many labels.
 
 Keep the literal-equation implementation separate. Use the actual upstream
 normalized_mse; extend label_based_cl's equality mask to query-group membership.

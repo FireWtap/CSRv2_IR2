@@ -1,11 +1,11 @@
-# D-039: cached-vector scoring and canonical retrieval quality on real MS MARCO 1M.
+# cached-vector scoring and canonical retrieval quality on real MS MARCO 1M.
 run_name = "msmarco_1m_scoring"
-manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
 manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
 embedding_source = "encoded"
-qrels = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/qrels.json"
-rankings_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/msmarco_1m_scoring/rankings"
+qrels = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/qrels.json"
+rankings_dir = "${SCRATCH_ROOT}/predictions/E7/msmarco_1m_scoring/rankings"
 qrels_sha256 = "8f0be4860f8353f687b44105d025ba9c602f28ff769a824772d8904d114e4958"
 quality_batch_size = 32
 methods = ["qwen_dense", "mrl", "native_spmm", "csrv2_kernel", "native_spgemm"]

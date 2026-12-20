@@ -2,7 +2,7 @@
 # --task-type reranking only; compare with E9_mrl (query-only).
 exp_id = "E9"
 run_name = "qwen3_4b_mrl_prompt_both_fp32"
-dtype = "float32"          # D-007, must match E9_dense
+dtype = "float32" # Must match E9_dense
 dense_config = "configs/E9_dense_prompt_both.toml"
 ks = [2, 4, 16, 64, 2560]   # 2560 = full embedding: must equal the E9 dense score (sanity check)
 

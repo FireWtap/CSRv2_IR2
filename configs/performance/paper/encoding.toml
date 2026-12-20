@@ -1,11 +1,11 @@
-# D-061: original mixed corpus, unchanged builder size1M/seed42.
+# original mixed corpus, unchanged builder size1M/seed42.
 # Encoding prompts/FP32/batch8/512tokens are documented assumptions.
 run_name = "paper_1m_encoding"
-manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/paper_1m/inputs/manifest.jsonl"
+manifest = "${SCRATCH_ROOT}/predictions/E7/artifacts/paper_1m/inputs/manifest.jsonl"
 manifest_sha256 = "b1fe4031bb2795843ef8a20ef3310d7e5c593809aae89252e63c1de4aedf24b7"
 expected_documents = 1000000
 expected_queries = 47235
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/paper_1m/embeddings_fp32_merged"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/paper_1m/embeddings_fp32_merged"
 embedding_source = "encoded"
 embedding_dim = 2560
 dtype = "float32"

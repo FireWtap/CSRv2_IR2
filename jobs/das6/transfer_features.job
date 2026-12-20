@@ -1,0 +1,10 @@
+#!/bin/bash
+#SBATCH --partition=defq
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=12G
+#SBATCH --time=01:00:00
+#SBATCH --output=logs/%x-%j.out
+set -euo pipefail
+source ./tools/env.sh
+export CUDA_VISIBLE_DEVICES=""
+runpy tools/transfer_features.py

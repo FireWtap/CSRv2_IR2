@@ -1,11 +1,11 @@
-# D-072: one full corpus block, native sparse x sparse, exact padded-row top10.
+# one full corpus block, native sparse x sparse, exact padded-row top10.
 run_name = "msmarco_1m_csrv2_linear_spgemm_search"
 representation = "csrv2_linear"
-manifest = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
+manifest = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs/manifest.jsonl"
 manifest_sha256 = "b3cab78aa9d75ab29d559041102a672d3d3f12e2f3dad21b353e7ca345eb8ae1"
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
 embedding_source = "encoded"
-quality_reference = "/scratch-shared/scur0933/csrv2/predictions/E7/msmarco_1m_linear_scoring/summary.json"
+quality_reference = "${SCRATCH_ROOT}/predictions/E7/msmarco_1m_linear_scoring/summary.json"
 methods = ["native_spgemm"]
 ks = [2, 4, 8, 16, 32, 64]
 corpus_block_sizes = [1000000]
@@ -44,7 +44,7 @@ revision = "af16198ddd83dec2d747756a1fb592378c15c4ac"
 cache_run = "released_ckpt_fp32"
 
 [linear]
-head_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/csrv2_linear_selected"
+head_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/csrv2_linear_selected"
 hidden_dim = 10240
 sha256 = "7839a724036edbc69060d2e669304d1ac811419d1afadd77319739049d155d21"
 metadata_sha256 = "6d3f9a4d806e5201c555ef4904e7c058e939faa867a33dfa31b582fd426eb307"

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Submit from ~/code. The inline pilot gates the full encoding in this allocation.
+# Submit from the repository root. The inline pilot gates the full encoding in this allocation.
 #SBATCH --job-name=E10_spladev3_encoding
 #SBATCH --partition=gpu_a100
 #SBATCH --gpus-per-node=1
@@ -14,7 +14,7 @@ export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
 
 share_results() {
     local source="results/E10/msmarco_1m_spladev3_encoding"
-    local target="/scratch-shared/scur0933/csrv2/predictions/E10/msmarco_1m_spladev3_encoding"
+    local target="${SCRATCH_ROOT}/predictions/E10/msmarco_1m_spladev3_encoding"
     if [[ -d "$source" ]]; then
         mkdir -p "$target"
         cp -r "$source/." "$target/"

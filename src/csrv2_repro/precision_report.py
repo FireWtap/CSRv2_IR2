@@ -1,4 +1,4 @@
-"""E1p: bf16 vs fp32 inference report (ledger D-005).
+"""E1p: bf16 vs fp32 inference report.
 
 Reads two pairs of finished runs (each pair = same config except dtype) and reports:
   - nDCG@10 per task and the bf16 - fp32 delta;
@@ -131,7 +131,7 @@ def main() -> None:
     parser.add_argument("--sparse", nargs=2, metavar=("FP32_RUN", "BF16_RUN"), required=True)
     parser.add_argument("--out", default=str(RESULTS / "E1p" / "precision_report.json"))
     parser.add_argument("--delta", type=float, default=0.2,
-                        help="TOST equivalence margin in nDCG@10 points (proposal, see ledger D-005)")
+                        help="TOST equivalence margin in nDCG@10 points (proposal)")
     args = parser.parse_args()
 
     report: dict = {"dense": {}, "sparse": {}}

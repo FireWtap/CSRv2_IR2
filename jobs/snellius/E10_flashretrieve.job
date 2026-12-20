@@ -9,7 +9,6 @@
 
 set -euo pipefail
 cd "$SLURM_SUBMIT_DIR"
-export SCRATCH_ROOT=/scratch-shared/scur0911/csrv2
 runtime="${FLASH_RETR_RUNTIME:-$PWD}"
 source "$runtime/jobs/snellius/env.sh"
 module load CUDA/12.6.0
@@ -29,7 +28,7 @@ run_name=$(uv run --project "$runtime" --frozen --no-sync python -c \
     'import sys,tomllib; print(tomllib.load(open(sys.argv[1],"rb"))["run_name"])' "$runtime/$config")
 share_results() {
     local source="$PWD/results/E10/$run_name"
-    local target="/scratch-shared/scur0933/csrv2/predictions/E10/$run_name"
+    local target="${SCRATCH_ROOT}/predictions/E10/$run_name"
     if [[ -d "$source" ]]; then
         mkdir -p "$target"
         cp -r "$source/." "$target/"

@@ -1,5 +1,5 @@
 #!/bin/bash
-# E9 MRL for one non-retrieval Table 3 task type (D-008): truncate the E9 dense cache to k and score.
+# E9 MRL for one non-retrieval Table 3 task type: truncate the E9 dense cache to k and score.
 # No encoding (--cache-only, backbone stays on CPU), so a MIG slice is enough. Submit after E9_pass PART=dense:
 #   sbatch --dependency=afterok:<dense jobid> --export=ALL,TASK_TYPE=sts jobs/snellius/E9_mrl.job
 # CONFIG overrides configs/E9_mrl.toml (e.g. configs/E9_mrl_prompt_both.toml).

@@ -1,0 +1,8 @@
+exp_id = "E3"
+run_name = "eval_index"
+split_manifest = "results/E3/split_manifest.json"
+training_dataset = "${SCRATCH_ROOT}/training_data/training_data_fp32/5cc3c3efd1a81ab343137e5832cd9763bc9f3ff2bf66b7586f01a66edc43f87e/dataset.json"
+cache_root = "${SCRATCH_ROOT}/emb_cache/qwen3_4b_dense_prompt_both_fp32"
+corpus_chunk_size = 50000
+ks = [2, 4, 16, 64, 2560]
+tasks = ["ArguAna", "NFCorpus", "CQADupstackGamingRetrieval", "CQADupstackUnixRetrieval", "ClimateFEVERHardNegatives", "FiQA2018", "SCIDOCS", "SciFact"]

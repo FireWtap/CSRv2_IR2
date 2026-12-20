@@ -1,9 +1,9 @@
 exp_id = "E12"
-decision = "D-037"
+decision = "cross-collection"
 phase1 = "configs/E12_sparse_analysis.toml"
 phase1_preflight = "results/E12/preflight.json"
-artifact_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_fp32"
-inputs_dir = "/scratch-shared/scur0933/csrv2/predictions/E7/artifacts/msmarco_1m_inputs"
+artifact_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_fp32"
+inputs_dir = "${SCRATCH_ROOT}/predictions/E7/artifacts/msmarco_1m_inputs"
 artifact_metadata_sha256 = "dd10cef36c762402cba73f227aafbc969d6f47e6b76a4edf07f5ad2f6697178b"
 inputs_metadata_sha256 = "d81cc81c203729ba2913f97335679254fe34e662eaa5eadb8a09497a3b1c82d1"
 models = ["csrv2_released","csrv2_linear","linear_splade"]
@@ -18,7 +18,7 @@ latency_queries = 512
 warmup = 64
 repeats = 3
 bootstrap = 1000
-bundle = "/scratch-shared/scur0944/csrv2/handoffs/selected-three-models-20261205"
+bundle = "${SCRATCH_ROOT}/handoffs/selected-three-models-20261205"
 [exports]
 csrv2_linear = "7839a724036edbc69060d2e669304d1ac811419d1afadd77319739049d155d21"
 linear_splade = "06d1532d006d6fba6026e276a502ba582235dc4e2cd610167c42a8d51f1c604e"

@@ -13,7 +13,7 @@ source jobs/snellius/env.sh
 export HF_HUB_OFFLINE=1
 export OMP_NUM_THREADS=4
 uv run --frozen --no-sync python scripts/verify_paper_corpus.py \
-  --root /scratch-shared/scur0933/csrv2/predictions/E7/artifacts/paper_1m \
+  --root ${SCRATCH_ROOT}/predictions/E7/artifacts/paper_1m \
   --output results/E7/paper_1m_corpus/audit.json
-cp results/E7/paper_1m_corpus/audit.json /scratch-shared/scur0933/csrv2/predictions/E7/paper_1m_corpus/
-cp scripts/verify_paper_corpus.py /scratch-shared/scur0933/csrv2/predictions/E7/paper_1m_corpus/audit_source.py
+cp results/E7/paper_1m_corpus/audit.json ${SCRATCH_ROOT}/predictions/E7/paper_1m_corpus/
+cp scripts/verify_paper_corpus.py ${SCRATCH_ROOT}/predictions/E7/paper_1m_corpus/audit_source.py

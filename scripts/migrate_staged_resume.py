@@ -1,4 +1,4 @@
-"""D-019: migrate only checkpoint source identity after verified loader staging changes.
+"""migrate only checkpoint source identity after verified loader staging changes.
 
 The training loop and every other previously hashed input must be unchanged.
 Original checkpoint/schedule are backed up; model, optimizer, RNG and cursor are
@@ -88,7 +88,7 @@ def main():
     with backup.open("rb") as stream:
         previous_sha = hashlib.file_digest(stream, "sha256").hexdigest()
     report = {
-        "decision": "D-019", "previous_git_commit": previous_commit,
+        "decision": "staged-resume", "previous_git_commit": previous_commit,
         "migration_git_commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True).strip(),
         "previous_checkpoint_sha256": previous_sha,

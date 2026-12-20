@@ -1,4 +1,4 @@
-"""D-032 single-prefix controls; fixed-final primary, validation-best secondary."""
+"""single-prefix controls; fixed-final primary, validation-best secondary."""
 import argparse
 from pathlib import Path
 

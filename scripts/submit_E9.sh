@@ -1,5 +1,5 @@
 #!/bin/bash
-# Submit all E9 jobs (ledger D-008): per non-retrieval task type, one dense pass and one released-CSRv2 pass
+# Submit all E9 jobs: per non-retrieval task type, one dense pass and one released-CSRv2 pass
 # on gpu_a100, plus an MRL scoring job on gpu_mig that starts after its dense pass succeeds.
 #   bash scripts/submit_E9.sh [type ...]     (default: all five)
 set -euo pipefail

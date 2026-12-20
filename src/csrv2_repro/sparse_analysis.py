@@ -1,4 +1,4 @@
-"""E12 (D-036): Phase 1 sparse mechanisms and in-domain SAE interpretability analysis.
+"""E12: Phase 1 sparse mechanisms and in-domain SAE interpretability analysis.
 
 Inference-only analysis over existing audited fp32 8-task retrieval caches (240,884 docs,
 7,344 test queries; zero retraining and zero backbone encoding):
@@ -6,7 +6,7 @@ Inference-only analysis over existing audited fp32 8-task retrieval caches (240,
               plus saved training-time stats_last_nonzero buffers.
   - Module B: Most-active ("hub / stopword") neuron DF skew, FLOPS collision cost, 8-task
               entropy, and causal top-m DF masking ablation (post-TopK & pre-TopK + random
-              controls) scored with exact graded nDCG@10 on full-test and D-007 held-out.
+              controls) scored with exact graded nDCG@10 on full-test and held-out.
   - Module C: Forward quantitative monosemanticity (task purity, within-task dense coherence
               lift, query-positive co-activation lift), deterministic log-odds/c-TF-IDF
               qualitative feature profiles, and inverse centroid-to-direction mapping on

@@ -34,7 +34,7 @@ def provenance(cfg: dict) -> dict:
         ).strip()
         result["git_dirty"] = bool(
             subprocess.check_output(
-                ["git", "status", "--porcelain", "--", ".", ":!ledger"], cwd=checkout, text=True
+                ["git", "status", "--porcelain", "--", "."], cwd=checkout, text=True
             ).strip()
         )
         result["execution_source_manifest_sha256"] = data.digest(guard)
@@ -48,7 +48,8 @@ def validate_config(cfg: dict, reproduction: bool = False) -> None:
     is_splade = cfg.get("representation") == "spladev3"
     is_linear = cfg.get("representation") in ("csrv2_linear", "linear_splade")
     if is_linear and (
-        cfg["methods"] not in (["native_spmm"], ["native_spgemm"])
+        (cfg["methods"] not in (["native_spmm"], ["native_spgemm"])
+         and not (cfg.get("rq2_in_domain") and cfg["methods"] == ["gpusparse"]))
         or cfg["embedding_dim"] != 2560
         or cfg["dtype"] != "float32"
         or cfg["scope"] not in ("scoring", "search")
@@ -287,7 +288,14 @@ def worker(cfg: dict, case: dict, path: Path, preflight: bool, reproduction: boo
         is_linear = cfg.get("representation") == "csrv2_linear"
         name = "dense" if is_linear or method in ("mrl", "qwen_dense") else "csrv2"
         sae = None
-        if cfg.get("representation") == "linear_splade":
+        if cfg.get("rq2_in_domain"):
+            from . import rq2
+
+            queries, documents, paths, head = rq2.prepare(cfg, rows, k, device)
+            result.update(linear_head=head, similarity=head["similarity"],
+                          normalization="none" if head["name"] == "linear_splade" else "L2")
+            vectors = None
+        elif cfg.get("representation") == "linear_splade":
             from . import splade_linear
 
             queries, documents, paths, head = splade_linear.representation(cfg, rows, k, device)

@@ -1,0 +1,17 @@
+#!/bin/bash
+#SBATCH --partition=defq
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=48
+#SBATCH --mem=120G
+#SBATCH --exclusive
+#SBATCH --time=01:00:00
+#SBATCH --no-requeue
+#SBATCH --output=logs/%x-%j.out
+set -euo pipefail
+source ./tools/env.sh
+export CUDA_VISIBLE_DEVICES=""
+export OMP_NUM_THREADS=24 MKL_NUM_THREADS=24 RAYON_NUM_THREADS=24 NUMBA_NUM_THREADS=24
+export OMP_WAIT_POLICY=PASSIVE
+sha256sum -c receipts/runtime.sha256
+timeout --kill-after=5s 59m uv run --frozen --no-sync python tools/seismic19.py "$@"
